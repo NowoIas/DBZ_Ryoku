@@ -107,6 +107,17 @@ namespace DBZ.Enemies
         // Bonus posés par un autre composant (rage de C17 / C18) : 1 = normal
         public float DamageMultiplier { get; set; } = 1f;
         public float SpeedMultiplier { get; set; } = 1f;
+        // Pas ou attaque en cours
+        public bool IsBusy => isMoving || isAttacking;
+        // Style de combat, changeable en jeu (faucon : fuite / attaque, FleeAndStrike)
+        public CombatStyle Style
+        {
+            get => combatStyle;
+            set => combatStyle = value;
+        }
+        public float MeleeDamage => meleeDamage;
+        // Fin d'un coup au corps à corps (touché ou non)
+        public event System.Action MeleeAttackDone;
         // Goku repéré et poursuivi (lu par Boss : barre de vie du boss affichée)
         public bool IsChasing => isChasing;
         // Début de poursuite (Goku repéré)
@@ -249,7 +260,12 @@ namespace DBZ.Enemies
             // Goku K.O. ou en vol : pas repéré, la poursuite en cours s'arrête (il reprend sa promenade)
             bool playerHidden = (playerHealth != null && playerHealth.IsDead) || player.IsFlying;
             if (!isChasing && (alwaysChases || distance <= detectionRange) && !playerHidden)
+            {
                 StartChase();
+                // Mis en pause au repérage par un autre composant : rien d'autre à décider
+                if (IsPaused)
+                    return;
+            }
             else if (isChasing && ((!alwaysChases && distance > giveUpRange) || playerHidden))
                 StopChase();
 
@@ -584,11 +600,8 @@ namespace DBZ.Enemies
 
             // Case déjà visée (ou occupée) par un autre ennemi vivant, au même niveau
             Vector2Int targetCell = CellOf(target);
-            foreach (var other in Active)
-            {
-                if (other != this && !other.health.IsDead && other.level == targetLevel && CellOf(other.moveTarget) == targetCell)
-                    return false;
-            }
+            if (IsReservedByOther(targetCell, targetLevel))
+                return false;
 
             // Les autres objets qui bloquent, à son niveau (sauf son propre collider, déjà sur sa case)
             foreach (var hit in Physics2D.OverlapCircleAll(target, collisionCheckRadius, solidObjectsLayer))
@@ -637,6 +650,7 @@ namespace DBZ.Enemies
                     playerHealth?.TakeDamage(meleeDamage * DamageMultiplier);
             });
             nextAttackTime = Time.time + attackCooldown;
+            MeleeAttackDone?.Invoke();
         }
 
         // Tir droit devant (le projectile touche Goku par son collider, layer Player)
@@ -714,18 +728,32 @@ namespace DBZ.Enemies
                 return false;
             Vector3 target = from + (Vector3)direction;
             int targetLevel = LevelMap.LevelAfterEntering(target, fromLevel);
-            Vector2Int targetCell = CellOf(target);
-            foreach (var other in Active)
+            return IsCellFree(target, targetLevel);
+        }
+
+        // Case libre pour s'y poser à ce niveau : ni réservée par un autre ennemi, ni occupée par un objet qui bloque
+        // (Goku non compris : à tester à part avec IsPlayerAt)
+        public bool IsCellFree(Vector3 cell, int cellLevel)
+        {
+            if (IsReservedByOther(CellOf(cell), cellLevel))
+                return false;
+            foreach (var hit in Physics2D.OverlapCircleAll(cell, collisionCheckRadius, solidObjectsLayer))
             {
-                if (other != this && !other.health.IsDead && other.level == targetLevel && CellOf(other.moveTarget) == targetCell)
-                    return false;
-            }
-            foreach (var hit in Physics2D.OverlapCircleAll(target, collisionCheckRadius, solidObjectsLayer))
-            {
-                if (!hit.transform.IsChildOf(transform) && HeightLevel.IsOnLevel(hit, targetLevel))
+                if (!hit.transform.IsChildOf(transform) && HeightLevel.IsOnLevel(hit, cellLevel))
                     return false;
             }
             return true;
+        }
+
+        // Case déjà visée (ou occupée) par un autre ennemi vivant au sol, à ce niveau
+        private bool IsReservedByOther(Vector2Int cell, int cellLevel)
+        {
+            foreach (var other in Active)
+            {
+                if (other != this && !other.health.IsDead &&other.level == cellLevel && CellOf(other.moveTarget) == cell)
+                    return true;
+            }
+            return false;
         }
 
         // Goku sur cette case (ou en train d'y entrer), à ce niveau
@@ -794,11 +822,22 @@ namespace DBZ.Enemies
                     return false;
                 cell += (Vector3)direction;
                 cellLevel = LevelMap.LevelAfterEntering(cell, cellLevel);
-                // Case de Goku atteinte : le reste ne compte pas
-                if (i < distance - 1 && HeightLevel.FirstOnLevel(Physics2D.OverlapCircleAll(cell, collisionCheckRadius, solidObjectsLayer), cellLevel) != null)
+                // Case de Goku atteinte : le reste ne compte pas. Son propre collider ne bloque pas
+                // (place envisagée derrière lui : il n'y sera plus quand il tirera)
+                if (i < distance - 1 && BlocksShot(cell, cellLevel))
                     return false;
             }
             return true;
+        }
+
+        private bool BlocksShot(Vector3 cell, int cellLevel)
+        {
+            foreach (var hit in Physics2D.OverlapCircleAll(cell, collisionCheckRadius, solidObjectsLayer))
+            {
+                if (!hit.transform.IsChildOf(transform) && HeightLevel.IsOnLevel(hit, cellLevel))
+                    return true;
+            }
+            return false;
         }
 
         private bool IsInAttackState()
