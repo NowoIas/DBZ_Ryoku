@@ -777,10 +777,11 @@ namespace DBZ.Enemies
             return true;
         }
 
-        // Coup porté à Goku par une attaque spéciale (bonus de rage compris)
-        public void HitPlayer(float damage)
+        // Coup porté à Goku par une attaque spéciale (bonus de rage compris, sauf applyMultiplier faux :
+        // piqué du faucon, dont FleeAndStrike change le multiplicateur pour ses coups)
+        public void HitPlayer(float damage, bool applyMultiplier = true)
         {
-            playerHealth?.TakeDamage(damage * DamageMultiplier);
+            playerHealth?.TakeDamage(applyMultiplier ? damage * DamageMultiplier : damage);
         }
 
         // Déplacement fait par l'attaque spéciale : position affichée et case visée (collider, réservation)

@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 8521145088483495645}
   - component: {fileID: 8585004429267852729}
+  - component: {fileID: 8204390720227307514}
   m_Layer: 0
   m_Name: Hawk
   m_TagString: Untagged
@@ -387,3 +388,69 @@ MonoBehaviour:
   strikeDamage: 8
   strikesPerAttack: 1
   maxAttackDuration: 3
+--- !u!114 &8204390720227307514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfbd92a92f788214cb82277d4f14a421, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.HawkDive
+  cooldown: 0
+  range: 5
+  firstDelay: 0
+  firingRange: {x: 2, y: 5}
+  maxRepositionTime: 3
+  retryDelay: 0.5
+  spritesUp:
+  - {fileID: -1858020515, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -730749179, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -1100814233, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 122198688, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 529173419, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 254312366, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -910063339, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  spritesDown:
+  - {fileID: 1783139813, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -1125704094, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 1454858556, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -2032816792, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 1722440455, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 107673377, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -982570571, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  spritesLeft:
+  - {fileID: -2057402085, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 1001958916, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 609607448, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -665087822, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 192940365, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 1958740371, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -619814636, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  spritesRight:
+  - {fileID: -242684913, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 148716165, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -294286840, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 1774715516, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: -297328468, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 224537411, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  - {fileID: 741487108, guid: f8f0b4702d76e564d90f19964b71b22e, type: 3}
+  windupColumn: 5
+  diveColumn: 6
+  flightColumns: 5
+  flightFramesPerSecond: 10
+  minDistance: 2
+  windupDuration: 0.3
+  diveCellsPerSecond: 10
+  damage: 8
+  overshootCells: 3
+  passesThrough: 0
+  passThroughCells: 3
+  diveSortingBoost: 0
+  returnCells: 3
+  afterimageSpacing: 0.5
+  afterimageAlpha: 0.5
+  afterimageFade: 0.15

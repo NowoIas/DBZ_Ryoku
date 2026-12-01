@@ -6,6 +6,7 @@ namespace DBZ.Enemies
     // Ennemi fuyard qui attaque par moments (faucon) : une fois Goku repéré, il alterne
     //   fuite (garde ses distances, recule si Goku s'approche) → attaque (fonce sur Goku, plus vite, un coup plus fort)
     //   → fuite...
+    // Avec un HawkDive sur le prefab (2026-12-01) : l'attaque = se placer aligné puis piquer sur Goku (DiveDone → fuite).
     // Toujours touchable. Se sert des styles de combat d'EnemyController (Ranged sans tir = fuite, Melee = attaque)
     [RequireComponent(typeof(EnemyController), typeof(Health))]
     public class FleeAndStrike : MonoBehaviour
@@ -54,6 +55,16 @@ namespace DBZ.Enemies
         private void OnChaseStarted()
         {
             BeginFlee();
+        }
+
+        // Phase d'attaque en cours (lu par le piqué HawkDive, qui ne part que pendant cette phase)
+        public bool IsAttacking => phase == Phase.Attack;
+
+        // Piqué fini (touché ou raté) : retour à la fuite
+        public void DiveDone()
+        {
+            if (phase == Phase.Attack)
+                BeginFlee();
         }
 
         private void OnMeleeAttackDone()
