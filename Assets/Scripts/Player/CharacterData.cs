@@ -139,6 +139,8 @@ namespace DBZ.Player
         [Tooltip("Directions où le personnage passe devant les ennemis pendant le coup d'épée (l'épée déborde de sa case). "
             + "Ailleurs (bas) : ordre normal, l'ennemi en dessous reste devant")]
         public DBZ.World.CellSides swordInFrontDirections = DBZ.World.CellSides.Up | DBZ.World.CellSides.Left | DBZ.World.CellSides.Right;
+        [Tooltip("Étincelle jouée sur chaque cible touchée par l'épée (coup normal et critique) ; vide = aucune")]
+        public DBZ.Combat.OneShotEffect swordImpactPrefab;
         [Tooltip("Saignement infligé par l'épée (secondes, 0 = aucun ; un nouveau coup la fait repartir de zéro)")]
         [Min(0f)] public float bleedDuration = 0f;
         [Tooltip("Dégâts de chaque tic de saignement")]

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DBZ.Enemies
 {
-    // Stase d'un boss (Cell) : à chaque seuil de PV (50 %, 25 %), il s'arrête, ne peut ni attaquer ni prendre de coups,
+    // Stase d'un boss (Cell, Yakon) : à chaque seuil de PV (50 %, 25 %), il s'arrête, ne peut ni attaquer ni prendre de coups,
     // devient translucide et pulse en vert dans une bulle, et invoque des sbires un peu plus loin.
     // La stase finit quand tous les sbires sont K.O. Les PV s'arrêtent pile au seuil (un gros coup ne saute pas une phase)
     [RequireComponent(typeof(Health), typeof(EnemyController))]
@@ -28,6 +28,10 @@ namespace DBZ.Enemies
         [Tooltip("Animation jouée en boucle pendant la stase (planche stase, de face ; vide = animation normale)")]
         [SerializeField] private Sprite[] stasisFrames;
         [SerializeField] private float stasisFramesPerSecond = 6f;
+        [Tooltip("Planche jouée une seule fois à l'entrée, dernière image gardée (Yakon) ; décoché = en boucle (Cell)")]
+        [SerializeField] private bool stasisFramesOnce = false;
+        [Tooltip("Sortie de stase : planche jouée à l'envers (dernière image → première) avant de repartir (Yakon)")]
+        [SerializeField] private bool reverseFramesOnExit = false;
         [Tooltip("Opacité du boss (1 = opaque)")]
         [Range(0f, 1f)]
         [SerializeField] private float alpha = 0.6f;
@@ -43,6 +47,8 @@ namespace DBZ.Enemies
 
         public bool IsInStasis { get; private set; }
 
+        private static readonly int IdleState = Animator.StringToHash("Idle");
+
         private Health health;
         private EnemyController controller;
         private SpriteRenderer spriteRenderer;
@@ -51,6 +57,8 @@ namespace DBZ.Enemies
         private Color normalColor;
         private int nextThreshold;
         private float stasisStart;
+        private bool isExiting;
+        private float exitStart;
         private readonly List<Health> minions = new List<Health>();
 
         private void Awake()
@@ -108,10 +116,15 @@ namespace DBZ.Enemies
         private void ExitStasis()
         {
             IsInStasis = false;
+            isExiting = false;
             health.IsInvulnerable = false;
             controller.IsPaused = false;
             if (HasStasisFrames && animator != null)
+            {
                 animator.enabled = true;
+                // Repart de l'attente : sinon l'Animator reprend l'état d'avant la stase (une image de coup)
+                animator.Play(IdleState, 0, 0f);
+            }
             if (spriteRenderer != null)
                 spriteRenderer.color = normalColor;
             ShowBubble(false);
@@ -121,6 +134,14 @@ namespace DBZ.Enemies
         {
             if (!IsInStasis)
                 return;
+
+            // Sortie à l'envers en cours : toujours invulnérable et immobile jusqu'à la première image
+            if (isExiting)
+            {
+                if (Time.time - exitStart >= stasisFrames.Length / stasisFramesPerSecond)
+                    ExitStasis();
+                return;
+            }
 
             // Fin : tous les sbires K.O. (ou disparus)
             bool anyAlive = false;
@@ -134,7 +155,16 @@ namespace DBZ.Enemies
             }
             if (!anyAlive)
             {
-                ExitStasis();
+                if (reverseFramesOnExit && HasStasisFrames)
+                {
+                    isExiting = true;
+                    exitStart = Time.time;
+                    if (spriteRenderer != null)
+                        spriteRenderer.color = normalColor;
+                    ShowBubble(false);
+                }
+                else
+                    ExitStasis();
                 return;
             }
 
@@ -162,7 +192,14 @@ namespace DBZ.Enemies
         {
             if (!IsInStasis || !HasStasisFrames || spriteRenderer == null)
                 return;
-            int frame = (int)((Time.time - stasisStart) * stasisFramesPerSecond) % stasisFrames.Length;
+            int last = stasisFrames.Length - 1;
+            int frame;
+            if (isExiting)
+                frame = Mathf.Max(0, last - (int)((Time.time - exitStart) * stasisFramesPerSecond));
+            else if (stasisFramesOnce)
+                frame = Mathf.Min(last, (int)((Time.time - stasisStart) * stasisFramesPerSecond));
+            else
+                frame = (int)((Time.time - stasisStart) * stasisFramesPerSecond) % stasisFrames.Length;
             spriteRenderer.sprite = stasisFrames[frame];
         }
 

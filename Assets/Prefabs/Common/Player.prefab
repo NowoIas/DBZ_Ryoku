@@ -364,6 +364,18 @@ MonoBehaviour:
   - {fileID: -630950919, guid: 661f8e5bacdaa5c4f9d732b201a43130, type: 3}
   - {fileID: -1389257585, guid: 661f8e5bacdaa5c4f9d732b201a43130, type: 3}
   showBlocked: 1
+  kiLossDigitSprites:
+  - {fileID: -4267824655601238369, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: -7610335838860586245, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: 4921081859553773598, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: 3250774946372296175, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: 506605902, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: 1545119627, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: -671854235, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: 2144674592, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: -630950919, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  - {fileID: -1389257585, guid: 2e5c8ed4227a4684da0c1d9d8e743486, type: 3}
+  kiLossRaisePixels: 9
   offset: {x: 0, y: 0.5}
   horizontalJitter: 4
 --- !u!114 &5978653041979736278

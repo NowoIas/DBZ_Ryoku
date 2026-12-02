@@ -218,6 +218,7 @@ MonoBehaviour:
   maxHealth: 50
   startHealthRatio: 1
   isAlly: 0
+  beamAimPixels: {x: 0, y: 14}
 --- !u!114 &4870545573480909169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,6 +247,8 @@ MonoBehaviour:
   repathInterval: 0.5
   avoidDuration: 2
   meleeDamage: 5
+  meleeReach: 1
+  kiDrainRatio: 0
   meleeHitTime: 0.5
   attackCooldown: 0.6
   projectilePrefab: {fileID: 8846146653489414916, guid: 4acda979694184549bd2acee1aca9503, type: 3}
@@ -276,6 +279,8 @@ MonoBehaviour:
   showHeal: 1
   damageDigitSprites: []
   showBlocked: 1
+  kiLossDigitSprites: []
+  kiLossRaisePixels: 9
   offset: {x: 0, y: 0.5}
   horizontalJitter: 4
 --- !u!114 &5629814108043289454
@@ -298,10 +303,31 @@ MonoBehaviour:
   - {fileID: 6370333046419774003, guid: 4c951b148496d524598fe2f5e6078b80, type: 3}
   deathFramesPerSecond: 6
   lyingDuration: 0.5
+  stoneMaterial: {fileID: 0}
+  stoneDuration: 0.6
+  stoneHoldDuration: 0.5
+  stoneShatter:
+    shardFrames: []
+    rockFrames: []
+    stoneMaterial: {fileID: 0}
+    shardCount: 6
+    shardFramesPerSecond: 12
+    shardSpread: 0.15
+    rockCount: 3
+    rockDistance: {x: 8, y: 18}
+    rockJumpPixels: 10
+    rockFlightDuration: 0.35
+    rockLandedDuration: 0.4
+    rockFadeDuration: 0.3
+  stoneShatterBodyPixels:
+    x: -14
+    y: -12
+    width: 28
+    height: 44
+  stoneShatterFeetPixels: 13
   explosionPrefab: {fileID: 5786865280097352709, guid: f856a307604846e4ba43f6ea23bc41b5, type: 3}
   explosionCount: 5
   explosionInterval: 0.16666667
-  explosionDuration: 0.33333334
   explosionCenterPixels: {x: 0, y: 16}
   explosionSpreadPixels: {x: 16, y: 16}
   explosionMinGapPixels: 12
@@ -387,6 +413,7 @@ MonoBehaviour:
   absorbFramesPerSecond: 8
   absorbDuration: 2
   healRatio: 0.2
+  healTicks: 8
   damageBonusPerNpc: 0.15
   speedBonusPerNpc: 0.1
   gainFlashColor: {r: 0.6, g: 1, b: 0.6, a: 1}

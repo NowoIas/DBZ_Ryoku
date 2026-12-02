@@ -41,6 +41,9 @@ Shader "DBZ/Tilemap Effects"
         _ScorchDuration("Duree de la trace apres le tir (secondes)", Float) = 2
         _ScorchDrop("Trace des rayons horizontaux : decalage vers le bas (pixels)", Float) = 14
         _EmberColor("Couleur des braises", Color) = (1, 0.6, 0.2, 1)
+        _AshColor("Sillon des rayons : bourrelet de cendre (bord bas, eclaire)", Color) = (0.62, 0.56, 0.5, 1)
+        _ScorchTipPixels("Sillon des rayons : longueur du bout a la couleur du rayon (pixels)", Float) = 32
+        _ScorchTipCool("Sillon des rayons : refroidissement du bout apres le tir (secondes)", Float) = 0.35
 
         [Header(Ondes circulaires (explosions))]
         _RingSpacing("Ecart entre deux anneaux (pixels)", Float) = 10
@@ -128,6 +131,9 @@ Shader "DBZ/Tilemap Effects"
                 float _ScorchDuration;
                 float _ScorchDrop;
                 half4 _EmberColor;
+                half4 _AshColor;
+                float _ScorchTipPixels;
+                float _ScorchTipCool;
                 float _RingSpacing;
                 float _WindPixels;
                 float _WindEdge;
@@ -148,6 +154,8 @@ Shader "DBZ/Tilemap Effects"
             float4 _WaterBeams[WATER_BEAM_COUNT];
             float4 _WaterBeamTimes[WATER_BEAM_COUNT];
             float4 _WaterBeamExtras[WATER_BEAM_COUNT];
+            // _WaterBeamColors : rayons : xyz = couleur du bout du sillon, w = décalage vers le bas (px, < 0 = _ScorchDrop)
+            float4 _WaterBeamColors[WATER_BEAM_COUNT];
 
             // Une vague vue de trois quarts (comme l'impact du Masenko) : bourrelet épais et clair sur le bord face à nous (bas),
             // fin sur le bord vu de dos (haut), moyen sur les côtés.
@@ -292,12 +300,26 @@ Shader "DBZ/Tilemap Effects"
                 return frac(sin(dot(float2(x, y), float2(12.9898, 78.233))) * 43758.5453);
             }
 
+            // Bruit doux le long du sillon (une valeur par unité, raccordées)
+            float GroundNoise(float x, float seed)
+            {
+                float i = floor(x);
+                float f = frac(x);
+                f = f * f * (3.0 - 2.0 * f);
+                return lerp(GroundRandom(i, seed), GroundRandom(i + 1.0, seed), f);
+            }
+
             // TERRE : trace brûlée sous les rayons (scorch, qui s'efface par grains après le tir, bords d'abord ; ember = braise).
             // Rayons : rien avant le passage du bout. Explosions (place de type 4, WaterRipples.AddScorch) : tache ronde
-            void BeamScorch(float2 positionWS, out half scorch, out half ember)
+            // Rayons : sillon creusé (forme « B3 ») : fond et paroi haute brûlés, bourrelet de cendre en bas (ash), mottes sur les côtés,
+            // bout du sillon à la couleur du rayon (heat, heatColor) qui refroidit après le tir
+            void BeamScorch(float2 positionWS, out half scorch, out half ember, out half ash, out half heat, out half3 heatColor)
             {
                 scorch = 0;
                 ember = 0;
+                ash = 0;
+                heat = 0;
+                heatColor = half3(0, 0, 0);
                 float2 ground = float2(1.0, 1.0 / _Flatten);
                 float2 pixel = floor(positionWS * 32.0);
                 float2 p = (pixel + 0.5) * ground;
@@ -341,16 +363,21 @@ Shader "DBZ/Tilemap Effects"
                     if (times.z < 0.5 || times.z > 1.5)
                         continue;
 
-                    float2 a = _WaterBeams[i].xy * 32.0 * ground;
-                    float2 ab = _WaterBeams[i].zw * 32.0 * ground - a;
+                    // Repère de l'écran, en pixels : le sillon fait 1 à 3 px de demi-largeur, à l'écran
+                    float2 pix = pixel + 0.5;
+                    float2 a = _WaterBeams[i].xy * 32.0;
+                    float2 ab = _WaterBeams[i].zw * 32.0 - a;
                     float len = max(length(ab), 0.001);
                     float2 dir = ab / len;
-                    // Rayon horizontal : il est tiré à hauteur des mains, la trace est au sol, plus bas à l'écran
-                    // (_ScorchDrop pixels d'écran, remis dans le repère du sol) ; rayon vertical : inchangé
-                    a.y -= _ScorchDrop / _Flatten * abs(dir.x);
-                    float along = dot(p - a, dir);
+                    // Rayon horizontal : tiré à hauteur des mains, le sillon est au sol, plus bas à l'écran (décalage propre au rayon,
+                    // sinon _ScorchDrop) ; rayon vertical : centré
+                    float4 beamColor = _WaterBeamColors[i];
+                    float drop = beamColor.w >= 0.0 ? beamColor.w : _ScorchDrop;
+                    a.y -= drop * abs(dir.x);
+                    float along = dot(pix - a, dir);
                     float alongIn = clamp(along, 0.0, len);
-                    float d = length(p - a - dir * alongIn);
+                    // Côté : vers le haut de l'écran (rayon horizontal) ou vers la gauche (vertical)
+                    float side = abs(dir.x) > 0.5 ? (pix.y - a.y) : (a.x - pix.x);
 
                     float speed = _WaterBeamExtras[i].x;
                     float localAge = age;
@@ -359,23 +386,56 @@ Shader "DBZ/Tilemap Effects"
                     if (localAge < 0.0)
                         continue;
                     float sinceEnd = times.w > 0.5 ? _Time.y - times.y : 0.0;
+                    if (along < 0.0 || along > len || sinceEnd >= _ScorchDuration)
+                        continue;
 
-                    // Trace : bande sous le rayon, de largeur irrégulière
-                    if (along >= 0.0 && along <= len && sinceEnd < _ScorchDuration)
+                    float fade = sinceEnd / max(_ScorchDuration, 0.01);
+                    float grain = GroundRandom(pixel.x + times.x, pixel.y);
+                    // Forme : demi-largeur irrégulière (creusée en 0,05 s), léger zigzag
+                    float halfWidth = (1.0 + GroundNoise(along / 6.0, times.x) * 1.6) * saturate(localAge / 0.05);
+                    float y = round(side - round(1.2 * (GroundNoise(along / 11.0, times.x + 3.0) - 0.5)));
+                    float dy = abs(y);
+                    bool inFurrow = false;
+                    if (dy <= halfWidth)
                     {
-                        float fade = sinceEnd / max(_ScorchDuration, 0.01);
-                        float width = _ScorchWidth * lerp(0.6, 1.0, GroundRandom(floor(along / 3.0), times.x));
-                        if (d < width)
+                        // Effacement par grains, bords d'abord (comme la trace d'avant)
+                        if (grain < saturate((1.0 - fade) * lerp(1.4, 0.9, dy / max(halfWidth, 0.5))))
                         {
-                            float grain = GroundRandom(pixel.x + times.x, pixel.y);
-                            if (grain < saturate((1.0 - fade) * lerp(1.4, 0.9, d / width)))
-                            {
-                                scorch = max(scorch, d < width * 0.5 ? 1.0 : 0.6);
-                                float spark = GroundRandom(pixel.y, pixel.x + 7.0);
-                                if (spark < 0.06 && fade < 0.35 && frac(_Time.y * 3.0 + spark * 17.0) < 0.6)
-                                    ember = 1.0;
-                            }
+                            // Fond et paroi haute dans l'ombre : brûlés à fond ; flancs : un peu moins
+                            bool deep = dy <= 0.6 || (y > 0.0 && dy > halfWidth - 1.0);
+                            scorch = max(scorch, deep ? 1.0 : 0.75);
+                            inFurrow = true;
                         }
+                    }
+                    else if (y < 0.0 && dy <= halfWidth + 1.0)
+                    {
+                        // Bourrelet de cendre en bas (face à nous), troué
+                        if (GroundRandom(pixel.x, pixel.y + 3.0) > 0.35 && grain < saturate((1.0 - fade) * 1.2))
+                            ash = 1.0;
+                    }
+                    // Mottes brûlées projetées sur les côtés, à 3-6 px
+                    float column = floor(along);
+                    if (GroundRandom(column, times.x + 5.0) < 0.06 && localAge > 0.05)
+                    {
+                        float clodSide = GroundRandom(column, times.x + 6.0) < 0.4 ? 1.0 : -1.0;
+                        float clodDist = 3.0 + floor(GroundRandom(column, times.x + 7.0) * 4.0);
+                        if (y == clodSide * clodDist && grain < saturate((1.0 - fade) * 1.3))
+                            scorch = max(scorch, 1.0);
+                    }
+                    if (inFurrow)
+                    {
+                        // Bout du sillon : couleur du rayon sur _ScorchTipPixels derrière le bout, refroidit après le tir
+                        float tip = saturate(1.0 - (len - along) / max(_ScorchTipPixels, 1.0));
+                        if (times.w > 0.5)
+                            tip *= saturate(1.0 - sinceEnd / max(_ScorchTipCool, 0.01));
+                        if (tip > heat)
+                        {
+                            heat = tip;
+                            heatColor = beamColor.rgb;
+                        }
+                        float spark = GroundRandom(pixel.y, pixel.x + 7.0);
+                        if (spark < 0.06 && fade < 0.35 && frac(_Time.y * 3.0 + spark * 17.0) < 0.6)
+                            ember = 1.0;
                     }
                 }
             }
@@ -452,8 +512,9 @@ Shader "DBZ/Tilemap Effects"
                     uv -= uvPerUnitX * (WindOffset(input.waterPos, input.uv, uvPerUnitX) / 32.0);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
 
-                half scorch, ember;
-                BeamScorch(input.waterPos, scorch, ember);
+                half scorch, ember, ash, heat;
+                half3 heatColor;
+                BeamScorch(input.waterPos, scorch, ember, ash, heat, heatColor);
 
                 // EAU : seulement les pixels de la couleur exacte de l'eau
                 half3 gap = abs(tex.rgb - _WaterColor.rgb);
@@ -466,6 +527,8 @@ Shader "DBZ/Tilemap Effects"
                 else if (tex.a > 0.5 && _ScorchStrength > 0.0)
                 {
                     tex.rgb *= lerp(half3(1.0, 1.0, 1.0), _ScorchColor.rgb, _ScorchStrength * scorch);
+                    tex.rgb = lerp(tex.rgb, _AshColor.rgb, 0.6 * _ScorchStrength * ash);
+                    tex.rgb = lerp(tex.rgb, heatColor, saturate(heat * 1.2));
                     if (ember > 0.5)
                         tex.rgb = _EmberColor.rgb;
                 }
@@ -542,6 +605,9 @@ Shader "DBZ/Tilemap Effects"
                 float _ScorchDuration;
                 float _ScorchDrop;
                 half4 _EmberColor;
+                half4 _AshColor;
+                float _ScorchTipPixels;
+                float _ScorchTipCool;
                 float _RingSpacing;
                 float _WindPixels;
                 float _WindEdge;
@@ -626,6 +692,9 @@ Shader "DBZ/Tilemap Effects"
                 float _ScorchDuration;
                 float _ScorchDrop;
                 half4 _EmberColor;
+                half4 _AshColor;
+                float _ScorchTipPixels;
+                float _ScorchTipCool;
                 float _RingSpacing;
                 float _WindPixels;
                 float _WindEdge;

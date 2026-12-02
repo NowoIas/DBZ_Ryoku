@@ -11,6 +11,9 @@ public class Projectile : MonoBehaviour
     // Durée de vie en secondes avant destruction automatique (utilisée seulement si maxDistance = 0)
     public float lifetime = 1f;
     public float damage = 10f;
+    [Tooltip("Ki retiré au joueur touché, en part des PV perdus (1 = autant que les PV ; 0 = aucun) : tirs de Yakon")]
+    [Min(0f)]
+    public float kiDrainRatio = 0f;
     // Peut casser les tuiles du calque Destructibles (rochers, cailloux...)
     public bool canDestroyObstacles = true;
     // Effet joué au centre de la case touchée (obstacle ou ennemi)
@@ -97,6 +100,9 @@ public class Projectile : MonoBehaviour
     public Transform HomingTarget { get; set; }
 
     private Vector2 direction;
+    // Sens du tir (zéro avant Launch) et niveau de hauteur actuel : lus par le sillage au sol (ProjectileGroundTrail)
+    public Vector2 Direction => direction;
+    public int Level => level;
     private Sprite[] frames;
     // Distance parcourue depuis l'apparition, en cases
     private float traveled;
@@ -415,7 +421,7 @@ public class Projectile : MonoBehaviour
         if (health != null && FiredByPlayer)
             PlayerCombat.Hit(health, damage);
         else if (health != null)
-            health.TakeDamage(damage);
+            KiDrain.Hit(health, damage, kiDrainRatio);
 
         // Le point de contact est sur le bord de la case : on avance un peu pour tomber dedans
         Vector2 insideHitCell = contactPoint + direction * 0.1f;

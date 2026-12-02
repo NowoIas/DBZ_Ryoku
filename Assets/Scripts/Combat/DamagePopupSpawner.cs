@@ -1,3 +1,4 @@
+using DBZ.Player;
 using UnityEngine;
 
 namespace DBZ.Combat
@@ -18,6 +19,11 @@ namespace DBZ.Combat
         [Tooltip("Afficher « 0 » en gris quand un coup ne fait rien (stase des boss)")]
         [SerializeField] private bool showBlocked = true;
 
+        [Tooltip("Chiffres du Ki perdu (coups de Yakon), 0 à 9 ; vide = pas de chiffre. Joueur seulement (PlayerKi)")]
+        [SerializeField] private Sprite[] kiLossDigitSprites = new Sprite[0];
+        [Tooltip("Le chiffre du Ki perdu apparaît ces pixels au-dessus de celui des PV (lisibles tous les deux)")]
+        [SerializeField] private int kiLossRaisePixels = 9;
+
         [Tooltip("Position d'apparition par rapport à l'objet, en cases")]
         [SerializeField] private Vector2 offset = new Vector2(0f, 0.5f);
 
@@ -25,10 +31,12 @@ namespace DBZ.Combat
         [SerializeField] private int horizontalJitter = 4;
 
         private Health health;
+        private PlayerKi ki;
 
         private void Awake()
         {
             health = GetComponent<Health>();
+            ki = GetComponent<PlayerKi>();
         }
 
         private void OnEnable()
@@ -36,6 +44,8 @@ namespace DBZ.Combat
             health.Damaged += OnDamaged;
             health.Healed += OnHealed;
             health.BlockedHit += OnBlockedHit;
+            if (ki != null)
+                ki.Drained += OnKiDrained;
         }
 
         private void OnDisable()
@@ -43,6 +53,18 @@ namespace DBZ.Combat
             health.Damaged -= OnDamaged;
             health.Healed -= OnHealed;
             health.BlockedHit -= OnBlockedHit;
+            if (ki != null)
+                ki.Drained -= OnKiDrained;
+        }
+
+        private void OnKiDrained(float amount)
+        {
+            if (kiLossDigitSprites == null || kiLossDigitSprites.Length < 10 || popupPrefab == null)
+                return;
+            float jitter = Random.Range(-horizontalJitter, horizontalJitter + 1) / 32f;
+            Vector3 position = transform.position + (Vector3)offset + new Vector3(jitter, kiLossRaisePixels / 32f, 0f);
+            DamagePopup popup = Instantiate(popupPrefab, position, Quaternion.identity);
+            popup.Show(Mathf.Max(1, Mathf.RoundToInt(amount)), false, false, false, kiLossDigitSprites);
         }
 
         private void OnBlockedHit()

@@ -19,6 +19,7 @@ MonoBehaviour:
   - {fileID: 22100000, guid: 3293b8ad96289c34aa2b4da85768b03e, type: 2}
   transformAtDetransformSpeed: 0
   transformAtDetransformSpeedPerStage: 
+  stagesWithoutRocks: 
   startSprite: {fileID: -45451206, guid: 260c6e746ede5de46925e02b1cd07f6c, type: 3}
   beamPrefab: {fileID: 0}
   transformedBeamPrefabs: []
@@ -52,6 +53,7 @@ MonoBehaviour:
   swordDamage: 20
   swordCooldown: 0.5
   swordInFrontDirections: 13
+  swordImpactPrefab: {fileID: 8648092690837655232, guid: eaaacc0ae0d7e0b43bd06110629b73b6, type: 3}
   bleedDuration: 3
   bleedDamage: 3
   bleedInterval: 0.5
@@ -86,6 +88,7 @@ MonoBehaviour:
   passiveIcon: {fileID: 0}
   kiBlastIcon: {fileID: 0}
   transformIcon: {fileID: 0}
+  transformedTransformIcons: []
   fusionIcon: {fileID: 0}
   beamIcon: {fileID: 0}
   chargedIcon: {fileID: 0}

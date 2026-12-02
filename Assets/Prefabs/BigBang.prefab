@@ -124,11 +124,23 @@ MonoBehaviour:
   maxDistance: 5
   damage: 50
   halfWidth: 1
+  fullWidthFromFrame: 5
   hitLayers:
     serializedVersion: 2
     m_Bits: 64
   hitRadius: 0.3
   canDestroyObstacles: 1
-  impactPrefab: {fileID: 8648092690837655232, guid: e8d4fcd4ca5ca0f42a66a0b5d535b278, type: 3}
+  impactPrefab: {fileID: 8648092690837655232, guid: f5e6636e25eccfd429bd8077419b9bb0, type: 3}
+  multiImpactPrefab: {fileID: 8648092690837655232, guid: b99cab6b57d20994dae1b25465537afb, type: 3}
+  makesWaterRipples: 1
+  wakeStartPixelsSmall: 10
+  wakeStartPixelsFull: 28
+  wakeSpreadPixels: 30
+  wakeDuration: 1.2
+  ringMaxPixels: 80
+  ringDuration: 1.2
+  scorchesGround: 1
+  scorchRadiusPixels: 40
+  scorchDuration: 3
   sortingLayerName: player
   sortingRank: 1

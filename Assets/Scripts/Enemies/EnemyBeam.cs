@@ -32,6 +32,11 @@ namespace DBZ.Enemies
 
         private EnemyController controller;
         private KamehamehaBeam activeBeam;
+        // Coroutine coupée de l'extérieur (stase, ballon, étourdissement : l'EnemyController arrête tout) : repéré
+        // quand la boucle du tir n'a plus tourné depuis une image, le rayon est alors relâché
+        private int lastTickFrame;
+        private SpriteRenderer shooterRenderer;
+        private int shooterBaseOrder;
 
         private void Awake()
         {
@@ -58,6 +63,8 @@ namespace DBZ.Enemies
             Health health = owner.GetComponent<Health>();
             SpriteRenderer spriteRenderer = owner.GetComponent<SpriteRenderer>();
             int baseOrder = spriteRenderer.sortingOrder;
+            shooterRenderer = spriteRenderer;
+            shooterBaseOrder = baseOrder;
 
             animator.Play(SpecialState, 0, 0f);
             float end = Time.time + chargeDuration;
@@ -78,6 +85,7 @@ namespace DBZ.Enemies
                     origin += Vector3.up * horizontalShotRowOffset;
                 activeBeam = Instantiate(beamPrefab, origin + (Vector3)direction, Quaternion.identity);
                 activeBeam.Launch(direction, owner.Level);
+                lastTickFrame = Time.frameCount;
             }
 
             // Tenu holdDuration, ou jusqu'au bout d'un duel de rayons ; battu (repoussé par Goku) : fin du tir
@@ -88,6 +96,7 @@ namespace DBZ.Enemies
                 // Comme le joueur : devant son rayon (haut, côtés), sous lui quand le rayon passe sous la cible (bas)
                 if (activeBeam != null)
                     spriteRenderer.sortingOrder = baseOrder + activeBeam.ShooterSortingOffset;
+                lastTickFrame = Time.frameCount;
                 yield return null;
             }
 
@@ -108,6 +117,16 @@ namespace DBZ.Enemies
             if (activeBeam != null)
                 activeBeam.Release();
             activeBeam = null;
+        }
+
+        private void LateUpdate()
+        {
+            if (activeBeam != null && lastTickFrame < Time.frameCount - 1)
+            {
+                ReleaseBeam();
+                if (shooterRenderer != null)
+                    shooterRenderer.sortingOrder = shooterBaseOrder;
+            }
         }
 
         // Cell détruit pendant le tir (coroutine arrêtée) : le rayon ne doit pas rester affiché

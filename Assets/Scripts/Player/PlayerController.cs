@@ -955,9 +955,22 @@ public class PlayerController : MonoBehaviour
             if (character.bleedDuration > 0f)
                 StatusEffects.Of(target).AddDamageOverTime(StatusEffects.Bleed, character.bleedDuration,
                     character.bleedDamage, character.bleedInterval, character.bleedIcon, character.bleedIconFrames);
-        }, includeSideCells: isCritical)); // critique : les 3 cases devant (dégâts + saignement)
+        }, includeSideCells: isCritical, onAnyHit: SpawnSwordImpact)); // critique : les 3 cases devant (dégâts + saignement)
         isSwordInFront = false;
         nextBeamTime = StartCooldown(ref beamCooldownTotal, character.swordCooldown);
+    }
+
+    // Étincelle de l'épée sur la cible touchée, à la hauteur de son corps (point visé des rayons, grands sprites),
+    // retournée quand le coup part vers la gauche ; au rang des impacts de son niveau
+    private void SpawnSwordImpact(Health target)
+    {
+        if (character.swordImpactPrefab == null || target == null)
+            return;
+        Vector3 position = target.transform.position + (Vector3)(target.BeamAimPixels / 32f);
+        var impact = Instantiate(character.swordImpactPrefab, position, Quaternion.identity);
+        impact.SetDirection(facing);
+        if (impact.TryGetComponent(out SpriteRenderer impactRenderer))
+            impactRenderer.sortingOrder += level * LevelMap.SortingOrdersPerLevel;
     }
 
     // Coup de poing de Goten (touche R) : comme un coup normal sur la case devant (critique possible), état SpecialShot (planche s3) ;
@@ -1570,7 +1583,7 @@ public class PlayerController : MonoBehaviour
     // onHit : appelé sur chaque cible ni alliée ni K.O. après le coup (saignement de l'épée de Trunks)
     // includeSideCells : frappe aussi les 2 cases voisines de la case devant, sur les côtés (critique de l'épée de Trunks)
     private void MeleeHit(float damage, bool isCritical, float stunDuration = 0f, Sprite stunIcon = null,
-        System.Action<Health> onHit = null, bool includeSideCells = false)
+        System.Action<Health> onHit = null, bool includeSideCells = false, System.Action<Health> onAnyHit = null)
     {
         Vector2 front = (Vector2)transform.position + facing;
         Vector2 side = new Vector2(-facing.y, facing.x);
@@ -1584,6 +1597,8 @@ public class PlayerController : MonoBehaviour
             if (targetHealth != null && HeightLevel.IsOnLevel(hit, level) && hitTargets.Add(targetHealth))
             {
                 PlayerCombat.Hit(targetHealth, damage, isCritical);
+                // Toute cible frappée, même alliée ou mise K.O. par ce coup (effet d'impact)
+                onAnyHit?.Invoke(targetHealth);
                 if (stunDuration > 0f && !targetHealth.IsAlly && !targetHealth.IsDead)
                     StatusEffects.Of(targetHealth).Lock(stunDuration, null, stunIcon);
                 if (onHit != null && !targetHealth.IsAlly && !targetHealth.IsDead)

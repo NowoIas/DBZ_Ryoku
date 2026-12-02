@@ -15,6 +15,7 @@ namespace DBZ.World
         private static readonly int BeamsId = Shader.PropertyToID("_WaterBeams");
         private static readonly int BeamTimesId = Shader.PropertyToID("_WaterBeamTimes");
         private static readonly int BeamExtrasId = Shader.PropertyToID("_WaterBeamExtras");
+        private static readonly int BeamColorsId = Shader.PropertyToID("_WaterBeamColors");
 
         // xy = début, zw = fin du rayon (monde, en cases)
         private static readonly Vector4[] beams = new Vector4[MaxBeams];
@@ -24,6 +25,8 @@ namespace DBZ.World
         // x = distance de départ (px), y = distance maximale (px), z = durée (s), w = nombre d'anneaux
         // (projectile : y = 0 → réglages du matériau ; rayon : x = vitesse d'avancée en cases par seconde)
         private static readonly Vector4[] extras = new Vector4[MaxBeams];
+        // Rayons : couleur du bout du sillon brûlé (xyz) et décalage du sillon vers le bas en pixels (w, < 0 = celui du matériau)
+        private static readonly Vector4[] colors = new Vector4[MaxBeams];
         // Rayon qui tient chaque place tant qu'il tire (null : place libre, ou vagues en train de s'éteindre)
         private static readonly Object[] owners = new Object[MaxBeams];
 
@@ -44,7 +47,9 @@ namespace DBZ.World
 
         // Appelé à chaque image par un rayon qui tire : son tracé actuel, du départ au bout
         // cellsPerSecond : vitesse d'avancée du rayon, pour le sillage en V qui suit son bout (0 = pas de V)
-        public static void SetBeam(Object owner, Vector2 start, Vector2 end, float cellsPerSecond = 0f)
+        // scorchTipColor : couleur du bout du sillon brûlé ; scorchDropPixels : sillon sous un rayon horizontal (< 0 = réglage du matériau)
+        public static void SetBeam(Object owner, Vector2 start, Vector2 end, float cellsPerSecond = 0f,
+            Color scorchTipColor = default, float scorchDropPixels = -1f)
         {
             int slot = SlotOf(owner);
             if (slot < 0)
@@ -57,6 +62,7 @@ namespace DBZ.World
                 extras[slot] = new Vector4(cellsPerSecond, 0f, 0f, 0f);
             }
             beams[slot] = new Vector4(start.x, start.y, end.x, end.y);
+            colors[slot] = new Vector4(scorchTipColor.r, scorchTipColor.g, scorchTipColor.b, scorchDropPixels);
             Upload();
         }
 
@@ -163,6 +169,7 @@ namespace DBZ.World
             Shader.SetGlobalVectorArray(BeamsId, beams);
             Shader.SetGlobalVectorArray(BeamTimesId, times);
             Shader.SetGlobalVectorArray(BeamExtrasId, extras);
+            Shader.SetGlobalVectorArray(BeamColorsId, colors);
         }
     }
 }

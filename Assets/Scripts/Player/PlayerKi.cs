@@ -132,6 +132,21 @@ namespace DBZ.Player
             }
         }
 
+        // Paramètre : Ki réellement retiré (chiffre de perte de Ki au-dessus du joueur)
+        public event Action<float> Drained;
+
+        // Ki retiré par un coup ennemi (Yakon) : jauge de la forme en cours, jamais sous 0.
+        // Personnage qui paie en PV (Piccolo) : rien. Renvoie le Ki réellement retiré
+        public float Drain(float amount)
+        {
+            if (!UsesKi || amount <= 0f || Current <= 0f)
+                return 0f;
+            float drained = Mathf.Min(Current, amount);
+            Current -= drained;
+            Drained?.Invoke(drained);
+            return drained;
+        }
+
         // À appeler au début de l'animation de tir : paie le coût et coupe la recharge
         public bool TryStartKiBlast()
         {

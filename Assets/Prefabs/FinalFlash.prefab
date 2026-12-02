@@ -46,7 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Combat.KamehamehaBeam
   startSprite: {fileID: -3821006455369274668, guid: b3f59c5f2ab814f41bbbf61c775e5b53, type: 3}
   startSprites: []
-  impactSprites: []
+  impactSprites:
+  - {fileID: 7444325213813261114, guid: 29666bb28d00e614aaa6087c88313685, type: 3}
+  - {fileID: -637276526035843307, guid: 29666bb28d00e614aaa6087c88313685, type: 3}
+  - {fileID: -2790319034278258024, guid: 29666bb28d00e614aaa6087c88313685, type: 3}
+  - {fileID: -4731334682460634762, guid: 29666bb28d00e614aaa6087c88313685, type: 3}
   releaseTrailSprite: {fileID: 0}
   headSprite: {fileID: 0}
   headSprites: []
@@ -79,6 +83,7 @@ MonoBehaviour:
   canDestroyObstacles: 1
   piercesTargets: 0
   firedByEnemy: 0
+  kiDrainRatio: 0
   impactAtTip: 0
   targetOverlapPixels: 8
   openDuration: 0.05
@@ -89,9 +94,27 @@ MonoBehaviour:
   startBehindPlayerDirections: 1
   tipBehindTargetDirections: 2
   makesWaterRipples: 1
+  scorchTipColor: {r: 0.972549, g: 0.8156863, b: 0, a: 1}
+  scorchDropPixels: 20
+  aimSlopePixelsPerCell: 8
   clashPower: 1
   clashPushCellsPerSecond: 2
   clashSprites:
-  - {fileID: -2703793478997954923, guid: c13743b4513301d4ca5caf4ba5b65fcb, type: 3}
-  - {fileID: 3111147622334850017, guid: c13743b4513301d4ca5caf4ba5b65fcb, type: 3}
+  - {fileID: 21300000, guid: 71a9c079aab78b94da25383375f37b17, type: 3}
   clashFramesPerSecond: 8
+  clashShakePixels: 1
+  clashShakeInterval: 0.1
+  clashOrbSprites:
+  - {fileID: 21300000, guid: 76e59781d6133d54d947164e30e62bc0, type: 3}
+  - {fileID: 21300000, guid: f78b342ec5c26d44db0d6f1a87dd438e, type: 3}
+  clashOrbCount: 11
+  clashOrbStartPixels: {x: 38, y: 50}
+  clashOrbEndPixels: 10
+  clashOrbDuration: 0.4
+  clashOrbFlatten: 0.55
+  clashStarSprites:
+  - {fileID: 4417370907491076006, guid: 3499765050acccb42ac3347e2f4ecda7, type: 3}
+  - {fileID: 7367846562417753274, guid: 3499765050acccb42ac3347e2f4ecda7, type: 3}
+  clashStarFramesPerSecond: 10
+  clashHue: 52
+  clashSaturation: 2.5

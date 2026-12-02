@@ -15,6 +15,8 @@ namespace DBZ.Combat
         [SerializeField] private bool oneFramePerDirection;
         [Tooltip("Mode une image par direction : durée d'affichage (s)")]
         [SerializeField] private float displayDuration = 0.1f;
+        [Tooltip("Effet dessiné vers la droite : retourné quand le tir part vers la gauche (étincelles dans le sens du coup)")]
+        [SerializeField] private bool flipWithDirection;
 
         private SpriteRenderer spriteRenderer;
         private float elapsed;
@@ -22,6 +24,18 @@ namespace DBZ.Combat
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+            if (frames != null && frames.Length > 0)
+                spriteRenderer.sprite = frames[0];
+        }
+
+        // Effet créé par code (sillage du Ki Blast) : images et vitesse données à la création
+        public void Play(Sprite[] newFrames, float newFramesPerSecond)
+        {
+            frames = newFrames;
+            framesPerSecond = newFramesPerSecond;
+            elapsed = 0f;
+            if (spriteRenderer == null)
+                spriteRenderer = GetComponent<SpriteRenderer>();
             if (frames.Length > 0)
                 spriteRenderer.sprite = frames[0];
         }
@@ -29,6 +43,8 @@ namespace DBZ.Combat
         // Sens du tir qui a provoqué l'effet (diagonale : l'axe dominant, horizontal à égalité)
         public void SetDirection(Vector2 direction)
         {
+            if (flipWithDirection)
+                spriteRenderer.flipX = direction.x < 0f;
             if (!oneFramePerDirection || frames.Length < 4)
                 return;
             int index;

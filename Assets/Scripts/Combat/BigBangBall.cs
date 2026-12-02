@@ -44,8 +44,12 @@ namespace DBZ.Combat
         [SerializeField] private LayerMask hitLayers;
         [SerializeField] private float hitRadius = 0.3f;
         [SerializeField] private bool canDestroyObstacles = true;
-        [Tooltip("Effet joué sur chaque case touchée (sur la case centrale contre un mur)")]
+        [Tooltip("Explosion quand une seule case est touchée (sur la cible, à la hauteur de son corps), contre un mur "
+            + "(case centrale) ou avec la petite boule (big_bang_impact_single)")]
         [SerializeField] private OneShotEffect impactPrefab;
+        [Tooltip("Explosion quand plusieurs cases sont touchées, centrée sur la case du milieu (big_bang_impact_multi) ; "
+            + "vide = l'effet ci-dessus sur chaque case touchée")]
+        [SerializeField] private OneShotEffect multiImpactPrefab;
 
         [Header("Eau (WaterRipples, shader des tilemaps)")]
         [Tooltip("La boule laisse un sillage en V sur l'eau qu'elle survole, et des anneaux quand elle explose")]
@@ -225,9 +229,12 @@ namespace DBZ.Combat
         {
             var hitTargets = new HashSet<Health>();
             bool hitSomething = false;
+            // Cases touchées et, pour chacune, le corps visé (point visé des rayons, grands sprites)
+            var hitCells = new List<Vector2>();
             foreach (var cell in RowCells(index))
             {
                 bool hitCell = false;
+                Vector2 aim = cell;
                 foreach (var hit in Physics2D.OverlapCircleAll(cell, hitRadius, hitLayers))
                 {
                     if (!HeightLevel.IsOnLevel(hit, level))
@@ -237,20 +244,28 @@ namespace DBZ.Combat
                     var health = hit.GetComponentInParent<Health>();
                     if (health != null && hitTargets.Add(health))
                         PlayerCombat.Hit(health, damage);
+                    if (health != null)
+                        aim = cell + health.BeamAimPixels / 32f;
 
                     if (canDestroyObstacles && hit.TryGetComponent(out DestructibleTilemap destructibles))
                         destructibles.TakeDamage(cell, damage);
                 }
                 if (hitCell)
                 {
-                    SpawnImpact(cell);
+                    hitCells.Add(aim);
                     hitSomething = true;
                 }
             }
 
-            // Contre un mur, sans rien d'autre de touché : l'effet sur la case centrale
+            // Plusieurs cases touchées : une grande explosion au milieu ; une seule : l'explosion sur la cible ;
+            // contre un mur, sans rien d'autre de touché : sur la case centrale
+            if (hitCells.Count > 1 && multiImpactPrefab != null)
+                SpawnImpact(multiImpactPrefab, RowCenter(index));
+            else
+                foreach (var aim in hitCells)
+                    SpawnImpact(impactPrefab, aim);
             if (againstWall && !hitSomething)
-                SpawnImpact(RowCenter(index));
+                SpawnImpact(impactPrefab, RowCenter(index));
             if (makesWaterRipples)
             {
                 // Anneaux depuis le bord de la boule ; petite boule : plus petits
@@ -269,11 +284,11 @@ namespace DBZ.Combat
             WaterRipples.EndProjectile(this);
         }
 
-        private void SpawnImpact(Vector2 cell)
+        private void SpawnImpact(OneShotEffect prefab, Vector2 position)
         {
-            if (impactPrefab == null)
+            if (prefab == null)
                 return;
-            var impact = Instantiate(impactPrefab, cell, Quaternion.identity);
+            var impact = Instantiate(prefab, position, Quaternion.identity);
             impact.SetDirection(direction);
             if (impact.TryGetComponent(out SpriteRenderer impactRenderer))
                 impactRenderer.sortingOrder += level * LevelMap.SortingOrdersPerLevel;

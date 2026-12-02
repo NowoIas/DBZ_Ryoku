@@ -80,6 +80,9 @@ namespace DBZ.Combat
         [Tooltip("Rayon tiré par un ennemi (Kamehameha de Cell) : blesse Goku et les alliés (Hit Layers : ajouter Player), "
             + "ne compte pas comme un coup du joueur")]
         [SerializeField] private bool firedByEnemy = false;
+        [Tooltip("Rayon ennemi : Ki retiré au joueur touché, en part des PV perdus (1 = autant que les PV ; 0 = aucun) : Final Flash de Yakon")]
+        [Min(0f)]
+        [SerializeField] private float kiDrainRatio = 0f;
         [Tooltip("Impact toujours dessiné au bout du rayon tant que la touche est tenue, même sans rien toucher (Makankosappo)")]
         [SerializeField] private bool impactAtTip = false;
         [Tooltip("Arrêté par un ennemi, une cible ou un obstacle cassable : le bout du rayon avance de ces pixels dans sa case, "
@@ -113,6 +116,16 @@ namespace DBZ.Combat
         [SerializeField] private CellSides tipBehindTargetDirections = CellSides.Down;
         [Tooltip("Le rayon fait des vaguelettes sur l'eau autour de lui (WaterRipples, shader des tilemaps)")]
         [SerializeField] private bool makesWaterRipples = true;
+        [Tooltip("Sillon brûlé au sol : couleur du bout (dernière case sous le bout du rayon), qui refroidit après le tir")]
+        [SerializeField] private Color scorchTipColor = new Color(0.78f, 0.97f, 0.97f, 1f);
+        [Tooltip("Sillon brûlé sous un rayon horizontal : tant de pixels sous la ligne du tir (< 0 = réglage du matériau TilemapEffects)")]
+        [SerializeField] private float scorchDropPixels = -1f;
+
+        [Header("Pente vers la cible")]
+        [Tooltip("Le rayon tourne d'un petit angle autour des mains pour arriver au point visé de sa cible "
+            + "(Health.beamAimPixels) ou, en duel, à la hauteur commune des deux rayons. Pente maximale en pixels par case ; 0 = toujours droit")]
+        [Min(0f)]
+        [SerializeField] private float aimSlopePixelsPerCell = 8f;
 
         [Header("Duel de rayons (face à face)")]
         [Tooltip("Puissance face à un autre rayon sur la même ligne, en sens inverse : le plus fort repousse l'autre. "
@@ -125,6 +138,38 @@ namespace DBZ.Combat
         [SerializeField] private Sprite[] clashSprites = new Sprite[0];
         [Tooltip("Vitesse d'alternance de la boule du point de contact (images par seconde)")]
         [SerializeField] private float clashFramesPerSecond = 8f;
+        [Tooltip("Tremblement de la boule du point de contact (pixels, 0 = aucun)")]
+        [Min(0)]
+        [SerializeField] private int clashShakePixels = 1;
+        [Tooltip("Durée entre deux positions du tremblement (secondes)")]
+        [Min(0.01f)]
+        [SerializeField] private float clashShakeInterval = 0.1f;
+        [Tooltip("Petites boules aspirées par la boule du point de contact : moyenne puis petite (elle rétrécit en approchant)")]
+        [SerializeField] private Sprite[] clashOrbSprites = new Sprite[0];
+        [Tooltip("Nombre de petites boules aspirées en même temps")]
+        [Min(0)]
+        [SerializeField] private int clashOrbCount = 11;
+        [Tooltip("Distance de départ des petites boules (pixels, mini / maxi)")]
+        [SerializeField] private Vector2 clashOrbStartPixels = new Vector2(38f, 50f);
+        [Tooltip("Distance d'arrivée des petites boules, où elles disparaissent dans la grosse (pixels)")]
+        [Min(0f)]
+        [SerializeField] private float clashOrbEndPixels = 10f;
+        [Tooltip("Durée du trajet d'une petite boule jusqu'à la grosse (secondes)")]
+        [Min(0.05f)]
+        [SerializeField] private float clashOrbDuration = 0.4f;
+        [Tooltip("Aplatissement vertical des trajets (vue de trois quarts ; 1 = cercle)")]
+        [Range(0.1f, 1f)]
+        [SerializeField] private float clashOrbFlatten = 0.55f;
+        [Tooltip("Étoile pâle derrière les rayons, en alternance (beam_clash_star)")]
+        [SerializeField] private Sprite[] clashStarSprites = new Sprite[0];
+        [Tooltip("Vitesse d'alternance de l'étoile (images par seconde)")]
+        [Min(0.1f)]
+        [SerializeField] private float clashStarFramesPerSecond = 10f;
+        [Tooltip("Teinte des boules du duel pour ce rayon (degrés, 0-360) ; négatif = couleurs d'origine (Kamehameha)")]
+        [SerializeField] private float clashHue = -1f;
+        [Tooltip("Saturation des boules teintées, multipliée (couleurs d'origine très pâles)")]
+        [Min(0f)]
+        [SerializeField] private float clashSaturation = 2.5f;
 
         public bool IsReleased { get; private set; }
         public float Cooldown => cooldown;
@@ -133,6 +178,18 @@ namespace DBZ.Combat
         public bool FiredByEnemy => firedByEnemy;
         public Sprite[] ClashSprites => clashSprites;
         public float ClashFramesPerSecond => clashFramesPerSecond;
+        public int ClashShakePixels => clashShakePixels;
+        public float ClashShakeInterval => clashShakeInterval;
+        public Sprite[] ClashOrbSprites => clashOrbSprites;
+        public int ClashOrbCount => clashOrbCount;
+        public Vector2 ClashOrbStartPixels => clashOrbStartPixels;
+        public float ClashOrbEndPixels => clashOrbEndPixels;
+        public float ClashOrbDuration => clashOrbDuration;
+        public float ClashOrbFlatten => clashOrbFlatten;
+        public Sprite[] ClashStarSprites => clashStarSprites;
+        public float ClashStarFramesPerSecond => clashStarFramesPerSecond;
+        public float ClashHue => clashHue;
+        public float ClashSaturation => clashSaturation;
         public Vector2 Direction => direction;
         public int LaunchLevel => launchLevel;
         public string SortingLayerName => sortingLayerName;
@@ -143,6 +200,13 @@ namespace DBZ.Combat
         public bool IsClashing => clash != null;
         // Repoussé jusqu'à son tireur par un rayon plus fort : relâché
         public bool IsBeaten { get; private set; }
+
+        // Pente vers la cible : décalage visé au bout du rayon (pixels, perpendiculaire au tir, repère du rayon)
+        private float aimPixels;
+        // Copies tournées des images du rayon (les images d'origine sont cachées), réutilisées
+        private readonly System.Collections.Generic.List<SpriteRenderer> slices = new System.Collections.Generic.List<SpriteRenderer>();
+        private readonly System.Collections.Generic.List<int> sliceSources = new System.Collections.Generic.List<int>();
+        private int slicesUsed;
 
         // Rayons tenus en cours (duels)
         private static readonly System.Collections.Generic.List<KamehamehaBeam> ActiveBeams =
@@ -165,10 +229,27 @@ namespace DBZ.Combat
         private SpriteRenderer[] cells;
         // Morceau de corps sous le départ, quand celui-ci est reculé vers les mains (null sinon)
         private SpriteRenderer startFiller;
+        // Position du bouchage du départ (morceau entier) et largeur du trou qu'il bouche, en pixels
+        private Vector3 startFillerPosition;
+        private int startFillerGapPixels;
+        // Corps coupé à la largeur du trou (quand le morceau suivant n'est pas du corps), créé une fois par image
+        private readonly System.Collections.Generic.Dictionary<Sprite, Sprite> cutFillerSprites =
+            new System.Collections.Generic.Dictionary<Sprite, Sprite>();
         // Morceau de corps derrière le bout avancé dans la case de la cible (targetOverlapPixels), bouche le trou laissé
         private SpriteRenderer endFiller;
         // Bout de corps raccourci devant le départ, quand lui seul est affiché devant la cible (Final Flash à une case libre)
         private SpriteRenderer tipExtension;
+        // Impact posé sur le départ quand lui seul est affiché (un morceau par case : Final Flash collé à la cible ou à une case d'elle) :
+        // moitié avant de l'image d'impact, de la 1re colonne où le départ a toute son épaisseur jusqu'au point de contact
+        private SpriteRenderer startImpact;
+        private readonly System.Collections.Generic.Dictionary<Sprite, Sprite> startImpactSprites =
+            new System.Collections.Generic.Dictionary<Sprite, Sprite>();
+        // Colonne (px) du départ à partir de laquelle il a l'épaisseur du corps (Final Flash : 15, avant = arrière arrondi)
+        private const int StartImpactFromColumn = 15;
+        // État de l'image, lu par UpdateStartImpact
+        private bool hittingNow;
+        private bool underTargetNow;
+        private int blockedIndexNow = -1;
         // Départ dessiné par direction (Big Bang Kamehameha), null sinon ; ses images, selon la direction du tir
         private SpriteRenderer launch;
         private Sprite[] launchSprites;
@@ -246,6 +327,8 @@ namespace DBZ.Combat
                 filler.transform.SetParent(transform, false);
                 float segmentLength = 1f / segmentsPerCell;
                 filler.transform.localPosition = new Vector3(0.5f * segmentLength - 0.5f + along + segmentLength, 0f, 0f) + across;
+                startFillerPosition = filler.transform.localPosition;
+                startFillerGapPixels = Mathf.RoundToInt(-along * 32f);
                 startFiller = filler.AddComponent<SpriteRenderer>();
                 startFiller.sortingLayerName = sortingLayerName;
                 startFiller.enabled = false;
@@ -262,6 +345,14 @@ namespace DBZ.Combat
                 tipExtension.transform.SetParent(transform, false);
                 tipExtension.sortingLayerName = sortingLayerName;
                 tipExtension.enabled = false;
+            }
+
+            if (segmentsPerCell == 1 && impactSprites.Length > 0)
+            {
+                startImpact = new GameObject("StartImpact").AddComponent<SpriteRenderer>();
+                startImpact.transform.SetParent(transform, false);
+                startImpact.sortingLayerName = sortingLayerName;
+                startImpact.enabled = false;
             }
 
             // Départ par direction : image non tournée (le rayon l'est), posée sur la case devant le personnage
@@ -481,6 +572,10 @@ namespace DBZ.Combat
 
             // Des cases aux morceaux affichés (identiques avec un morceau par case)
             int visibleSegments = Mathf.Min(Mathf.CeilToInt(grown * segmentsPerCell), visible * segmentsPerCell);
+            // En duel : bout arrêté au morceau le plus proche du point de contact (pas au suivant) : il ne dépasse
+            // jamais de plus d'un demi-morceau, caché par la boule (Final Flash : morceaux de 32 px)
+            if (clash != null)
+                visibleSegments = Mathf.Clamp(Mathf.RoundToInt(clash.LengthOf(this) * segmentsPerCell), 1, visibleSegments);
             int trailIndex = Mathf.FloorToInt(trail * segmentsPerCell);
             if (IsReleased && trailIndex >= visibleSegments)
             {
@@ -493,7 +588,8 @@ namespace DBZ.Combat
             if (makesWaterRipples && !IsReleased)
             {
                 Vector2 beamStart = CellCenter(0) - direction * 0.5f;
-                WaterRipples.SetBeam(this, beamStart, beamStart + direction * ((float)visibleSegments / segmentsPerCell), cellsPerSecond);
+                WaterRipples.SetBeam(this, beamStart, beamStart + direction * ((float)visibleSegments / segmentsPerCell), cellsPerSecond,
+                    scorchTipColor, scorchDropPixels);
             }
             // Bout avancé dans la case de la cible : arrêté par un objet (pas un mur), pas collé à lui, rayon arrivé jusqu'à lui
             bool reachesTarget = target != null && blockedIndex > 0 && visibleSegments == blockedIndex * segmentsPerCell;
@@ -513,8 +609,150 @@ namespace DBZ.Combat
             UpdateSprites(visibleSegments, isHitting, trailIndex, underTarget);
             UpdateTipOverlap(visibleSegments, reachesTarget && !(IsReleased && trailIndex >= visibleSegments - 1));
             UpdateImpactAgainstStart(visibleSegments);
+            hittingNow = isHitting;
+            underTargetNow = underTarget;
+            blockedIndexNow = blockedIndex;
+            UpdateStartImpact(visibleSegments);
             // Après l'avancée du bout : la coupure du départ suit la position réelle de l'impact
             UpdateLaunch(visibleSegments, trailIndex, underTarget, isHitting);
+            if (!IsReleased)
+                aimPixels = AimPixels(target, blockedIndex);
+            UpdateTilt(visibleSegments);
+        }
+
+        // Décalage visé au bout du rayon, en pixels, perpendiculaire au tir : point visé de la cible touchée,
+        // ou hauteur commune des deux rayons en duel ; 0 sans cible (contre un mur, dans le vide)
+        private float AimPixels(Collider2D target, int blockedIndex)
+        {
+            Vector3 world;
+            if (clash != null)
+            {
+                KamehamehaBeam other = clash.Other(this);
+                if (other == null)
+                    return 0f;
+                world = (other.AxisOffset - AxisOffset) / 2f;
+            }
+            else if (target != null && blockedIndex > 0)
+            {
+                var health = target.GetComponentInParent<Health>();
+                if (health == null)
+                    return 0f;
+                Vector3 aim = health.transform.position + (Vector3)(health.BeamAimPixels / 32f);
+                Vector3 axis = (Vector3)CellCenter(blockedIndex) + AxisOffset;
+                world = aim - axis;
+            }
+            else
+                return 0f;
+            // Repère du rayon (tourné dans le sens du tir) : la composante y est perpendiculaire au tir
+            return Mathf.Round((Quaternion.Inverse(transform.rotation) * world).y * 32f);
+        }
+
+        // Pente : tout le rayon tourne d'un petit angle autour du bord arrière du départ (les mains), pour que son bout arrive
+        // à la hauteur visée. Les morceaux d'origine ne sont pas déplacés (d'autres étapes posent leur position) : ils sont
+        // cachés (forceRenderingOff, l'enabled reste lu par la fermeture) et redessinés par des copies tournées
+        private void UpdateTilt(int visible)
+        {
+            ForEachBeamRenderer((sr, source) => sr.forceRenderingOff = false);
+            if (launch != null)
+                launch.forceRenderingOff = false;
+            slicesUsed = 0;
+
+            int last = visible - 1;
+            float segment = 1f / segmentsPerCell;
+            // Départ dessiné par direction (boule dans les mains, Gogeta) : le rayon tourne autour du centre de la boule
+            bool hasLaunch = launch != null && launch.enabled && launch.sprite != null;
+            Vector3 pivot = new Vector3(segmentPositions[0].x - segment / 2f, segmentPositions[0].y, 0f);
+            if (hasLaunch)
+            {
+                pivot = transform.InverseTransformPoint(launch.transform.position);
+                pivot.z = 0f;
+            }
+            float from = segmentPositions[0].x + segment / 2f;
+            float to = last >= 0 ? cells[last].transform.localPosition.x + segment / 2f : from;
+            float maxAim = aimSlopePixelsPerCell * Mathf.Max(0f, to - from);
+            float aim = Mathf.Clamp(aimPixels, -maxAim, maxAim);
+            if (last >= 1 && Mathf.Abs(aim) >= 1f && to > pivot.x)
+            {
+                // Angle pour que le bout (à la distance « to » des mains) monte ou descende de « aim » pixels
+                float angle = Mathf.Atan2(aim / 32f, to - pivot.x) * Mathf.Rad2Deg;
+                Quaternion tilt = Quaternion.Euler(0f, 0f, angle);
+                ForEachBeamRenderer((sr, source) =>
+                {
+                    if (!sr.enabled || sr.sprite == null)
+                        return;
+                    sr.forceRenderingOff = true;
+                    var copy = NextSlice(source, sr);
+                    copy.sprite = sr.sprite;
+                    copy.transform.localPosition = pivot + tilt * (sr.transform.localPosition - pivot);
+                    copy.transform.localRotation = tilt * sr.transform.localRotation;
+                    // Un pixel de plus en longueur : tournés, les morceaux bout à bout laissaient des trous d'1 pixel entre eux
+                    Vector3 scale = sr.transform.localScale;
+                    float width = sr.sprite.rect.width;
+                    copy.transform.localScale = new Vector3(scale.x * (width + 1f) / width, scale.y, scale.z);
+                });
+                // La boule et son halo tournent du même angle autour de leur centre : ils restent dans les mains
+                if (hasLaunch)
+                {
+                    launch.forceRenderingOff = true;
+                    var copy = NextSlice(0, launch);
+                    copy.sprite = launch.sprite;
+                    copy.transform.position = launch.transform.position;
+                    copy.transform.rotation = Quaternion.Euler(0f, 0f, angle) * launch.transform.rotation;
+                }
+            }
+            for (int k = slicesUsed; k < slices.Count; k++)
+                slices[k].enabled = false;
+        }
+
+        // Images du rayon qui tournent avec lui (le départ dessiné par direction, non tourné, reste à part), et le morceau
+        // dont chacune suit l'affichage et l'épaisseur pendant la fermeture
+        private void ForEachBeamRenderer(System.Action<SpriteRenderer, int> action)
+        {
+            for (int i = 0; i < cells.Length; i++)
+                action(cells[i], i);
+            int lastIndex = Mathf.Max(0, lastVisible - 1);
+            if (startFiller != null)
+                action(startFiller, Mathf.Min(1, cells.Length - 1));
+            if (endFiller != null)
+                action(endFiller, lastIndex);
+            if (tipExtension != null)
+                action(tipExtension, 0);
+            if (startImpact != null)
+                action(startImpact, 0);
+        }
+
+        private SpriteRenderer NextSlice(int source, SpriteRenderer from)
+        {
+            SpriteRenderer slice;
+            if (slicesUsed < slices.Count)
+                slice = slices[slicesUsed];
+            else
+            {
+                slice = new GameObject("Slice").AddComponent<SpriteRenderer>();
+                slice.transform.SetParent(transform, false);
+                slices.Add(slice);
+                sliceSources.Add(source);
+            }
+            sliceSources[slicesUsed] = source;
+            slicesUsed++;
+            slice.enabled = true;
+            slice.sortingLayerID = from.sortingLayerID;
+            slice.sortingOrder = from.sortingOrder;
+            slice.color = from.color;
+            slice.transform.localScale = from.transform.localScale;
+            return slice;
+        }
+
+        // Fermeture : les copies suivent l'épaisseur et l'affichage de leur morceau
+        private void SyncSlices()
+        {
+            for (int k = 0; k < slicesUsed; k++)
+            {
+                var cell = cells[sliceSources[k]];
+                slices[k].enabled = cell.enabled;
+                Vector3 scale = slices[k].transform.localScale;
+                slices[k].transform.localScale = new Vector3(scale.x, cell.transform.localScale.y, scale.z);
+            }
         }
 
         // Toutes les cases se referment en même temps, sur place
@@ -545,6 +783,7 @@ namespace DBZ.Combat
             }
             UpdateStartFiller();
             UpdateEndFiller(releaseVisible);
+            SyncSlices();
             // Le bout devant le départ se referme avec lui
             if (tipExtension != null && tipExtension.enabled)
             {
@@ -608,7 +847,7 @@ namespace DBZ.Combat
             if (!firedByEnemy)
                 PlayerCombat.Hit(health, damage);
             else if (!health.IsDead)
-                health.TakeDamage(damage);
+                KiDrain.Hit(health, damage, kiDrainRatio);
         }
 
         // Rayon qui traverse : frappe une fois par intervalle chaque cible des cases 0 à count - 1 (à leur niveau).
@@ -699,6 +938,9 @@ namespace DBZ.Combat
                     sr.sprite = OrBody(startSprites[(int)(Time.time * animationFramesPerSecond) % startSprites.Length]);
                 else if (i == 0 && startSprite != null)
                     sr.sprite = startSprite;
+                // En duel : bout fait de corps, caché par la boule (l'impact dépassait dessous, ex. pointes du Final Flash)
+                else if (i == last && clash != null)
+                    sr.sprite = CurrentBody();
                 else if (i == last && (isHitting || (impactAtTip && !IsReleased)))
                     sr.sprite = OrBody(impactSprite);
                 else if (i == last && headSprites.Length > 0)
@@ -789,6 +1031,10 @@ namespace DBZ.Combat
             ActiveBeams.Remove(this);
             foreach (var cut in cutLaunchSprites.Values)
                 Destroy(cut);
+            foreach (var cut in startImpactSprites.Values)
+                Destroy(cut);
+            foreach (var cut in cutFillerSprites.Values)
+                Destroy(cut);
         }
 
         // Bout du rayon avancé de targetOverlapPixels dans la case de la cible ; les autres morceaux restent à leur place
@@ -848,6 +1094,56 @@ namespace DBZ.Combat
                 startFiller.enabled = false;
         }
 
+        // Un seul morceau affiché (le départ) contre un obstacle : l'impact n'a pas de morceau à lui, il est posé par-dessus le départ,
+        // son bord avant au point de contact : bout de corps avancé dans la cible, bord avant de la case (mur), ou bord avant du départ (collé)
+        private void UpdateStartImpact(int visible)
+        {
+            if (startImpact == null)
+                return;
+            int frame = (int)(Time.time * animationFramesPerSecond) % impactSprites.Length;
+            Sprite source = impactSprites[frame];
+            startImpact.enabled = visible == 1 && hittingNow && clash == null && cells[0].enabled && cells[0].sprite == startSprite
+                && startSprite != null && source != null;
+            if (!startImpact.enabled)
+                return;
+
+            float contact;
+            if (tipExtension != null && tipExtension.enabled)
+                contact = 0.5f + Mathf.Min(targetOverlapPixels / 32f, 1f);
+            else if (blockedIndexNow == 1)
+                contact = 0.5f;
+            else
+                contact = segmentPositions[0].x + 0.5f;
+            startImpact.sprite = StartImpactSprite(source);
+            startImpact.transform.localPosition = new Vector3(contact, segmentPositions[0].y, 0f);
+            startImpact.transform.localScale = cells[0].transform.localScale;
+
+            // Devant le départ (rang des impacts) ; rayon sous la cible : départ et bout de corps descendus d'un rang, impact à leur place
+            int order = cells[0].sortingOrder;
+            if (underTargetNow)
+            {
+                cells[0].sortingOrder = order - 1;
+                if (tipExtension != null && tipExtension.enabled)
+                    tipExtension.sortingOrder = order - 1;
+                startImpact.sortingOrder = order;
+            }
+            else
+                startImpact.sortingOrder = order + 1;
+        }
+
+        // Moitié avant de l'image d'impact, pivot sur son bord avant (créée une fois par image)
+        private Sprite StartImpactSprite(Sprite source)
+        {
+            if (startImpactSprites.TryGetValue(source, out var cut))
+                return cut;
+            Rect r = source.rect;
+            var rect = new Rect(r.x + StartImpactFromColumn, r.y, r.width - StartImpactFromColumn, r.height);
+            cut = Sprite.Create(source.texture, rect, new Vector2(1f, 0.5f), source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            cut.name = source.name + "_depart";
+            startImpactSprites[source] = cut;
+            return cut;
+        }
+
         // Le bouchage du bout prend le corps, l'épaisseur et l'ordre le plus bas des deux morceaux voisins.
         // Pas en dessous : il passerait sous la cible ou le joueur ; ce qu'il recouvre du morceau d'avant est le même corps
         private void UpdateEndFiller(int visible)
@@ -880,9 +1176,30 @@ namespace DBZ.Combat
             startFiller.enabled = start.enabled && next.enabled;
             if (!startFiller.enabled)
                 return;
-            startFiller.sprite = CurrentBody();
+            Sprite body = CurrentBody();
+            // Morceau suivant qui n'est pas du corps (impact, bout) : un morceau entier le recouvrirait (vers le haut, il passe devant) ;
+            // le bouchage est coupé à la largeur du trou, collé au bord avant du départ
+            bool cut = next.sprite != body && body != null && startFillerGapPixels > 0;
+            float segmentLength = 1f / segmentsPerCell;
+            startFiller.sprite = cut ? CutFillerSprite(body) : body;
+            startFiller.transform.localPosition = cut
+                ? startFillerPosition - new Vector3(0.5f * segmentLength, 0f, 0f)
+                : startFillerPosition;
             startFiller.sortingOrder = Mathf.Min(start.sortingOrder, next.sortingOrder);
             startFiller.transform.localScale = next.transform.localScale;
+        }
+
+        // Colonnes du corps côté départ, sur la largeur du trou, pivot sur leur bord arrière
+        private Sprite CutFillerSprite(Sprite body)
+        {
+            if (cutFillerSprites.TryGetValue(body, out var cut))
+                return cut;
+            Rect r = body.rect;
+            var rect = new Rect(r.x, r.y, Mathf.Min(startFillerGapPixels, r.width), r.height);
+            cut = Sprite.Create(body.texture, rect, new Vector2(0f, 0.5f), body.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            cut.name = body.name + "_bouchage";
+            cutFillerSprites[body] = cut;
+            return cut;
         }
     }
 }

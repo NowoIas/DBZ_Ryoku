@@ -15,7 +15,12 @@ namespace DBZ.Combat
         [Tooltip("Allié du joueur : ses coups ne lui font rien, ses soins (Masenko…) le soignent")]
         [SerializeField] private bool isAlly;
 
+        [Tooltip("Point visé par les rayons (pixels depuis le centre de la case) : un rayon qui touche ce personnage penche "
+            + "vers ce point (grands sprites : Yakon, Cell...). 0 = centre de la case")]
+        [SerializeField] private Vector2 beamAimPixels;
+
         public float Max => maxHealth;
+        public Vector2 BeamAimPixels => beamAimPixels;
         public float Current { get; private set; }
         public bool IsDead => Current <= 0f;
         public bool IsAlly => isAlly;

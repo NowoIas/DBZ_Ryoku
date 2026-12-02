@@ -63,6 +63,12 @@ namespace DBZ.Enemies
         [SerializeField] private float avoidDuration = 2f;
 
         [SerializeField] private float meleeDamage = 5f;
+        [Tooltip("Portée du coup, en cases (1 = case voisine ; 2 = langue des Mini Yakon : frappe aussi Goku aligné à 2 cases, ligne dégagée)")]
+        [Min(1)]
+        [SerializeField] private int meleeReach = 1;
+        [Tooltip("Ki retiré à Goku par ses coups et attaques spéciales, en part des PV perdus (1 = autant de Ki que de PV ; 0 = aucun) : Yakon")]
+        [Min(0f)]
+        [SerializeField] private float kiDrainRatio = 0f;
         // Moment du coup dans l'animation d'attaque (0 = début, 1 = fin)
         [Range(0f, 1f)]
         [SerializeField] private float meleeHitTime = 0.5f;
@@ -315,6 +321,17 @@ namespace DBZ.Enemies
             {
                 if (keepsDistance && TryStepAway(myCell, playerCell))
                     return;
+                Face(towardPlayer);
+                if (Time.time >= nextAttackTime)
+                    StartCoroutine(MeleeAttack());
+                return;
+            }
+
+            // Coup à longue portée (langue) : aligné, à portée, ligne dégagée → il frappe sans approcher
+            if (meleeReach > 1 && !keepsDistance && sameLevel && (delta.x == 0 || delta.y == 0) && distance >= 2
+                && distance <= meleeReach && HasClearShot(delta))
+            {
+                path.Clear();
                 Face(towardPlayer);
                 if (Time.time >= nextAttackTime)
                     StartCoroutine(MeleeAttack());
@@ -642,15 +659,27 @@ namespace DBZ.Enemies
         // Coup au corps à corps sur la case devant
         private IEnumerator MeleeAttack()
         {
-            Vector2 target = (Vector2)transform.position + facing;
             yield return PlayAttack(AttackTrigger, meleeHitTime, () =>
             {
                 // Goku n'est touché que s'il est encore sur la case visée : s'éloigner à temps esquive le coup
-                if (CellOf(player.transform.position) == CellOf(target) && player.Level == level)
-                    playerHealth?.TakeDamage(meleeDamage * DamageMultiplier);
+                if (player.Level == level && IsInMeleeReach(CellOf(player.transform.position)))
+                    KiDrain.Hit(playerHealth, meleeDamage * DamageMultiplier, kiDrainRatio);
             });
             nextAttackTime = Time.time + attackCooldown;
             MeleeAttackDone?.Invoke();
+        }
+
+        // Goku sur la case visée, ou (meleeReach > 1) plus loin dans la direction regardée, ligne dégagée
+        private bool IsInMeleeReach(Vector2Int playerCell)
+        {
+            Vector2Int delta = playerCell - CellOf(transform.position);
+            Vector2Int dir = new Vector2Int(Mathf.RoundToInt(facing.x), Mathf.RoundToInt(facing.y));
+            for (int d = 1; d <= meleeReach; d++)
+            {
+                if (delta == dir * d)
+                    return d == 1 || HasClearShot(delta);
+            }
+            return false;
         }
 
         // Tir droit devant (le projectile touche Goku par son collider, layer Player)
@@ -781,7 +810,7 @@ namespace DBZ.Enemies
         // piqué du faucon, dont FleeAndStrike change le multiplicateur pour ses coups)
         public void HitPlayer(float damage, bool applyMultiplier = true)
         {
-            playerHealth?.TakeDamage(applyMultiplier ? damage * DamageMultiplier : damage);
+            KiDrain.Hit(playerHealth, applyMultiplier ? damage * DamageMultiplier : damage, kiDrainRatio);
         }
 
         // Déplacement fait par l'attaque spéciale : position affichée et case visée (collider, réservation)

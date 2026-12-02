@@ -217,6 +217,7 @@ MonoBehaviour:
   maxHealth: 100
   startHealthRatio: 1
   isAlly: 0
+  beamAimPixels: {x: 0, y: 12}
 --- !u!114 &4870545573480909169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,6 +246,8 @@ MonoBehaviour:
   repathInterval: 0.5
   avoidDuration: 2
   meleeDamage: 5
+  meleeReach: 1
+  kiDrainRatio: 0
   meleeHitTime: 0.5
   attackCooldown: 0.6
   projectilePrefab: {fileID: 0}
@@ -275,6 +278,8 @@ MonoBehaviour:
   showHeal: 1
   damageDigitSprites: []
   showBlocked: 1
+  kiLossDigitSprites: []
+  kiLossRaisePixels: 9
   offset: {x: 0, y: 0.5}
   horizontalJitter: 4
 --- !u!114 &5629814108043289454
@@ -326,7 +331,6 @@ MonoBehaviour:
   explosionPrefab: {fileID: 0}
   explosionCount: 3
   explosionInterval: 0.1
-  explosionDuration: 0.33333334
   explosionCenterPixels: {x: 0, y: 0}
   explosionSpreadPixels: {x: 8, y: 8}
   explosionMinGapPixels: 6
