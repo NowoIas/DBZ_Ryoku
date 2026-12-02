@@ -229,6 +229,8 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     // Lame d'énergie de la toupie (Vegeto) : enfant créé au lancement, affiché seulement pendant la toupie
     private SpriteRenderer spinBlade;
+    // Effet d'arrivée de la fusion en cours (null sinon)
+    private FusionArrivalEffect fusionEffect;
     private bool isSpinning;
     // Angle de la 1re image de la toupie (direction où il regardait au lancement)
     private float spinStartAngle;
@@ -1375,6 +1377,13 @@ public class PlayerController : MonoBehaviour
 
         Face(Vector2.down);
         animator.SetFloat(TransformSpeed, transformFramesPerSecond / TransformClipFramesPerSecond);
+        var fused = character.fusionCharacter;
+        var arrival = fused.GetFusionArrival(ki.Level);
+        if (arrival != null)
+        {
+            yield return FusionWithArrivalEffect(fused, arrival);
+            yield break;
+        }
         yield return PlayAttackState(FusionState, 1f, null);
 
         PlayerState.FusionOrigin = character;
@@ -1383,6 +1392,69 @@ public class PlayerController : MonoBehaviour
         if (ki.Level > 0 && ki.Level <= transformedControllers.Length)
             SwitchController(transformedControllers[ki.Level - 1]);
         Face(Vector2.down);
+    }
+
+    // Fusion avec effet d'arrivée : la danse s'arrête sur sa dernière image (le duo, doigts joints), l'effet démarre ;
+    // le duo disparaît au trait de lumière, le perso fusionné apparaît quand la silhouette blanche s'efface,
+    // puis la colonne de lumière finit autour de lui ; la main est rendue à la fin de l'effet
+    IEnumerator FusionWithArrivalEffect(CharacterData fused, CharacterData.FusionArrival arrival)
+    {
+        isAttacking = true;
+        animator.Play(FusionState, 0, 0f);
+        float timeout = 0.5f;
+        while (!IsInAttackState() && timeout > 0f)
+        {
+            timeout -= Time.deltaTime;
+            yield return null;
+        }
+        // Attend la dernière image de la danse puis fige l'Animator dessus (sinon il repartirait sur Idle)
+        float lastFrame = 1f;
+        var clips = animator.GetCurrentAnimatorClipInfo(0);
+        if (clips.Length > 0 && clips[0].clip != null)
+        {
+            int frames = Mathf.Max(1, Mathf.RoundToInt(clips[0].clip.length * clips[0].clip.frameRate));
+            lastFrame = (frames - 1f) / frames;
+        }
+        while (IsInAttackState() && animator.GetCurrentAnimatorStateInfo(0).normalizedTime < lastFrame)
+            yield return null;
+        animator.enabled = false;
+
+        var feet = transform.position + new Vector3(0f, -0.5f, 0f);
+        fusionEffect = FusionArrivalEffect.Play(arrival, fused.fusionArrivalFramesPerSecond, feet,
+            spriteRenderer.sortingLayerName, spriteRenderer.sortingOrder);
+
+        while (fusionEffect != null && fusionEffect.Elapsed < fused.fusionPairHideTime)
+            yield return null;
+        spriteRenderer.enabled = false;
+
+        // Le perso change pendant qu'il est caché
+        PlayerState.FusionOrigin = character;
+        PlayerState.FusionEndTime = Time.time + character.fusionDuration;
+        animator.enabled = true;
+        SetCharacter(fused);
+        if (ki.Level > 0 && ki.Level <= transformedControllers.Length)
+            SwitchController(transformedControllers[ki.Level - 1]);
+        Face(Vector2.down);
+
+        while (fusionEffect != null && fusionEffect.Elapsed < fused.fusionShowTime)
+            yield return null;
+        spriteRenderer.enabled = true;
+
+        while (fusionEffect != null)
+            yield return null;
+        // Le chrono part quand la main est rendue
+        PlayerState.FusionEndTime = Time.time + PlayerState.FusionOrigin.fusionDuration;
+        isAttacking = false;
+    }
+
+    // Mort pendant l'effet d'arrivée : le perso redevient visible et animé, l'effet disparaît
+    private void StopFusionEffect()
+    {
+        if (fusionEffect != null)
+            Destroy(fusionEffect.gameObject);
+        fusionEffect = null;
+        animator.enabled = true;
+        spriteRenderer.enabled = true;
     }
 
     // Séparation animée (forme normale) : le personnage fusionné n'a pas de fusion, son état Fusion porte donc la séparation.
@@ -1521,6 +1593,7 @@ public class PlayerController : MonoBehaviour
         isDead = true;
         // Coupe les attaques, la transformation et le Kamehameha en cours
         StopAllCoroutines();
+        StopFusionEffect();
         // Transformation coupée : les cailloux retombent tout de suite
         if (transformationRocks != null)
             transformationRocks.End();

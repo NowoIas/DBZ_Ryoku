@@ -182,6 +182,36 @@ namespace DBZ.Player
             + "Vide = clip fusion du fusionné")]
         public AnimationClip separationClip;
 
+        // Effet d'arrivée d'un palier (planches fusion_<perso>_back / _front de Sprites/Effects/Fusion)
+        [System.Serializable]
+        public class FusionArrival
+        {
+            [Tooltip("Images derrière le perso (moitiés arrière des anneaux, colonne de lumière)")]
+            public Sprite[] backFrames = new Sprite[0];
+            [Tooltip("Images devant le perso (points d'énergie, silhouette blanche, lueur, moitiés avant des anneaux)")]
+            public Sprite[] frontFrames = new Sprite[0];
+        }
+
+        [Header("Arrivée par fusion (fiche du personnage fusionné : Gogeta, Gotenks)")]
+        [Tooltip("Effet joué à la fin de la danse de fusion (blink doré puis colonne de lumière), un par palier : "
+            + "0 = forme normale, 1 = SSJ... Case vide ou absente = ancienne fusion (le perso apparaît à la fin de la danse)")]
+        public FusionArrival[] fusionArrivals = new FusionArrival[0];
+        [Tooltip("Rythme des images de l'effet (images par seconde)")]
+        [Min(1f)] public float fusionArrivalFramesPerSecond = 30f;
+        [Tooltip("Instant (secondes depuis le début de l'effet) où le duo de la danse disparaît (trait de lumière)")]
+        [Min(0f)] public float fusionPairHideTime = 0.26f;
+        [Tooltip("Instant où le perso fusionné apparaît (la silhouette blanche s'efface)")]
+        [Min(0f)] public float fusionShowTime = 0.48f;
+
+        // Effet d'arrivée du palier (null = pas d'effet)
+        public FusionArrival GetFusionArrival(int stage)
+        {
+            if (fusionArrivals == null || stage < 0 || stage >= fusionArrivals.Length)
+                return null;
+            var a = fusionArrivals[stage];
+            return a != null && (a.backFrames.Length > 0 || a.frontFrames.Length > 0) ? a : null;
+        }
+
         [Header("Touche R : coup de poing qui étourdit (Goten)")]
         [Tooltip("Frappe la case devant (état Animator SpecialShot, planche s3), critique possible ; la cible est étourdie "
             + "(immobile, n'attaque plus, figée sur son image, icône au-dessus)")]
