@@ -74,6 +74,24 @@ namespace DBZ.Combat
         [Min(0.1f)]
         [SerializeField] private float scorchDuration = 3f;
 
+        [Header("Trace au sol (pixelfx impacts/bigbang-trail-tile)")]
+        [Tooltip("Coché : la boule laisse une trace au sol, posée case par case (pas sur l'eau, la montagne ni les cases pleines ; niveau du sol seulement)")]
+        [SerializeField] private bool showsTrail = true;
+        [Tooltip("Rangée du milieu : trace brûlée fine (big_bang_trail_centre), les variantes à la suite")]
+        [SerializeField] private Sprite[] trailCentreFrames = new Sprite[0];
+        [Tooltip("Rangées de côté (grosse boule seulement) : poussière, dessinées pour un tir vers la droite (big_bang_trail_haut / _bas)")]
+        [SerializeField] private Sprite[] trailUpFrames = new Sprite[0];
+        [SerializeField] private Sprite[] trailDownFrames = new Sprite[0];
+        [Tooltip("Nombre de variantes dans chaque liste (tirée au hasard pour chaque morceau)")]
+        [Min(1)]
+        [SerializeField] private int trailVariants = 3;
+        [Min(1f)]
+        [SerializeField] private float trailFramesPerSecond = 20f;
+        [Tooltip("Tir gauche / droite : trace posée tant de pixels sous la ligne du tir (0 = centrée sur la boule)")]
+        [SerializeField] private float trailDropPixels = 0f;
+        [SerializeField] private string trailSortingLayer = "background";
+        [SerializeField] private int trailSortingOrder = 5;
+
         [Header("Affichage")]
         [SerializeField] private string sortingLayerName = "player";
         // Rang des techniques dans la tranche du niveau (LevelMap.SortingOrdersPerLevel)
@@ -92,6 +110,8 @@ namespace DBZ.Combat
         // Distance parcourue depuis la rangée 0, en cases, et dernière rangée vérifiée
         private float traveled;
         private int row;
+        // Prochain morceau de trace au sol (une case chacun, depuis le centre de la rangée 0)
+        private int nextTrailPiece;
 
         public override void Begin(Vector2 playerCellCenter, Vector2 dir, int playerLevel)
         {
@@ -143,6 +163,12 @@ namespace DBZ.Combat
                 float wakeStart = activeHalfWidth > 0 ? wakeStartPixelsFull : wakeStartPixelsSmall;
                 WaterRipples.SetProjectile(this, start, transform.position, wakeStart, wakeStart + wakeSpreadPixels, wakeDuration);
             }
+            // Trace au sol : un morceau par case dès que le centre de la boule en atteint le bord
+            while (showsTrail && nextTrailPiece < maxDistance && nextTrailPiece <= traveled)
+            {
+                SpawnTrailPiece(nextTrailPiece);
+                nextTrailPiece++;
+            }
 
             // La boule entre dans une rangée quand son centre en passe la moitié
             int reached = Mathf.Min(Mathf.FloorToInt(traveled + 0.5f), maxDistance);
@@ -178,6 +204,45 @@ namespace DBZ.Combat
 
             if (traveled >= maxDistance)
                 Destroy(gameObject);
+        }
+
+        // Un morceau de trace par rangée de la case : milieu (trace brûlée), côtés (poussière, grosse boule seulement)
+        private void SpawnTrailPiece(int index)
+        {
+            if (level != 0)
+                return;
+            Vector2 center = start + direction * (index + 0.5f);
+            if (Mathf.Abs(direction.x) > 0.5f)
+                center.y -= trailDropPixels / 32f;
+            SpawnTrailTile(trailCentreFrames, center);
+            if (activeHalfWidth <= 0)
+                return;
+            // Côté « haut » du dessin (tir vers la droite) : tourné avec lui vers le haut / le bas ; retourné vers la gauche, il reste en haut
+            Vector2 up = direction.x < -0.5f ? Vector2.up : new Vector2(-direction.y, direction.x);
+            SpawnTrailTile(trailUpFrames, center + up);
+            SpawnTrailTile(trailDownFrames, center - up);
+        }
+
+        private void SpawnTrailTile(Sprite[] frames, Vector2 center)
+        {
+            int count = frames.Length / trailVariants;
+            if (count <= 0 || CollisionMap.BlocksLanding(center, 0))
+                return;
+            var chosen = new Sprite[count];
+            System.Array.Copy(frames, Random.Range(0, trailVariants) * count, chosen, 0, count);
+
+            var piece = new GameObject("BigBangTrail");
+            piece.transform.position = Snap(center);
+            // Dessiné vers la droite : tourné d'un quart de tour vers le haut / le bas, retourné vers la gauche
+            if (direction.y > 0.5f)
+                piece.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            else if (direction.y < -0.5f)
+                piece.transform.rotation = Quaternion.Euler(0f, 0f, -90f);
+            var sr = piece.AddComponent<SpriteRenderer>();
+            sr.flipX = direction.x < -0.5f;
+            sr.sortingLayerName = trailSortingLayer;
+            sr.sortingOrder = trailSortingOrder;
+            piece.AddComponent<OneShotEffect>().Play(chosen, trailFramesPerSecond);
         }
 
         // Chargement une fois, puis boucle ; image manquante : on garde celle affichée

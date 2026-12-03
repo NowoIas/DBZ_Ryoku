@@ -5,7 +5,7 @@ using UnityEngine;
 namespace DBZ.Player
 {
     // Cailloux qui se soulèvent autour du personnage pendant sa transformation (planche transfo_cailloux) :
-    // ils sortent du sol, flottent, puis retombent en éclats à la fin de la transformation et disparaissent.
+    // ils sortent du sol, montent lentement, puis retombent en éclats à la fin de la transformation et disparaissent.
     // Plus le palier est élevé, plus il y en a. Lancé et arrêté par PlayerController.Transformation.
     // Chaque caillou = 2 objets : le caillou (devant ou derrière le perso selon sa place) et son ombre,
     // toujours sous le perso pour ne jamais passer devant l'aura de la transformation
@@ -25,10 +25,10 @@ namespace DBZ.Player
         [Tooltip("Cailloux par palier atteint (1er = SSJ, 2e = SSJ2 / SSJ3, 3e = SSJ4, 4e = Blue)")]
         [SerializeField] private StageRocks[] stages =
         {
-            new StageRocks { count = 3, minRadiusPixels = 16, maxRadiusPixels = 22 },
-            new StageRocks { count = 5, minRadiusPixels = 16, maxRadiusPixels = 22 },
-            new StageRocks { count = 6, minRadiusPixels = 18, maxRadiusPixels = 26 },
-            new StageRocks { count = 8, minRadiusPixels = 18, maxRadiusPixels = 26 },
+            new StageRocks { count = 2, minRadiusPixels = 16, maxRadiusPixels = 22 },
+            new StageRocks { count = 2, minRadiusPixels = 16, maxRadiusPixels = 22 },
+            new StageRocks { count = 2, minRadiusPixels = 16, maxRadiusPixels = 22 },
+            new StageRocks { count = 2, minRadiusPixels = 16, maxRadiusPixels = 22 },
         };
 
         public enum Mode
@@ -39,11 +39,28 @@ namespace DBZ.Player
             ShardsAtEnd,
             // Petites gerbes d'éclats à tour de rôle pendant toute la transformation, à une place nouvelle à chaque fois
             ShardsDuring,
+            // Pierres qui sortent du sol, montent lentement au rythme de l'animation, puis retombent très vite et
+            // éclatent, le tout fini avec la transformation ; seulement sur les côtés et devant le perso (2026-12-03)
+            RiseAndShatter,
         }
 
         [Tooltip("Floating Rocks : cailloux qui flottent puis retombent ; Shards At End : éclats à la fin seulement ; "
             + "Shards During : gerbes d'éclats en continu pendant la transformation (Count = gerbes à la fois)")]
-        [SerializeField] private Mode mode = Mode.ShardsDuring;
+        [SerializeField] private Mode mode = Mode.RiseAndShatter;
+        [Tooltip("Rise And Shatter : hauteur de la montée, en pixels")]
+        [SerializeField] private float riseHeightPixels = 8f;
+        [Tooltip("Rise And Shatter : sorties du sol étalées sur cette part du début de la transformation")]
+        [Range(0f, 1f)]
+        [SerializeField] private float riseStartShare = 0.25f;
+        [Tooltip("Rise And Shatter : durée de la chute (s)")]
+        [SerializeField] private float fallDuration = 0.08f;
+        [Tooltip("Rise And Shatter : durée de l'image 3 (caillou retombé) avant les éclats (s)")]
+        [SerializeField] private float riseLandDuration = 0.05f;
+        [Tooltip("Rise And Shatter : angle des places sous l'horizontale, en degrés (côtés du perso, un peu en avant, "
+            + "jamais pile devant) ; places réparties entre la gauche et la droite")]
+        [SerializeField] private float riseSideAngleDegrees = 20f;
+        [Tooltip("Rise And Shatter : écart d'angle tiré au hasard, en degrés")]
+        [SerializeField] private float riseAngleJitterDegrees = 5f;
         [Tooltip("Shards During : pause entre deux gerbes d'une même place, tirée entre ces 2 valeurs (s)")]
         [SerializeField] private Vector2 burstPause = new Vector2(0.05f, 0.3f);
 
@@ -99,6 +116,10 @@ namespace DBZ.Player
             public int level;
             public int playerOrder;
             public bool placed;
+            // Rise And Shatter : sortie du sol, début de la chute, rythme de l'animation (images / s)
+            public float fallTime;
+            public float animFramesPerSecond;
+            public int framePhase;
         }
 
         private readonly List<Rock> rocks = new List<Rock>();
@@ -121,8 +142,9 @@ namespace DBZ.Player
             playerRenderer = GetComponent<SpriteRenderer>();
         }
 
-        // Fait sortir les cailloux du palier atteint, autour de la case actuelle, au niveau donné
-        public void Begin(int stage, int level)
+        // Fait sortir les cailloux du palier atteint, autour de la case actuelle, au niveau donné ;
+        // duration / animFramesPerSecond : durée et rythme réels de l'animation de transformation (Rise And Shatter)
+        public void Begin(int stage, int level, float duration = 1.33f, float animFramesPerSecond = 6f)
         {
             Clear();
             int index = Mathf.Min(stage, stages.Length) - 1;
@@ -134,6 +156,12 @@ namespace DBZ.Player
             float baseAngle = Random.value * Mathf.PI * 2f;
             int order = playerRenderer != null ? playerRenderer.sortingOrder : 0;
             string layer = playerRenderer != null ? playerRenderer.sortingLayerName : "player";
+
+            if (mode == Mode.RiseAndShatter)
+            {
+                BeginRiseAndShatter(settings, ringCenter, level, layer, order, duration, animFramesPerSecond);
+                return;
+            }
 
             for (int i = 0; i < settings.count; i++)
             {
@@ -169,13 +197,51 @@ namespace DBZ.Player
             }
         }
 
+        // Rise And Shatter : places réparties du côté gauche au côté droit (jamais derrière ; à 2, jamais devant),
+        // donc toujours devant le perso et son aura ; chute calée pour que les éclats finissent avec la transformation
+        private void BeginRiseAndShatter(StageRocks settings, Vector3 ringCenter, int level, string layer, int order,
+            float duration, float animFramesPerSecond)
+        {
+            float shardTime = shardFrames != null ? shardFrames.Length / Mathf.Max(1f, shardFramesPerSecond) : 0f;
+            float fallStart = Mathf.Max(0.1f, duration - (fallDuration + riseLandDuration + shardTime));
+            for (int i = 0; i < settings.count; i++)
+            {
+                // Monde (y vers le haut) : de 180° + côté (gauche, un peu en avant) à 360° - côté (droite) ;
+                // 2 cailloux = un de chaque côté, jamais pile devant le perso
+                float side = riseSideAngleDegrees * Mathf.Deg2Rad;
+                float share = settings.count > 1 ? (float)i / (settings.count - 1) : 0.5f;
+                float angle = Mathf.PI + side + share * (Mathf.PI - 2f * side)
+                    + Random.Range(-riseAngleJitterDegrees, riseAngleJitterDegrees) * Mathf.Deg2Rad;
+                float distance = Random.Range(settings.minRadiusPixels, settings.maxRadiusPixels);
+                float dx = Mathf.Round(Mathf.Cos(angle) * distance);
+                float dy = Mathf.Round(Mathf.Sin(angle) * distance * flatten);
+                Vector3 position = ringCenter + new Vector3(dx, dy, 0f) / PixelsPerUnit;
+                if (CollisionMap.BlocksLanding(position, level))
+                    continue;
+                Rock rock = CreateRock(position, layer, order + 1, order - 2);
+                rock.startTime = Time.time + Random.Range(0f, riseStartShare * duration);
+                rock.fallTime = Time.time + fallStart + Random.Range(-0.02f, 0.02f);
+                rock.animFramesPerSecond = Mathf.Max(0.1f, animFramesPerSecond);
+                rock.framePhase = i % 2;
+                rocks.Add(rock);
+            }
+        }
+
         // Fin de la transformation : chaque caillou retombe en éclats (avec un léger décalage) puis disparaît ;
         // Shards During : plus de nouvelle gerbe, celles en cours se finissent
         public void End()
         {
             foreach (var rock in rocks)
+            {
+                // Rise And Shatter : déjà calé sur la fin ; une fin plus tôt (mort) fait tomber tout de suite
+                if (rock.mode == Mode.RiseAndShatter)
+                {
+                    rock.fallTime = Mathf.Min(rock.fallTime, Time.time);
+                    continue;
+                }
                 if (rock.endTime < 0f)
                     rock.endTime = rock.mode == Mode.ShardsDuring ? Time.time : Time.time + Random.Range(0f, endSpread);
+            }
         }
 
         private Rock CreateRock(Vector3 position, string layer, int bodyOrder, int shadowOrder)
@@ -225,7 +291,9 @@ namespace DBZ.Player
             for (int i = rocks.Count - 1; i >= 0; i--)
             {
                 Rock rock = rocks[i];
-                Sprite frame = CurrentFrame(rock, out bool finished);
+                float height = 0f;
+                Sprite frame = rock.mode == Mode.RiseAndShatter ? RiseFrame(rock, out bool finished, out height)
+                    : CurrentFrame(rock, out finished);
                 if (finished)
                 {
                     Destroy(rock.root.gameObject);
@@ -234,7 +302,64 @@ namespace DBZ.Player
                 }
                 rock.body.sprite = frame != null ? BodyOf(frame) : null;
                 rock.shadow.sprite = frame != null ? ShadowOf(frame) : null;
+                // Hauteur au pixel près ; l'ombre reste au sol
+                rock.body.transform.localPosition = new Vector3(0f, Mathf.Round(height) / PixelsPerUnit, 0f);
             }
+        }
+
+        // Rise And Shatter : image et hauteur (px) du caillou à cet instant
+        private Sprite RiseFrame(Rock rock, out bool finished, out float height)
+        {
+            finished = false;
+            height = 0f;
+            float now = Time.time;
+            if (now - rock.beginTime > maxFloatTime)
+                rock.fallTime = Mathf.Min(rock.fallTime, now);
+            float oneFrame = 1f / rock.animFramesPerSecond;
+            if (now < rock.fallTime)
+            {
+                if (now < rock.startTime)
+                    return null;
+                // Sort du sol pendant une image de transformation
+                if (now < rock.startTime + oneFrame)
+                    return rockFrames[0];
+                // Monte en ralentissant, une image de caillou par image de transformation
+                float span = Mathf.Max(0.01f, rock.fallTime - rock.startTime - oneFrame);
+                float u = Mathf.Clamp01((now - rock.startTime - oneFrame) / span);
+                height = riseHeightPixels * (1f - (1f - u) * (1f - u));
+                int step = Mathf.FloorToInt((now - rock.beginTime) * rock.animFramesPerSecond) + rock.framePhase;
+                return rockFrames[1 + step % 2];
+            }
+            // Fin annoncée avant même la sortie du sol : il ne sort pas
+            if (rock.fallTime <= rock.startTime)
+            {
+                finished = true;
+                return null;
+            }
+            float sinceFall = now - rock.fallTime;
+            if (sinceFall < fallDuration)
+            {
+                // Chute qui accélère, depuis la hauteur atteinte
+                float reached = riseHeightPixels;
+                float span = rock.fallTime - rock.startTime - oneFrame;
+                if (span > 0.01f)
+                {
+                    float u = Mathf.Clamp01((rock.fallTime - rock.startTime - oneFrame) / span);
+                    reached = riseHeightPixels * (1f - (1f - u) * (1f - u));
+                }
+                float k = sinceFall / fallDuration;
+                height = reached * (1f - k * k);
+                return rockFrames[2];
+            }
+            if (sinceFall < fallDuration + riseLandDuration)
+                return rockFrames[3];
+            int shard = Mathf.FloorToInt((sinceFall - fallDuration - riseLandDuration) * shardFramesPerSecond);
+            if (shardFrames == null || shard >= shardFrames.Length)
+            {
+                finished = true;
+                return null;
+            }
+            return shardFrames[shard];
         }
 
         private Sprite CurrentFrame(Rock rock, out bool finished)

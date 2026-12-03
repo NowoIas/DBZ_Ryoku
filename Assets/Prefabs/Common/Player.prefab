@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 602117220028679980}
   - component: {fileID: 2000675379123501664}
   - component: {fileID: 4680364974841766238}
+  - component: {fileID: 1677622791032686055}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -278,6 +279,7 @@ MonoBehaviour:
   maxHealth: 100
   startHealthRatio: 1
   isAlly: 0
+  beamAimPixels: {x: 0, y: 0}
 --- !u!114 &7830957019841557454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,19 +428,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.TransformationRocks
   stages:
-  - count: 3
+  - count: 2
     minRadiusPixels: 16
     maxRadiusPixels: 22
-  - count: 5
+  - count: 2
     minRadiusPixels: 16
     maxRadiusPixels: 22
-  - count: 6
-    minRadiusPixels: 18
-    maxRadiusPixels: 26
-  - count: 8
-    minRadiusPixels: 18
-    maxRadiusPixels: 26
-  mode: 2
+  - count: 2
+    minRadiusPixels: 16
+    maxRadiusPixels: 22
+  - count: 2
+    minRadiusPixels: 16
+    maxRadiusPixels: 22
+  mode: 3
+  riseHeightPixels: 8
+  riseStartShare: 0.25
+  fallDuration: 0.08
+  riseLandDuration: 0.05
+  riseSideAngleDegrees: 20
+  riseAngleJitterDegrees: 5
   burstPause: {x: 0.05, y: 0.3}
   rockFrames:
   - {fileID: 828214680, guid: d00d38ed2873c9f46bd2f0ed832167c2, type: 3}
@@ -1130,3 +1138,16 @@ MonoBehaviour:
     width: 14
     height: 22
   shatterFeetPixels: 13
+--- !u!114 &1677622791032686055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18802fcf3592c414b9eacf4a01903388, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.TransformationLightning
+  feetOffset: -0.5

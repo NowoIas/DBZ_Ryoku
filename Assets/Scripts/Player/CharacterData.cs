@@ -203,6 +203,25 @@ namespace DBZ.Player
         [Tooltip("Instant où le perso fusionné apparaît (la silhouette blanche s'efface)")]
         [Min(0f)] public float fusionShowTime = 0.48f;
 
+        [Header("Défusion (fiche du personnage d'origine : Goku, Vegeta)")]
+        [Tooltip("Effet de séparation (planches defusion_<perso>_back / _front de Sprites/Effects/Fusion) : le blink doré "
+            + "de l'arrivée joué à l'envers sur le perso fusionné jusqu'au trait de lumière, puis à l'endroit sur ce perso. "
+            + "Vide = séparation par Separation Clip")]
+        public FusionArrival separationArrival = new FusionArrival();
+        [Tooltip("Rythme des images de la défusion (images par seconde)")]
+        [Min(1f)] public float separationFramesPerSecond = 30f;
+        [Tooltip("Instant (s depuis le début de la défusion) où le perso fusionné disparaît (silhouette devenue trait de lumière)")]
+        [Min(0f)] public float separationHideTime = 0.9f;
+        [Tooltip("Instant où ce perso apparaît (sa silhouette blanche s'efface) ; la main est rendue à ce moment")]
+        [Min(0f)] public float separationShowTime = 1.133f;
+
+        // Effet de défusion vers ce perso (null = ancienne séparation)
+        public FusionArrival GetSeparationArrival()
+        {
+            var a = separationArrival;
+            return a != null && (a.backFrames.Length > 0 || a.frontFrames.Length > 0) ? a : null;
+        }
+
         // Effet d'arrivée du palier (null = pas d'effet)
         public FusionArrival GetFusionArrival(int stage)
         {
@@ -210,6 +229,34 @@ namespace DBZ.Player
                 return null;
             var a = fusionArrivals[stage];
             return a != null && (a.backFrames.Length > 0 || a.frontFrames.Length > 0) ? a : null;
+        }
+
+        // Éclairs joués pendant une transformation (planches <perso>_<forme>_eclairs_back / _front de Sprites/Effects/Transformations)
+        [System.Serializable]
+        public class TransformLightning
+        {
+            [Tooltip("Images derrière le perso (lueur)")]
+            public Sprite[] backFrames = new Sprite[0];
+            [Tooltip("Images devant le perso (arcs, étincelles, décharges au sol, flashs du corps)")]
+            public Sprite[] frontFrames = new Sprite[0];
+            [Tooltip("Rythme des images de l'effet (images par seconde)")]
+            [Min(1f)] public float framesPerSecond = 30f;
+            [Tooltip("Rythme de l'animation de transformation pour lequel les images ont été calculées (images par seconde)")]
+            [Min(0.1f)] public float sourceFramesPerSecond = 6f;
+        }
+
+        [Header("Éclairs de transformation")]
+        [Tooltip("Un par palier atteint : 0 = inutilisé, 1 = transformation vers le palier 1 (SSJ)… "
+            + "Case vide ou absente = pas d'éclairs")]
+        public TransformLightning[] transformLightnings = new TransformLightning[0];
+
+        // Éclairs de la transformation vers ce palier (null = aucun)
+        public TransformLightning GetTransformLightning(int stage)
+        {
+            if (transformLightnings == null || stage < 0 || stage >= transformLightnings.Length)
+                return null;
+            var l = transformLightnings[stage];
+            return l != null && (l.backFrames.Length > 0 || l.frontFrames.Length > 0) ? l : null;
         }
 
         [Header("Touche R : coup de poing qui étourdit (Goten)")]

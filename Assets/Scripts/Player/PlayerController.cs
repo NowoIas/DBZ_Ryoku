@@ -241,6 +241,7 @@ public class PlayerController : MonoBehaviour
     private HeightLevel heightLevel;
     // Cailloux soulevés pendant la transformation (absent = pas de cailloux)
     private TransformationRocks transformationRocks;
+    private TransformationLightning transformationLightning;
     // Pétrification (crachat de Dabura) : figé, plus aucune décision
     private Petrification petrification;
     public bool IsPetrified => petrification != null && petrification.IsPetrified;
@@ -260,6 +261,7 @@ public class PlayerController : MonoBehaviour
         health = GetComponent<Health>();
         heightLevel = GetComponent<HeightLevel>();
         transformationRocks = GetComponent<TransformationRocks>();
+        transformationLightning = GetComponent<TransformationLightning>();
         petrification = GetComponent<Petrification>();
         groundSortingLayer = spriteRenderer.sortingLayerName;
         controls = new InputSystem_Actions();
@@ -1196,6 +1198,20 @@ public class PlayerController : MonoBehaviour
         return -1;
     }
 
+    // Durée réelle de l'animation de transformation de la forme actuelle (clip "transform") à ce rythme
+    private float TransformationDuration(float framesPerSecond)
+    {
+        AnimationClip clip = null;
+        if (animator.runtimeAnimatorController is AnimatorOverrideController overrideController)
+            clip = overrideController["transform"];
+        if (clip == null && animator.runtimeAnimatorController != null)
+            foreach (var c in animator.runtimeAnimatorController.animationClips)
+                if (c != null && c.name == "transform")
+                    clip = c;
+        int frames = clip != null ? Mathf.Max(1, Mathf.RoundToInt(clip.length * clip.frameRate)) : 8;
+        return frames / Mathf.Max(0.1f, framesPerSecond);
+    }
+
     IEnumerator Transformation()
     {
         int nextStage = NextTransformationStage();
@@ -1224,7 +1240,10 @@ public class PlayerController : MonoBehaviour
         animator.SetFloat(TransformSpeed, framesPerSecond / TransformClipFramesPerSecond);
         // Cailloux autour du perso, d'autant plus nombreux que le palier est élevé (pas pour Noweight, Sayaman)
         if (transformationRocks != null && (character == null || character.HasTransformationRocks(ki.Level)))
-            transformationRocks.Begin(ki.Level, level);
+            transformationRocks.Begin(ki.Level, level, TransformationDuration(framesPerSecond), framesPerSecond);
+        // Éclairs (SSJ2, SSJ3…) : calés sur l'animation, ils finissent leur fondu seuls après elle
+        if (transformationLightning != null && character != null)
+            transformationLightning.Begin(character.GetTransformLightning(ki.Level), framesPerSecond, spriteRenderer);
         // L'état Transform est taggé "Attack" : on réutilise la même logique d'attente
         yield return Attack("transform");
         if (transformationRocks != null)
@@ -1421,7 +1440,7 @@ public class PlayerController : MonoBehaviour
 
         var feet = transform.position + new Vector3(0f, -0.5f, 0f);
         fusionEffect = FusionArrivalEffect.Play(arrival, fused.fusionArrivalFramesPerSecond, feet,
-            spriteRenderer.sortingLayerName, spriteRenderer.sortingOrder);
+            spriteRenderer.sortingLayerName, spriteRenderer.sortingOrder, transform);
 
         while (fusionEffect != null && fusionEffect.Elapsed < fused.fusionPairHideTime)
             yield return null;
@@ -1440,8 +1459,8 @@ public class PlayerController : MonoBehaviour
             yield return null;
         spriteRenderer.enabled = true;
 
-        while (fusionEffect != null)
-            yield return null;
+        // Main rendue dès que le perso fusionné apparaît : la colonne de lumière et les anneaux finissent
+        // de se dissiper seuls, en suivant le perso s'il bouge
         // Le chrono part quand la main est rendue
         PlayerState.FusionEndTime = Time.time + PlayerState.FusionOrigin.fusionDuration;
         isAttacking = false;
@@ -1457,12 +1476,34 @@ public class PlayerController : MonoBehaviour
         spriteRenderer.enabled = true;
     }
 
-    // Séparation animée (forme normale) : le personnage fusionné n'a pas de fusion, son état Fusion porte donc la séparation.
-    // Elle dépend du personnage d'origine (Gogeta : tr0goku ou tr0vegeta) : separationClip de sa fiche, posé sur un
-    // Override Controller temporaire (remplacé par celui du personnage d'origine à la fin)
+    // Séparation (forme normale), selon la fiche du personnage d'origine : effet de défusion (Gogeta -> Goku / Vegeta :
+    // blink doré inversé), sinon animée : le personnage fusionné n'a pas de fusion, son état Fusion porte donc la séparation
+    // (Gotenks : separationClip de la fiche de Goten, posé sur un Override Controller temporaire, remplacé à la fin)
     IEnumerator Separation()
     {
         Face(Vector2.down);
+        var origin = PlayerState.FusionOrigin;
+        var departure = origin != null ? origin.GetSeparationArrival() : null;
+        if (departure != null)
+        {
+            // Défusion par effet : le blink doré à l'envers sur le perso fusionné jusqu'au trait de lumière,
+            // puis à l'endroit sur le perso d'origine ; l'effet suit le perso
+            isAttacking = true;
+            var feet = transform.position + new Vector3(0f, -0.5f, 0f);
+            fusionEffect = FusionArrivalEffect.Play(departure, origin.separationFramesPerSecond, feet,
+                spriteRenderer.sortingLayerName, spriteRenderer.sortingOrder, transform);
+            while (fusionEffect != null && fusionEffect.Elapsed < origin.separationHideTime)
+                yield return null;
+            spriteRenderer.enabled = false;
+            // Le perso change pendant qu'il est caché
+            EndFusion();
+            while (fusionEffect != null && fusionEffect.Elapsed < origin.separationShowTime)
+                yield return null;
+            spriteRenderer.enabled = true;
+            // Main rendue dès que le perso d'origine apparaît ; la lumière finit de se dissiper seule
+            isAttacking = false;
+            yield break;
+        }
         var separationClip = PlayerState.FusionOrigin.separationClip;
         if (separationClip != null && animator.runtimeAnimatorController is AnimatorOverrideController current)
         {
@@ -1597,6 +1638,8 @@ public class PlayerController : MonoBehaviour
         // Transformation coupée : les cailloux retombent tout de suite
         if (transformationRocks != null)
             transformationRocks.End();
+        if (transformationLightning != null)
+            transformationLightning.Stop();
         HideSpinBlade();
         isSwordInFront = false;
         // La mort sépare la fusion : on revient avec le personnage d'origine (Goten), dans la scène de réapparition
