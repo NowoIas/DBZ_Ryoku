@@ -1740,12 +1740,22 @@ public class PlayerController : MonoBehaviour
         Vector2 side = new Vector2(-facing.y, facing.x);
         var targets = includeSideCells ? new[] { front, front + side, front - side } : new[] { front };
         var hitTargets = new HashSet<Health>();
+        var candidates = new List<Health>();
         foreach (var target in targets)
-        foreach (var hit in Physics2D.OverlapCircleAll(target, meleeHitRadius, solidObjectsLayer))
         {
-            var targetHealth = hit.GetComponentInParent<Health>();
+            foreach (var hit in Physics2D.OverlapCircleAll(target, meleeHitRadius, solidObjectsLayer))
+            {
+                var hitHealth = hit.GetComponentInParent<Health>();
+                if (hitHealth != null && HeightLevel.IsOnLevel(hit, level))
+                    candidates.Add(hitHealth);
+            }
+            // Ennemi en plein pas dont l'image est encore surtout sur cette case (son collider est déjà sur la suivante)
+            DBZ.Enemies.EnemyController.CollectVisibleAt(target, level, candidates);
+        }
+        foreach (var targetHealth in candidates)
+        {
             // Une même cible peut avoir plusieurs colliders : on ne la frappe qu'une fois
-            if (targetHealth != null && HeightLevel.IsOnLevel(hit, level) && hitTargets.Add(targetHealth))
+            if (hitTargets.Add(targetHealth))
             {
                 PlayerCombat.Hit(targetHealth, damage, isCritical);
                 // Toute cible frappée, même alliée ou mise K.O. par ce coup (effet d'impact)

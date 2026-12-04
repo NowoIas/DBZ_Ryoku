@@ -184,6 +184,22 @@ namespace DBZ.Enemies
         // d'Update, deux ennemis décidant à la même image entraient sinon dans la même case). Se vide seule (OnDisable)
         private static readonly List<EnemyController> Active = new List<EnemyController>();
 
+        // Ennemis dont l'image est surtout sur cette case (centre de case le plus proche), à ce niveau.
+        // Pendant un pas, le collider est déjà sur la case d'arrivée alors que l'image est encore sur celle de départ :
+        // un coup de Goku sur l'ennemi qu'il voit devant lui tombait dans le vide (2026-12-04)
+        public static void CollectVisibleAt(Vector2 cellCenter, int wantedLevel, List<Health> into)
+        {
+            foreach (var enemy in Active)
+            {
+                if (enemy == null || enemy.health == null || !enemy.spriteRenderer.enabled)
+                    continue;
+                Vector2 pos = enemy.transform.position;
+                Vector2 nearest = new Vector2(Mathf.Round(pos.x - 0.5f) + 0.5f, Mathf.Round(pos.y - 0.5f) + 0.5f);
+                if ((nearest - cellCenter).sqrMagnitude < 0.01f && HeightLevel.IsOnLevel(enemy, wantedLevel))
+                    into.Add(enemy.health);
+            }
+        }
+
         private void OnEnable()
         {
             Active.Add(this);

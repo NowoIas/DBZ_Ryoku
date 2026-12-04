@@ -9,9 +9,9 @@ namespace DBZ.Enemies
 {
     // Majin Buu (2026-12-04) : tant que Goku est changé en bonbon (CandyCurse), Buu veut le manger.
     // Il va se coller à gauche ou à droite du bonbon (EnemyController.SideOnly ; planche eat dessinée de profil seulement),
-    // plus vite (speedMultiplier), sans tirer ni frapper (HoldsFire). Collé : il tend la main (eat 0, grabDuration) ;
-    // bonbon encore là → attrapé et avalé (eat 1 à swallowFrame) puis Goku est envoyé dans le ventre (scène bellyScene,
-    // BellyTrip) ; parti → raté, nouvel essai après retryDelay. Les coups n'interrompent pas le repas (choix util.).
+    // plus vite (speedMultiplier), sans tirer ni frapper (HoldsFire). Collé : bonbon attrapé aussitôt, main tendue
+    // (eat 0, grabDuration) puis avalé (eat 1 à swallowFrame) et Goku est envoyé dans le ventre (scène bellyScene,
+    // BellyTrip) ; bonbon pas mangeable → nouvel essai après retryDelay. Les coups n'interrompent pas le repas (choix util.).
     // Au retour (BellyExit), ce Buu reprend sa place et ses PV d'avant (Start). Bonbon fini : combat à distance
     [RequireComponent(typeof(EnemyController))]
     public class CandyChaser : MonoBehaviour
@@ -29,7 +29,7 @@ namespace DBZ.Enemies
         [SerializeField] private Sprite[] eatLeft = new Sprite[0];
         [Tooltip("Tourné vers la droite : eat_droite_0…6")]
         [SerializeField] private Sprite[] eatRight = new Sprite[0];
-        [Tooltip("Main tendue (image 0) avant d'attraper : le bonbon peut encore s'enfuir (secondes)")]
+        [Tooltip("Main tendue (image 0), bonbon déjà attrapé (secondes)")]
         [SerializeField] private float grabDuration = 0.3f;
         [Tooltip("Durée de chaque image du repas, de l'image 1 à la dernière (secondes)")]
         [SerializeField] private float[] eatFrameDurations = { 0.25f, 0.2f, 0.2f, 0.2f, 0.3f, 0.5f };
@@ -134,17 +134,16 @@ namespace DBZ.Enemies
             if (animator != null)
                 animator.enabled = false;
 
-            // Main tendue : le bonbon peut encore s'en aller
-            spriteRenderer.sprite = frames[0];
-            yield return new WaitForSeconds(grabDuration);
-            bool caught = controller.TryGetPlayerDelta(out Vector2Int delta, out bool sameLevel)
-                && sameLevel && delta == new Vector2Int((int)direction.x, 0) && candy.Swallow();
-            if (!caught)
+            // Attrapé dès qu'il est collé (option A, 2026-12-04 : avant, la main tendue laissait le bonbon s'enfuir
+            // d'un seul pas) ; la main tendue n'est plus qu'une image
+            if (!candy.Swallow())
             {
                 nextTryTime = Time.time + retryDelay;
                 FinishMeal();
                 yield break;
             }
+            spriteRenderer.sprite = frames[0];
+            yield return new WaitForSeconds(grabDuration);
 
             for (int i = 1; i <= swallowFrame && i < frames.Length; i++)
             {
