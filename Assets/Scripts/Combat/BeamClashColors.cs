@@ -8,7 +8,7 @@ namespace DBZ.Combat
     public static class BeamClashColors
     {
         // Images teintées, créées une fois par (image, teinte, saturation)
-        private static readonly Dictionary<(Sprite, float, float), Sprite> Cache = new Dictionary<(Sprite, float, float), Sprite>();
+        private static readonly Dictionary<(Sprite, float, float, float), Sprite> Cache = new Dictionary<(Sprite, float, float, float), Sprite>();
 
         // Domain Reload désactivé : vidé à chaque lancement du mode Play
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -17,13 +17,19 @@ namespace DBZ.Combat
             Cache.Clear();
         }
 
-        // Teinte < 0 : couleur d'origine
-        public static Color32 Tint(Color32 c, float hue, float saturation)
+        // Teinte < 0 : couleur d'origine. paleness (0-1) : mélange vers le blanc après la teinte (côté Buu plus pâle)
+        public static Color32 Tint(Color32 c, float hue, float saturation, float paleness = 0f)
         {
-            if (hue < 0f || c.a == 0)
+            if ((hue < 0f && paleness <= 0f) || c.a == 0)
                 return c;
-            Color.RGBToHSV(c, out _, out float s, out float v);
-            Color o = Color.HSVToRGB(Mathf.Repeat(hue, 360f) / 360f, Mathf.Min(1f, s * saturation), v);
+            Color o = c;
+            if (hue >= 0f)
+            {
+                Color.RGBToHSV(c, out _, out float s, out float v);
+                o = Color.HSVToRGB(Mathf.Repeat(hue, 360f) / 360f, Mathf.Min(1f, s * saturation), v);
+            }
+            if (paleness > 0f)
+                o = Color.Lerp(o, Color.white, Mathf.Clamp01(paleness));
             return new Color32((byte)Mathf.RoundToInt(o.r * 255f), (byte)Mathf.RoundToInt(o.g * 255f),
                 (byte)Mathf.RoundToInt(o.b * 255f), c.a);
         }
@@ -52,16 +58,16 @@ namespace DBZ.Combat
             return Sprite.Create(texture, new Rect(0f, 0f, r.width, r.height), pivot, source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
         }
 
-        public static Sprite Tinted(Sprite sprite, float hue, float saturation)
+        public static Sprite Tinted(Sprite sprite, float hue, float saturation, float paleness = 0f)
         {
-            if (sprite == null || hue < 0f)
+            if (sprite == null || (hue < 0f && paleness <= 0f))
                 return sprite;
-            var key = (sprite, hue, saturation);
+            var key = (sprite, hue, saturation, paleness);
             if (Cache.TryGetValue(key, out var cached) && cached != null)
                 return cached;
             Color32[] pixels = Pixels(sprite);
             for (int i = 0; i < pixels.Length; i++)
-                pixels[i] = Tint(pixels[i], hue, saturation);
+                pixels[i] = Tint(pixels[i], hue, saturation, paleness);
             Sprite tinted = CreateSprite(sprite, out var texture);
             texture.SetPixels32(pixels);
             texture.Apply();

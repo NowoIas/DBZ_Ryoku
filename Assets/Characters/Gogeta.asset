@@ -21,7 +21,7 @@ MonoBehaviour:
   - {fileID: 22100000, guid: 89d603b18e578004483c1381b0f64f16, type: 2}
   transformAtDetransformSpeed: 0
   transformAtDetransformSpeedPerStage: 
-  stagesWithoutRocks: 
+  stagesWithoutRocks: 0300000004000000i
   startSprite: {fileID: -262166062, guid: ce8eaeb74e901774abdccc7a57960cfa, type: 3}
   beamPrefab: {fileID: 2334404194698315446, guid: 6530d39434f59b44d93aac553d950fe7, type: 3}
   transformedBeamPrefabs: []
@@ -224,6 +224,13 @@ MonoBehaviour:
   fusionArrivalFramesPerSecond: 30
   fusionPairHideTime: 0.26
   fusionShowTime: 0.48
+  separationArrival:
+    backFrames: []
+    frontFrames: []
+  separationFramesPerSecond: 30
+  separationHideTime: 0.9
+  separationShowTime: 1.133
+  transformLightnings: []
   stunPunchOnR: 0
   stunPunchDamage: 15
   stunDuration: 2

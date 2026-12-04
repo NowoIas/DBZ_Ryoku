@@ -245,6 +245,9 @@ public class PlayerController : MonoBehaviour
     // Pétrification (crachat de Dabura) : figé, plus aucune décision
     private Petrification petrification;
     public bool IsPetrified => petrification != null && petrification.IsPetrified;
+    // Bonbon (rayon de Majin Buu) : se déplace seulement
+    private CandyCurse candyCurse;
+    public bool IsCandy => candyCurse != null && candyCurse.IsCandy;
     // Actions définies dans Assets/Settings/InputSystem_Actions.inputactions (touches remappables)
     private InputSystem_Actions controls;
 
@@ -263,6 +266,7 @@ public class PlayerController : MonoBehaviour
         transformationRocks = GetComponent<TransformationRocks>();
         transformationLightning = GetComponent<TransformationLightning>();
         petrification = GetComponent<Petrification>();
+        candyCurse = GetComponent<CandyCurse>();
         groundSortingLayer = spriteRenderer.sortingLayerName;
         controls = new InputSystem_Actions();
 
@@ -321,6 +325,16 @@ public class PlayerController : MonoBehaviour
     {
         isMoving = false;
         carriedDistance = 0f;
+        // Case précise (retour du ventre de Buu) ; sans scène de départ ni case : il reste à sa place dans la scène (entrée du ventre)
+        if (arrival.UsePosition)
+        {
+            transform.position = new Vector3(Mathf.Floor(arrival.Position.x) + 0.5f, Mathf.Floor(arrival.Position.y) + 0.5f, transform.position.z);
+            if (arrival.Direction != Vector2.zero)
+                Face(arrival.Direction);
+            return;
+        }
+        if (string.IsNullOrEmpty(arrival.FromScene))
+            return;
         var door = Door.FindArrival(arrival);
         if (door != null)
         {
@@ -411,11 +425,12 @@ public class PlayerController : MonoBehaviour
         // Le déplacement avance ici, avant la décision : en arrivant sur une case, le joueur peut
         // repartir dans la même image, sans repasser par l'Idle (pas de pause entre deux cases)
         if (isMoving)
-            Advance((isFlying ? flySpeed : isRunning ? runSpeed : moveSpeed) * Time.deltaTime);
+            Advance((isFlying ? flySpeed : isRunning ? runSpeed : moveSpeed) * (IsCandy ? candyCurse.SpeedMultiplier : 1f) * Time.deltaTime);
 
         // Pendant un changement de scène (porte), le joueur ne fait plus rien
         // En pierre : le pas en cours se finit, puis plus rien (les appuis restent mémorisés)
-        if (!isMoving && !isAttacking && !SceneTransition.IsTransitioning && !IsPetrified)
+        // Avalé par Majin Buu : plus rien
+        if (!isMoving && !isAttacking && !SceneTransition.IsTransitioning && !IsPetrified && !(IsCandy && candyCurse.IsEaten))
         {
             BufferedAction buffered = IsBuffered(bufferedActionTime) ? bufferedAction : BufferedAction.None;
 
@@ -440,6 +455,15 @@ public class PlayerController : MonoBehaviour
             bool detransformPressed = buffered == BufferedAction.Detransform;
             bool flyPressed = buffered == BufferedAction.Fly;
             bool fusionPressed = buffered == BufferedAction.Fusion;
+            // En bonbon : seulement se déplacer ; les appuis sont oubliés (rien ne part tout seul à la fin)
+            bool candy = IsCandy;
+            if (candy)
+            {
+                attackHeld = rangedAttackHeld = kamehamehaHeld = genkidamaHeld = false;
+                transformPressed = detransformPressed = flyPressed = fusionPressed = false;
+                buffered = BufferedAction.None;
+                characterSwitchRequested = false;
+            }
 
             // Une direction tapotée puis relâchée (pendant le déplacement ou l'attaque) passe avant celle tenue, pour un pas
             Vector2 direction = heldDirections.Count > 0 ? heldDirections[heldDirections.Count - 1] : Vector2.zero;
@@ -491,14 +515,14 @@ public class PlayerController : MonoBehaviour
             }
             // Fin de la fusion, en forme normale : Espace ou chrono écoulé (en SSJ, Espace ou le chrono font d'abord
             // revenir en forme normale, ci-dessous)
-            else if (IsFused && ki.CurrentForm == PlayerKi.Form.Normal
+            else if (!candy && IsFused && ki.CurrentForm == PlayerKi.Form.Normal
                      && (detransformPressed || Time.time >= PlayerState.FusionEndTime))
             {
                 StartCoroutine(Separation());
             }
             // Retour à la forme normale : volontaire, forcé quand le Ki est épuisé (après l'atterrissage si Goku vole),
             // ou chrono de la fusion écoulé
-            else if (ki.CurrentForm == PlayerKi.Form.Transformed
+            else if (!candy && ki.CurrentForm == PlayerKi.Form.Transformed
                      && (detransformPressed || ki.IsDepleted || (IsFused && Time.time >= PlayerState.FusionEndTime)))
             {
                 StartCoroutine(Detransformation());
@@ -768,7 +792,7 @@ public class PlayerController : MonoBehaviour
         if (!paysWithHealth)
             ki.StartKamehamehaBeam();
 
-        while (key.IsPressed() && beam != null && !beam.IsReleased && !IsPetrified)
+        while (key.IsPressed() && beam != null && !beam.IsReleased && !IsPetrified && !IsCandy)
         {
             // Plus assez de Ki (ou de PV : il ne peut pas se tuer avec son propre rayon) : le rayon s'arrête
             if (paysWithHealth ? !health.TrySpend(character.beamHealthPerSecond * Time.deltaTime) : ki.IsDepleted)
@@ -1162,8 +1186,19 @@ public class PlayerController : MonoBehaviour
         activeGenkidama = Instantiate(chargedPrefab, transform.position, Quaternion.identity);
         activeGenkidama.Begin(transform.position, facing, level);
 
-        while (controls.Player.Genkidama.IsPressed() && !IsPetrified)
+        while (controls.Player.Genkidama.IsPressed() && !IsPetrified && !IsCandy)
             yield return null;
+
+        // Changé en bonbon pendant la charge : la technique est annulée (pas lancée), sans pause
+        if (IsCandy)
+        {
+            activeGenkidama.Cancel();
+            activeGenkidama = null;
+            ki.EndGenkidama();
+            animator.Play(IdleState, 0, 0f);
+            isAttacking = false;
+            yield break;
+        }
 
         activeGenkidama.Release();
         nextChargedTime = StartCooldown(ref chargedCooldownTotal, activeGenkidama.Cooldown);

@@ -99,6 +99,7 @@ namespace DBZ.Combat
                 star.sortingLayerName = a.SortingLayerName;
                 // Derrière les rayons et les personnages de ce niveau
                 star.sortingOrder = Mathf.Min(a.SortingOrder, b.SortingOrder) - 2 + level;
+                star.color = new Color(1f, 1f, 1f, owner.ClashStarAlpha);
             }
 
             Sprite[] orbSprites = owner.ClashOrbSprites;
@@ -107,10 +108,10 @@ namespace DBZ.Combat
                 return;
             Sprite medium = orbSprites[0];
             Sprite small = orbSprites[orbSprites.Length - 1];
-            firstMedium = BeamClashColors.Tinted(medium, first.ClashHue, first.ClashSaturation);
-            firstSmall = BeamClashColors.Tinted(small, first.ClashHue, first.ClashSaturation);
-            secondMedium = BeamClashColors.Tinted(medium, second.ClashHue, second.ClashSaturation);
-            secondSmall = BeamClashColors.Tinted(small, second.ClashHue, second.ClashSaturation);
+            firstMedium = BeamClashColors.Tinted(medium, first.ClashHue, first.ClashSaturation, first.ClashPaleness);
+            firstSmall = BeamClashColors.Tinted(small, first.ClashHue, first.ClashSaturation, first.ClashPaleness);
+            secondMedium = BeamClashColors.Tinted(medium, second.ClashHue, second.ClashSaturation, second.ClashPaleness);
+            secondSmall = BeamClashColors.Tinted(small, second.ClashHue, second.ClashSaturation, second.ClashPaleness);
             orbs = new SpriteRenderer[count];
             orbParams = new Orb[count];
             for (int i = 0; i < count; i++)
@@ -132,10 +133,11 @@ namespace DBZ.Combat
         {
             Sprite source = ballSprites[0];
             bool sameColors = Mathf.Approximately(first.ClashHue, second.ClashHue)
-                && (first.ClashHue < 0f || Mathf.Approximately(first.ClashSaturation, second.ClashSaturation));
+                && (first.ClashHue < 0f || Mathf.Approximately(first.ClashSaturation, second.ClashSaturation))
+                && Mathf.Approximately(first.ClashPaleness, second.ClashPaleness);
             if (sameColors)
             {
-                ball.sprite = BeamClashColors.Tinted(source, first.ClashHue, first.ClashSaturation);
+                ball.sprite = BeamClashColors.Tinted(source, first.ClashHue, first.ClashSaturation, first.ClashPaleness);
                 return;
             }
             Color32[] src = BeamClashColors.Pixels(source);
@@ -144,8 +146,8 @@ namespace DBZ.Combat
             ballPixels = new Color32[src.Length];
             for (int i = 0; i < src.Length; i++)
             {
-                ballFirst[i] = BeamClashColors.Tint(src[i], first.ClashHue, first.ClashSaturation);
-                ballSecond[i] = BeamClashColors.Tint(src[i], second.ClashHue, second.ClashSaturation);
+                ballFirst[i] = BeamClashColors.Tint(src[i], first.ClashHue, first.ClashSaturation, first.ClashPaleness);
+                ballSecond[i] = BeamClashColors.Tint(src[i], second.ClashHue, second.ClashSaturation, second.ClashPaleness);
             }
             ballWidth = (int)source.textureRect.width;
             ball.sprite = BeamClashColors.CreateSprite(source, out ballTexture);
@@ -192,7 +194,7 @@ namespace DBZ.Combat
                 UpdateBallBlend();
             else if (ballFirst == null && ballSprites.Length > 1)
                 ball.sprite = BeamClashColors.Tinted(ballSprites[(int)(Time.time * ballFramesPerSecond) % ballSprites.Length],
-                    first.ClashHue, first.ClashSaturation);
+                    first.ClashHue, first.ClashSaturation, first.ClashPaleness);
 
             // Tremblement léger : nouvelle position au hasard (-n..n px sur chaque axe) à chaque intervalle
             int step = Mathf.FloorToInt((Time.time - startTime) / owner.ClashShakeInterval);

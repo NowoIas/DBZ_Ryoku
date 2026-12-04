@@ -165,11 +165,23 @@ namespace DBZ.Combat
         [Tooltip("Vitesse d'alternance de l'étoile (images par seconde)")]
         [Min(0.1f)]
         [SerializeField] private float clashStarFramesPerSecond = 10f;
+        [Tooltip("Opacité de l'étoile (multipliée à celle de l'image ; 1 = telle quelle)")]
+        [Range(0f, 1f)]
+        [SerializeField] private float clashStarAlpha = 0.6f;
         [Tooltip("Teinte des boules du duel pour ce rayon (degrés, 0-360) ; négatif = couleurs d'origine (Kamehameha)")]
         [SerializeField] private float clashHue = -1f;
         [Tooltip("Saturation des boules teintées, multipliée (couleurs d'origine très pâles)")]
         [Min(0f)]
         [SerializeField] private float clashSaturation = 2.5f;
+        [Tooltip("Pâleur des boules du duel de ce côté : mélange vers le blanc après la teinte (0 = aucune ; Majin Buu 0,5)")]
+        [Range(0f, 1f)]
+        [SerializeField] private float clashPaleness = 0f;
+
+        [Header("Bonbon (rayon de Majin Buu)")]
+        [Tooltip("Rayon ennemi : au lieu de blesser, change le joueur touché en bonbon pendant ce temps (secondes, relancé tant "
+            + "qu'il est touché) ; 0 = dégâts normaux")]
+        [Min(0f)]
+        [SerializeField] private float candyDuration = 0f;
 
         public bool IsReleased { get; private set; }
         public float Cooldown => cooldown;
@@ -190,6 +202,8 @@ namespace DBZ.Combat
         public float ClashStarFramesPerSecond => clashStarFramesPerSecond;
         public float ClashHue => clashHue;
         public float ClashSaturation => clashSaturation;
+        public float ClashPaleness => clashPaleness;
+        public float ClashStarAlpha => clashStarAlpha;
         public Vector2 Direction => direction;
         public int LaunchLevel => launchLevel;
         public string SortingLayerName => sortingLayerName;
@@ -229,6 +243,8 @@ namespace DBZ.Combat
         private SpriteRenderer[] cells;
         // Morceau de corps sous le départ, quand celui-ci est reculé vers les mains (null sinon)
         private SpriteRenderer startFiller;
+        // Recul de plus d'un morceau (antenne de Majin Buu vers le bas) : morceaux de corps entiers entre le départ et startFiller
+        private SpriteRenderer[] extraStartFillers = new SpriteRenderer[0];
         // Position du bouchage du départ (morceau entier) et largeur du trou qu'il bouche, en pixels
         private Vector3 startFillerPosition;
         private int startFillerGapPixels;
@@ -318,17 +334,32 @@ namespace DBZ.Combat
             }
 
             // Départ reculé vers les mains : un morceau de corps collé au bord avant du départ bouche le trou qu'il laisse
-            // avant le morceau suivant (couvre un recul d'un morceau au plus : 16 px à 2 morceaux par case).
+            // avant le morceau suivant ; recul de plus d'un morceau : morceaux de corps entiers en plus, le dernier (startFiller)
+            // bouche le reste.
             // Pas sous le départ : il se verrait dans ses parties transparentes (arrière arrondi du Final Flash).
             // Ce qui dépasse recouvre le morceau suivant, fait du même corps (même image, même épaisseur).
             if (along < 0f && segments > 1)
             {
+                float segmentLength = 1f / segmentsPerCell;
+                int gapPixels = Mathf.RoundToInt(-along * 32f);
+                int segmentPixels = Mathf.RoundToInt(segmentLength * 32f);
+                int extra = Mathf.Max(0, (gapPixels - 1) / segmentPixels);
+                Vector3 firstFiller = new Vector3(0.5f * segmentLength - 0.5f + along + segmentLength, 0f, 0f) + across;
+                extraStartFillers = new SpriteRenderer[extra];
+                for (int k = 0; k < extra; k++)
+                {
+                    var extraFiller = new GameObject($"StartFiller{k}");
+                    extraFiller.transform.SetParent(transform, false);
+                    extraFiller.transform.localPosition = firstFiller + new Vector3(k * segmentLength, 0f, 0f);
+                    extraStartFillers[k] = extraFiller.AddComponent<SpriteRenderer>();
+                    extraStartFillers[k].sortingLayerName = sortingLayerName;
+                    extraStartFillers[k].enabled = false;
+                }
                 var filler = new GameObject("StartFiller");
                 filler.transform.SetParent(transform, false);
-                float segmentLength = 1f / segmentsPerCell;
-                filler.transform.localPosition = new Vector3(0.5f * segmentLength - 0.5f + along + segmentLength, 0f, 0f) + across;
+                filler.transform.localPosition = firstFiller + new Vector3(extra * segmentLength, 0f, 0f);
                 startFillerPosition = filler.transform.localPosition;
-                startFillerGapPixels = Mathf.RoundToInt(-along * 32f);
+                startFillerGapPixels = gapPixels - extra * segmentPixels;
                 startFiller = filler.AddComponent<SpriteRenderer>();
                 startFiller.sortingLayerName = sortingLayerName;
                 startFiller.enabled = false;
@@ -713,6 +744,8 @@ namespace DBZ.Combat
             int lastIndex = Mathf.Max(0, lastVisible - 1);
             if (startFiller != null)
                 action(startFiller, Mathf.Min(1, cells.Length - 1));
+            foreach (var extraFiller in extraStartFillers)
+                action(extraFiller, Mathf.Min(1, cells.Length - 1));
             if (endFiller != null)
                 action(endFiller, lastIndex);
             if (tipExtension != null)
@@ -844,7 +877,13 @@ namespace DBZ.Combat
         // Rayon d'un ennemi : dégâts directs (Goku, alliés ; le combat est compté par le joueur quand il est blessé)
         private void HitHealth(Health health)
         {
-            if (!firedByEnemy)
+            if (firedByEnemy && candyDuration > 0f)
+            {
+                // Rayon de Buu : aucun dégât ; le joueur devient bonbon (les autres cibles ne sont pas touchées)
+                if (!health.IsDead && health.TryGetComponent(out CandyCurse candy))
+                    candy.TryApply(candyDuration);
+            }
+            else if (!firedByEnemy)
                 PlayerCombat.Hit(health, damage);
             else if (!health.IsDead)
                 KiDrain.Hit(health, damage, kiDrainRatio);
@@ -1092,6 +1131,9 @@ namespace DBZ.Combat
                 cells[1].transform.localPosition = segmentPositions[1] + (against ? new Vector3(startAlong, 0f, 0f) : Vector3.zero);
             if (against && startFiller != null)
                 startFiller.enabled = false;
+            if (against)
+                foreach (var extraFiller in extraStartFillers)
+                    extraFiller.enabled = false;
         }
 
         // Un seul morceau affiché (le départ) contre un obstacle : l'impact n'a pas de morceau à lui, il est posé par-dessus le départ,
@@ -1174,9 +1216,16 @@ namespace DBZ.Combat
             var start = cells[0];
             var next = cells[1];
             startFiller.enabled = start.enabled && next.enabled;
+            Sprite body = CurrentBody();
+            foreach (var extraFiller in extraStartFillers)
+            {
+                extraFiller.enabled = startFiller.enabled;
+                extraFiller.sprite = body;
+                extraFiller.sortingOrder = Mathf.Min(start.sortingOrder, next.sortingOrder);
+                extraFiller.transform.localScale = next.transform.localScale;
+            }
             if (!startFiller.enabled)
                 return;
-            Sprite body = CurrentBody();
             // Morceau suivant qui n'est pas du corps (impact, bout) : un morceau entier le recouvrirait (vers le haut, il passe devant) ;
             // le bouchage est coupé à la largeur du trou, collé au bord avant du départ
             bool cut = next.sprite != body && body != null && startFillerGapPixels > 0;

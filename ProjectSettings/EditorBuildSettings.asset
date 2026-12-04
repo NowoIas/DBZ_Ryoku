@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/EnmaOffice.unity
     guid: 303ab3fc19beb8b46b25bf654867472a
+  - enabled: 1
+    path: Assets/Scenes/InsideBuu.unity
+    guid: 94db02aaac6e392419819a473c5309dc
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

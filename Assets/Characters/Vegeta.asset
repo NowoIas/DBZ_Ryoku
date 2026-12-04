@@ -163,10 +163,16 @@ MonoBehaviour:
     frontFrames: []
     framesPerSecond: 30
     sourceFramesPerSecond: 6
+    groundFrames: []
+    groundFramesPerSecond: 30
+    groundDelay: 0
   - backFrames: []
     frontFrames: []
     framesPerSecond: 30
     sourceFramesPerSecond: 6
+    groundFrames: []
+    groundFramesPerSecond: 30
+    groundDelay: 0
   - backFrames:
     - {fileID: 206345996288276276, guid: b8082562c445b0342ad350d2595e98ec, type: 3}
     - {fileID: -2725728148239296832, guid: b8082562c445b0342ad350d2595e98ec, type: 3}
@@ -209,6 +215,37 @@ MonoBehaviour:
     - {fileID: 2887254925166154468, guid: ac81c0f833d0b0c4aa369f6ffe3258b8, type: 3}
     framesPerSecond: 12
     sourceFramesPerSecond: 6
+    groundFrames: []
+    groundFramesPerSecond: 30
+    groundDelay: 0
+  formSparks:
+  - frames: []
+  - frames: []
+  - frames:
+    - {fileID: 1391884103, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -380135688, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 817923861, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 1071438079, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 1334714696, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 2089730181, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -895712918, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -1425500719, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -185714708, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 2078680750, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -1428352360, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 1317195684, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -162899722, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -1874743746, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 101994258, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 1829010728, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -1623700574, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 1553618359, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -1388520619, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 678641578, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 361979862, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 1481956926, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: -2137848316, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
+    - {fileID: 985699378, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
   stunPunchOnR: 0
   stunPunchDamage: 15
   stunDuration: 2

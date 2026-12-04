@@ -101,6 +101,8 @@ GameObject:
   - component: {fileID: 2000675379123501664}
   - component: {fileID: 4680364974841766238}
   - component: {fileID: 1677622791032686055}
+  - component: {fileID: 5909400576233990330}
+  - component: {fileID: 6365386621956171336}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -198,13 +200,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControler
   moveSpeed: 4
   runSpeed: 8
-  criticalChance: 0.2
+  criticalChance: 0.5
   meleeDamage: 10
   criticalMultiplier: 2
-  meleeHitTime: 0.5
+  meleeHitTime: 0.1
   meleeHitRadius: 0.4
-  meleeCooldown: 0
-  criticalCooldown: 0
+  meleeCooldown: 0.5
+  criticalCooldown: 0.5
   kiBlastCooldown: 0.5
   projectilePrefab: {fileID: 8846146653489414916, guid: 7734b1b3bd97e6c48b9f4cebb8c36eae, type: 3}
   kamehamehaPrefab: {fileID: 2334404194698315446, guid: 73479cf8e78312a4b916a631f35cd7ae, type: 3}
@@ -224,7 +226,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: effcc00ccff5d0b45abbabaac6622a1b, type: 2}
   - {fileID: 11400000, guid: b62191a1d07e2d14fa4d408852392a7a, type: 2}
   - {fileID: 11400000, guid: 55e8ae50f6f87fd45b1b3fb30a806d5e, type: 2}
-  transformFramesPerSecond: 6
+  transformFramesPerSecond: 7
   detransformSpeed: 1.5
   sortingOrderPerLevel: 0000000004000000i
   solidObjectsLayer:
@@ -232,7 +234,7 @@ MonoBehaviour:
     m_Bits: 64
   collisionCheckRadius: 0.01
   inputBufferTime: 0.5
-  flySpeed: 6
+  flySpeed: 12
   flyingSortingLayer: foreground
   flyingSortingOrder: 50
   bridgeLevel: 1
@@ -1151,3 +1153,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.TransformationLightning
   feetOffset: -0.5
+  groundRaisePixels: 2
+  groundSortingLayer: background
+  groundSortingOrder: 5
+--- !u!114 &5909400576233990330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9312485bfd4b974b967c2e83e7a2e5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.FormSparks
+  burstInterval: {x: 0.15, y: 0.5}
+  doubleChance: 0.33
+  frameDuration: 0.083333336
+  halfWidthPixels: 7
+  heightPixels: {x: 3, y: 26}
+  feetOffset: -0.5
+--- !u!114 &6365386621956171336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f4ec6156d70c4e44954b723079a22c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Combat.CandyCurse
+  frames:
+  - {fileID: -2133489433, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
+  - {fileID: -840799931, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
+  - {fileID: 1304106916, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
+  - {fileID: 1765966625, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
+  - {fileID: -1144335659, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
+  walkFramesPerSecond: 10
+  speedMultiplier: 0.45
+  immunityDuration: 1
+  icon: {fileID: 0}
+  poofFrames:
+  - {fileID: 7213314490499059849, guid: 403f2366a918d6f468f2293af2cebd9c, type: 3}
+  - {fileID: 857804760636608847, guid: 403f2366a918d6f468f2293af2cebd9c, type: 3}
+  - {fileID: 3137318218057256422, guid: 403f2366a918d6f468f2293af2cebd9c, type: 3}
+  - {fileID: -571301945163868771, guid: 403f2366a918d6f468f2293af2cebd9c, type: 3}
+  poofFramesPerSecond: 12
+  revealFrame: 1
+  poofOffsetPixels: {x: 0, y: -2}

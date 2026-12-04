@@ -437,3 +437,6 @@ MonoBehaviour:
   holdDuration: 1.5
   minDistance: 3
   horizontalShotRowOffset: 0
+  alertSprite: {fileID: 21300000, guid: 5e0ee6826cd7aea438ad8e4b80e9d99a, type: 3}
+  alertOffsetPixels: {x: 0, y: 58}
+  alertBouncePixels: 2

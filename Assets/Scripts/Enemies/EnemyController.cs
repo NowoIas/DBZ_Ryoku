@@ -113,6 +113,11 @@ namespace DBZ.Enemies
         // Bonus posés par un autre composant (rage de C17 / C18) : 1 = normal
         public float DamageMultiplier { get; set; } = 1f;
         public float SpeedMultiplier { get; set; } = 1f;
+        // Posé par un autre composant (Majin Buu qui fonce sur le bonbon) : ni tir ni attaque spéciale, coups seulement
+        public bool HoldsFire { get; set; }
+        // Posé par un autre composant (Majin Buu qui veut manger le bonbon) : va se coller à gauche ou à droite de Goku
+        // et y attend tourné vers lui, sans frapper (le composant décide de la suite)
+        public bool SideOnly { get; set; }
         // Pas ou attaque en cours
         public bool IsBusy => isMoving || isAttacking;
         // Style de combat, changeable en jeu (faucon : fuite / attaque, FleeAndStrike)
@@ -130,8 +135,11 @@ namespace DBZ.Enemies
         public event System.Action ChaseStarted;
 
         private Animator animator;
-        // Attaque spéciale du boss (composant à côté, vide = aucune)
+        // Attaque spéciale du boss (composant à côté, vide = aucune) ; plusieurs (Majin Buu) : la 1re sert à la mise en place
+        // d'un ennemi de corps à corps, la lancée est tirée au hasard parmi celles prêtes et utilisables
         private EnemySpecialAttack special;
+        private EnemySpecialAttack[] specials = new EnemySpecialAttack[0];
+        private EnemySpecialAttack runningSpecial;
         private SpriteRenderer spriteRenderer;
         private Health health;
         // Niveau de hauteur vu par les autres (Goku, ses techniques) : tenu à jour par SetLevel
@@ -170,6 +178,7 @@ namespace DBZ.Enemies
         private float repositionStart = -1f;
         // Le chemin en cours a été calculé en gardant ses distances (sinon : vers Goku)
         private bool pathKeepsDistance;
+        private bool pathSideOnly;
 
         // Ennemis actifs : la case visée par un pas est réservée tout de suite (les colliders ne sont déplacés qu'en fin
         // d'Update, deux ennemis décidant à la même image entraient sinon dans la même case). Se vide seule (OnDisable)
@@ -191,7 +200,8 @@ namespace DBZ.Enemies
             spriteRenderer = GetComponent<SpriteRenderer>();
             health = GetComponent<Health>();
             heightLevel = GetComponent<HeightLevel>();
-            special = GetComponent<EnemySpecialAttack>();
+            specials = GetComponents<EnemySpecialAttack>();
+            special = specials.Length > 0 ? specials[0] : null;
 
             // Comme le joueur : recentré sur une case pour que les tests de collision tombent juste
             var pos = transform.position;
@@ -288,7 +298,7 @@ namespace DBZ.Enemies
 
             // Corps à corps dont l'attaque spéciale est prête et veut de la distance (Kamehameha de Cell) : il se comporte
             // comme un tireur (s'écarte, se place aligné) jusqu'à la lancer ; place pas trouvée à temps : remise à plus tard
-            bool repositioning = combatStyle == CombatStyle.Melee && special != null && special.WantsFiringSpot
+            bool repositioning = combatStyle == CombatStyle.Melee && !HoldsFire && special != null && special.WantsFiringSpot
                 && special.IsReady && sameLevel;
             if (repositioning)
             {
@@ -303,21 +313,23 @@ namespace DBZ.Enemies
             }
             else
                 repositionStart = -1f;
-            bool keepsDistance = combatStyle == CombatStyle.Ranged || repositioning;
-            Vector2Int range = repositioning ? special.FiringRange : preferredRange;
-            int rowOffset = repositioning ? special.HorizontalRowOffset : 0;
+            bool keepsDistance = combatStyle == CombatStyle.Ranged || repositioning || SideOnly;
+            Vector2Int range = SideOnly ? Vector2Int.one : repositioning ? special.FiringRange : preferredRange;
+            int rowOffset = repositioning && !SideOnly ? special.HorizontalRowOffset : 0;
 
             // Attaque spéciale (boss) prête et Goku à portée : elle passe avant le reste
-            if (special != null && special.IsReady && special.CanUse(delta, sameLevel) && Time.time >= nextAttackTime)
+            EnemySpecialAttack usable = Time.time >= nextAttackTime && !HoldsFire ? PickSpecial(delta, sameLevel) : null;
+            if (usable != null)
             {
                 Face(mainTowardPlayer);
+                runningSpecial = usable;
                 StartCoroutine(SpecialAttack());
                 return;
             }
 
             // Sur la case voisine, au même niveau, sans mur entre eux : il se tourne vers Goku et frappe
             // (à distance : il recule d'abord s'il peut)
-            if (sameLevel && distance == 1 && CollisionMap.CanMoveOnLevel(transform.position, towardPlayer, level))
+            if (!SideOnly && sameLevel && distance == 1 && CollisionMap.CanMoveOnLevel(transform.position, towardPlayer, level))
             {
                 if (keepsDistance && TryStepAway(myCell, playerCell))
                     return;
@@ -339,7 +351,7 @@ namespace DBZ.Enemies
             }
 
             // Aligné avec Goku au même niveau, à distance, ligne dégagée : il tire (pause entre deux tirs respectée)
-            if (projectilePrefab != null && sameLevel && (delta.x == 0 || delta.y == 0) && distance <= rangedRange
+            if (projectilePrefab != null && !HoldsFire && sameLevel && (delta.x == 0 || delta.y == 0) && distance <= rangedRange
                 && Time.time >= nextRangedTime && HasClearShot(delta))
             {
                 Face(towardPlayer);
@@ -357,7 +369,8 @@ namespace DBZ.Enemies
 
             // Chemin recalculé seulement si Goku a changé de case ou de niveau, ou si le chemin est fini
             // (au plus toutes les repathInterval secondes quand aucun chemin n'avance)
-            bool targetChanged = playerCell != pathTargetCell || player.Level != pathTargetLevel || keepsDistance != pathKeepsDistance;
+            bool targetChanged = playerCell != pathTargetCell || player.Level != pathTargetLevel || keepsDistance != pathKeepsDistance
+                || SideOnly != pathSideOnly;
             if (targetChanged || (path.Count == 0 && Time.time >= nextRepathTime))
             {
                 ForgetOldAvoidCells();
@@ -367,6 +380,7 @@ namespace DBZ.Enemies
                 pathTargetCell = playerCell;
                 pathTargetLevel = player.Level;
                 pathKeepsDistance = keepsDistance;
+                pathSideOnly = SideOnly;
                 nextRepathTime = Time.time + repathInterval;
             }
 
@@ -403,6 +417,8 @@ namespace DBZ.Enemies
             {
                 foreach (Vector2Int dir in CardinalDirections)
                 {
+                    if (SideOnly && dir.x == 0)
+                        continue;
                     // Départ du tir : rangée de Goku ; la place est rowOffset rangées plus bas pour un tir horizontal
                     Vector2Int shotStart = playerCell + dir * d;
                     Vector2Int spot = dir.y == 0 ? shotStart - new Vector2Int(0, rowOffset) : shotStart;
@@ -505,7 +521,8 @@ namespace DBZ.Enemies
         private void StartChase()
         {
             isChasing = true;
-            special?.OnChaseStarted();
+            foreach (var s in specials)
+                s.OnChaseStarted();
             ChaseStarted?.Invoke();
             // Le chemin de promenade (retour au départ) ne sert plus : calcul vers Goku dès cette décision
             path.Clear();
@@ -698,11 +715,27 @@ namespace DBZ.Enemies
             nextAttackTime = Mathf.Max(nextAttackTime, Time.time + attackCooldown);
         }
 
+        // Une attaque spéciale prête et utilisable, au hasard s'il y en a plusieurs (null = aucune)
+        private EnemySpecialAttack PickSpecial(Vector2Int delta, bool sameLevel)
+        {
+            EnemySpecialAttack picked = null;
+            int count = 0;
+            foreach (var s in specials)
+            {
+                if (s == null || !s.enabled || !s.IsReady || !s.CanUse(delta, sameLevel))
+                    continue;
+                count++;
+                if (Random.Range(0, count) == 0)
+                    picked = s;
+            }
+            return picked;
+        }
+
         // Attaque spéciale du boss (composant EnemySpecialAttack) ; pas de coup juste après
         private IEnumerator SpecialAttack()
         {
             isAttacking = true;
-            yield return special.Run(this);
+            yield return runningSpecial.Run(this);
             isAttacking = false;
             nextAttackTime = Mathf.Max(nextAttackTime, Time.time + attackCooldown);
         }
@@ -832,6 +865,8 @@ namespace DBZ.Enemies
         // Bien placé pour tirer : même colonne, ou à gauche / à droite rowOffset rangées sous Goku, à range, ligne dégagée
         private bool IsAtFiringSpot(Vector2Int delta, Vector2Int range, int rowOffset)
         {
+            if (SideOnly)
+                return delta.y == 0 && Mathf.Abs(delta.x) == 1 && HasClearShot(delta);
             if (delta.x == 0)
                 return Mathf.Abs(delta.y) >= range.x && Mathf.Abs(delta.y) <= range.y && HasClearShot(delta);
             if (delta.y == rowOffset)

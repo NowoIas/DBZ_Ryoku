@@ -243,12 +243,40 @@ namespace DBZ.Player
             [Min(1f)] public float framesPerSecond = 30f;
             [Tooltip("Rythme de l'animation de transformation pour lequel les images ont été calculées (images par seconde)")]
             [Min(0.1f)] public float sourceFramesPerSecond = 6f;
+            [Tooltip("Images au sol (cratère de l'éclair SSJ4) : posées aux pieds et laissées sur place (ne suivent pas le perso), "
+                + "sous lui ; vide = rien")]
+            public Sprite[] groundFrames = new Sprite[0];
+            [Tooltip("Rythme des images au sol (images par seconde, non recalé sur la transformation)")]
+            [Min(1f)] public float groundFramesPerSecond = 30f;
+            [Tooltip("Moment où les images au sol apparaissent, en s depuis le début de la transformation jouée à "
+                + "sourceFramesPerSecond (recalé si elle va plus vite ou plus lentement)")]
+            [Min(0f)] public float groundDelay = 0f;
         }
 
         [Header("Éclairs de transformation")]
         [Tooltip("Un par palier atteint : 0 = inutilisé, 1 = transformation vers le palier 1 (SSJ)… "
             + "Case vide ou absente = pas d'éclairs")]
         public TransformLightning[] transformLightnings = new TransformLightning[0];
+
+        [System.Serializable]
+        public class FormSparkSet
+        {
+            [Tooltip("Petits éclairs, par paires : variante 0 vive, variante 0 pâle, variante 1 vive…")]
+            public Sprite[] frames = new Sprite[0];
+        }
+
+        [Tooltip("Petits éclairs permanents devant le perso tant qu'il est dans cette forme (FormSparks) : un par palier, "
+            + "0 = inutilisé, 2 = SSJ3 de Goku… Case vide ou absente = rien")]
+        public FormSparkSet[] formSparks = new FormSparkSet[0];
+
+        // Petits éclairs permanents de ce palier (null = aucun)
+        public FormSparkSet GetFormSparks(int stage)
+        {
+            if (formSparks == null || stage <= 0 || stage >= formSparks.Length)
+                return null;
+            var s = formSparks[stage];
+            return s != null && s.frames != null && s.frames.Length >= 2 ? s : null;
+        }
 
         // Éclairs de la transformation vers ce palier (null = aucun)
         public TransformLightning GetTransformLightning(int stage)

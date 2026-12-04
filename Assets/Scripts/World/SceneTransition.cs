@@ -22,6 +22,9 @@ namespace DBZ.World
             public Vector3Int EntryCell;
             // Sens de la marche en entrant : on ressort dans ce même sens (sauf sortie forcée sur la porte d'arrivée)
             public Vector2 Direction;
+            // Arrivée à une case précise, sans porte (retour du ventre de Majin Buu, BellyExit) : posé à Position, tourné vers Direction
+            public bool UsePosition;
+            public Vector3 Position;
         }
 
         private static SceneTransition instance;

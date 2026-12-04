@@ -24,6 +24,17 @@ namespace DBZ.Enemies
         [Min(0)]
         [SerializeField] private int horizontalShotRowOffset = 0;
 
+        [Header("Annonce (« ! » pendant la charge)")]
+        [Tooltip("Image au-dessus de la tête pendant la charge (charge_alert ; vide = pas d'annonce)")]
+        [SerializeField] private Sprite alertSprite;
+        [Tooltip("Position de l'image, en pixels depuis le centre de sa case")]
+        [SerializeField] private Vector2Int alertOffsetPixels = new Vector2Int(0, 46);
+        [Tooltip("Petit rebond à l'apparition, en pixels")]
+        [SerializeField] private int alertBouncePixels = 2;
+
+        private const float PixelsPerUnit = 32f;
+        private SpriteRenderer alert;
+
         public override int HorizontalRowOffset => horizontalShotRowOffset;
 
         private static readonly int SpecialState = Animator.StringToHash("Special");
@@ -67,13 +78,21 @@ namespace DBZ.Enemies
             shooterBaseOrder = baseOrder;
 
             animator.Play(SpecialState, 0, 0f);
-            float end = Time.time + chargeDuration;
+            ShowAlert(spriteRenderer);
+            float chargeStart = Time.time;
+            float end = chargeStart + chargeDuration;
             while (Time.time < end)
             {
                 if (IsInterrupted(health))
+                {
+                    HideAlert();
                     yield break;
+                }
+                UpdateAlert(Time.time - chargeStart);
+                lastTickFrame = Time.frameCount;
                 yield return null;
             }
+            HideAlert();
 
             animator.Play(SpecialFireState, 0, 0f);
             if (beamPrefab != null)
@@ -106,6 +125,39 @@ namespace DBZ.Enemies
                 animator.Play(IdleState, 0, 0f);
         }
 
+        // « ! » au-dessus de la tête pendant la charge (comme la charge de Cell semi-parfait)
+        private void ShowAlert(SpriteRenderer spriteRenderer)
+        {
+            if (alertSprite == null)
+                return;
+            if (alert == null)
+            {
+                var go = new GameObject("BeamAlert");
+                go.transform.SetParent(transform, false);
+                alert = go.AddComponent<SpriteRenderer>();
+                alert.sprite = alertSprite;
+            }
+            alert.gameObject.SetActive(true);
+            alert.sortingLayerID = spriteRenderer.sortingLayerID;
+            alert.sortingOrder = spriteRenderer.sortingOrder + 1;
+            UpdateAlert(0f);
+        }
+
+        private void UpdateAlert(float time)
+        {
+            if (alert == null || !alert.gameObject.activeSelf)
+                return;
+            // Petit rebond à l'apparition (au pixel), puis immobile
+            int bounce = time < 0.08f ? alertBouncePixels : 0;
+            alert.transform.localPosition = new Vector3(alertOffsetPixels.x, alertOffsetPixels.y + bounce, 0f) / PixelsPerUnit;
+        }
+
+        private void HideAlert()
+        {
+            if (alert != null)
+                alert.gameObject.SetActive(false);
+        }
+
         // K.O. ou transformé en ballon / étourdi : le rayon s'arrête
         private bool IsInterrupted(Health health)
         {
@@ -121,6 +173,8 @@ namespace DBZ.Enemies
 
         private void LateUpdate()
         {
+            if (alert != null && alert.gameObject.activeSelf && lastTickFrame < Time.frameCount - 1)
+                HideAlert();
             if (activeBeam != null && lastTickFrame < Time.frameCount - 1)
             {
                 ReleaseBeam();
@@ -132,6 +186,7 @@ namespace DBZ.Enemies
         // Cell détruit pendant le tir (coroutine arrêtée) : le rayon ne doit pas rester affiché
         private void OnDisable()
         {
+            HideAlert();
             ReleaseBeam();
         }
     }
