@@ -1192,6 +1192,19 @@ MonoBehaviour:
   - {fileID: 1304106916, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
   - {fileID: 1765966625, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
   - {fileID: -1144335659, guid: f4866c6d4b66afc488a8c6c1374f0932, type: 3}
+  otherCandies:
+  - frames:
+    - {fileID: -8593379119876459924, guid: 8a4ad228645d42843a9b0b57287a39f0, type: 3}
+    - {fileID: -56096216581079364, guid: 8a4ad228645d42843a9b0b57287a39f0, type: 3}
+    - {fileID: 4917766751452340783, guid: 8a4ad228645d42843a9b0b57287a39f0, type: 3}
+    - {fileID: -8611342846354198300, guid: 8a4ad228645d42843a9b0b57287a39f0, type: 3}
+    - {fileID: 5993247392065723658, guid: 8a4ad228645d42843a9b0b57287a39f0, type: 3}
+  - frames:
+    - {fileID: 7935308593113620512, guid: e685870c620fad049baca1275c44177b, type: 3}
+    - {fileID: -2428350895475511892, guid: e685870c620fad049baca1275c44177b, type: 3}
+    - {fileID: 7528419785004336355, guid: e685870c620fad049baca1275c44177b, type: 3}
+    - {fileID: -4476024703978818781, guid: e685870c620fad049baca1275c44177b, type: 3}
+    - {fileID: 566767050916484201, guid: e685870c620fad049baca1275c44177b, type: 3}
   walkFramesPerSecond: 10
   speedMultiplier: 0.45
   immunityDuration: 1

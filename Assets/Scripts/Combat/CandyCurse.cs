@@ -3,7 +3,7 @@ using UnityEngine;
 namespace DBZ.Combat
 {
     // Bonbon (2026-12-04, rayon de l'antenne de Majin Buu) : posé sur le prefab Player.
-    // Touché par un rayon qui a candyDuration (KamehamehaBeam) : le perso est affiché en bonbon (planche bonbon, mêmes
+    // Touché par un rayon qui a candyDuration (KamehamehaBeam) : le perso est affiché en bonbon (planche bonbon, ou bonbon2 / bonbon3 tirés au hasard à chaque transformation (2026-12-05), mêmes
     // images dans toutes les directions : en boucle quand il avance, image 0 à l'arrêt) ; il peut seulement se déplacer
     // (PlayerController.IsCandy bloque coups, techniques, transformation, retour, vol, fusion). Touché de nouveau :
     // durée repartie ; vitesse réduite (speedMultiplier, lu par PlayerController). Fin : explosion d'ennemi (enemy_explo),
@@ -15,8 +15,17 @@ namespace DBZ.Combat
     {
         public const string StatusName = "candy";
 
-        [Tooltip("Images du bonbon (bonbon_0…4), les mêmes dans toutes les directions")]
+        // Un bonbon = ses images (mêmes dans toutes les directions)
+        [System.Serializable]
+        private class CandyFrames
+        {
+            public Sprite[] frames = new Sprite[0];
+        }
+
+        [Tooltip("Bonbon n° 1 (bonbon_0…4), les mêmes images dans toutes les directions")]
         [SerializeField] private Sprite[] frames = new Sprite[0];
+        [Tooltip("Autres bonbons (bonbon2, bonbon3…) : à chaque transformation, un bonbon tiré au hasard parmi le n° 1 et ceux-ci")]
+        [SerializeField] private CandyFrames[] otherCandies = new CandyFrames[0];
         [Tooltip("Vitesse des images quand il avance (images par seconde) ; à l'arrêt : image 0")]
         [Min(0.1f)]
         [SerializeField] private float walkFramesPerSecond = 10f;
@@ -45,6 +54,8 @@ namespace DBZ.Combat
         private Vector3 lastPosition;
         private float walkTime;
         private float stillTime;
+        // Images du bonbon tiré pour cette transformation
+        private Sprite[] current = new Sprite[0];
 
         public bool IsCandy => endTime >= 0f;
         // Avalé par Majin Buu (CandyChaser) : caché, immobile, intouchable ; le bonbon ne finit pas tout seul
@@ -81,6 +92,7 @@ namespace DBZ.Combat
             revealTime = -1f;
             if (!IsCandy)
             {
+                current = PickCandy();
                 lastPosition = transform.position;
                 walkTime = 0f;
             }
@@ -111,12 +123,12 @@ namespace DBZ.Combat
             if (stillTime < 0.1f)
             {
                 walkTime += Time.deltaTime;
-                spriteRenderer.sprite = frames[(int)(walkTime * walkFramesPerSecond) % frames.Length];
+                spriteRenderer.sprite = current[(int)(walkTime * walkFramesPerSecond) % current.Length];
             }
             else
             {
                 walkTime = 0f;
-                spriteRenderer.sprite = frames[0];
+                spriteRenderer.sprite = current[0];
             }
         }
 
@@ -135,9 +147,25 @@ namespace DBZ.Combat
             if (!IsEaten)
                 return;
             SetEaten(false);
-            spriteRenderer.sprite = frames[0];
+            spriteRenderer.sprite = current[0];
             endTime = Time.time;
             StartPoof();
+        }
+
+        // Tirage au hasard parmi les bonbons qui ont des images
+        private Sprite[] PickCandy()
+        {
+            int count = 1;
+            foreach (var candy in otherCandies)
+                if (candy != null && candy.frames != null && candy.frames.Length > 0)
+                    count++;
+            int pick = Random.Range(0, count);
+            if (pick == 0)
+                return frames;
+            foreach (var candy in otherCandies)
+                if (candy != null && candy.frames != null && candy.frames.Length > 0 && --pick == 0)
+                    return candy.frames;
+            return frames;
         }
 
         private void SetEaten(bool eaten)
