@@ -120,6 +120,12 @@ namespace DBZ.Enemies
         public bool SideOnly { get; set; }
         // Pas ou attaque en cours
         public bool IsBusy => isMoving || isAttacking;
+        // Attaque en cours (coup, tir, attaque spéciale, charge comprise) : lu par KiReflector (Super Buu)
+        public bool IsAttacking => isAttacking;
+        // Attaque spéciale en cours (rayon et sa charge, bras, charge…) : KiReflector ne la coupe pas
+        public bool IsSpecialAttacking => isAttacking && isSpecialAttacking;
+        // Attaque spéciale en cours (null sinon)
+        public EnemySpecialAttack RunningSpecial => IsSpecialAttacking ? runningSpecial : null;
         // Style de combat, changeable en jeu (faucon : fuite / attaque, FleeAndStrike)
         public CombatStyle Style
         {
@@ -151,6 +157,7 @@ namespace DBZ.Enemies
         private bool isMoving;
         private Vector3 moveTarget;
         private bool isAttacking;
+        private bool isSpecialAttacking;
         private bool isChasing;
         private float nextAttackTime;
         private float nextRangedTime;
@@ -667,6 +674,10 @@ namespace DBZ.Enemies
         {
             StopAllCoroutines();
             isAttacking = false;
+            isSpecialAttacking = false;
+            // Coup ou tir coupé en route : pas de déclencheur resté armé qui le relancerait à la reprise
+            animator.ResetTrigger(AttackTrigger);
+            animator.ResetTrigger(RangedAttackTrigger);
             if (isMoving)
             {
                 transform.position = moveTarget;
@@ -751,8 +762,10 @@ namespace DBZ.Enemies
         private IEnumerator SpecialAttack()
         {
             isAttacking = true;
+            isSpecialAttacking = true;
             yield return runningSpecial.Run(this);
             isAttacking = false;
+            isSpecialAttacking = false;
             nextAttackTime = Mathf.Max(nextAttackTime, Time.time + attackCooldown);
         }
 

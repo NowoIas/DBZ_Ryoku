@@ -253,6 +253,13 @@ namespace DBZ.Enemies
                 Cleanup(false);
         }
 
+        // Coupé par le renvoi d'un Ki Blast (Super Buu) : bras rentré tout de suite, Animator rendu
+        public override void Interrupt()
+        {
+            if (running)
+                Cleanup(!IsDead());
+        }
+
         private void Tick() => lastTickFrame = Time.frameCount;
 
         private bool IsDead() => health == null || health.IsDead;

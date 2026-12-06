@@ -72,7 +72,7 @@ public class Projectile : MonoBehaviour
     [Tooltip("Icône animée (remplace burnIcon si remplie) : une image de plus à chaque tic, en boucle")]
     public Sprite[] burnIconFrames;
 
-    [Tooltip("Absorbé par les ennemis qui absorbent le Ki (KiAbsorber : C19, Dr Gero) : aucun dégât, PV rendus. Ki Blast normal seulement")]
+    [Tooltip("Absorbé par les ennemis qui absorbent le Ki (KiAbsorber : C19, Dr Gero) : aucun dégât, PV rendus. Ki Blast normal seulement ; aussi renvoyé par KiReflector (Super Buu)")]
     public bool absorbable = false;
 
     [Tooltip("Joueur touché : pétrifié pendant ce temps (secondes, 0 = non ; composant Petrification du joueur) : crachat de Dabura")]
@@ -414,6 +414,14 @@ public class Projectile : MonoBehaviour
         if (absorbable && health != null && !health.IsDead && health.TryGetComponent(out KiAbsorber absorber))
         {
             absorber.Absorb(damage);
+            Destroy(gameObject);
+            return;
+        }
+
+        // Cible qui renvoie le Ki (Super Buu) : ni dégâts ni impact, un Ki Blast ennemi repart en sens inverse
+        if (absorbable && health != null && !health.IsDead && health.TryGetComponent(out DBZ.Enemies.KiReflector reflector) && reflector.enabled)
+        {
+            reflector.Reflect(direction, level);
             Destroy(gameObject);
             return;
         }

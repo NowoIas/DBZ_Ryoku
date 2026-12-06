@@ -251,6 +251,9 @@ namespace DBZ.Player
             [Tooltip("Moment où les images au sol apparaissent, en s depuis le début de la transformation jouée à "
                 + "sourceFramesPerSecond (recalé si elle va plus vite ou plus lentement)")]
             [Min(0f)] public float groundDelay = 0f;
+            [Tooltip("Avance de l'effet sur l'animation : le perso attend N s (au rythme sourceFramesPerSecond, recalé) "
+                + "immobile, tourné vers le bas, avant de jouer sa transformation (rayon de lune du SSJ4 qui la lance) ; 0 = aucune")]
+            [Min(0f)] public float leadTime = 0f;
         }
 
         [Header("Éclairs de transformation")]

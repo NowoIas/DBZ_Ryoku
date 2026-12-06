@@ -1273,12 +1273,24 @@ public class PlayerController : MonoBehaviour
             ? DetransformClipFramesPerSecond * detransformSpeed
             : transformFramesPerSecond;
         animator.SetFloat(TransformSpeed, framesPerSecond / TransformClipFramesPerSecond);
+        // Effet qui précède l'animation (rayon de lune du SSJ4) : lancé d'abord, le perso attend son arrivée sans bouger
+        var lightning = character != null ? character.GetTransformLightning(ki.Level) : null;
+        if (lightning != null && lightning.leadTime > 0f)
+        {
+            if (transformationLightning != null)
+                transformationLightning.Begin(lightning, framesPerSecond, spriteRenderer);
+            Face(Vector2.down);
+            animator.SetBool("isMoving", false);
+            animator.Play(IdleState, 0, 0f);
+            yield return new WaitForSeconds(lightning.leadTime * lightning.sourceFramesPerSecond / Mathf.Max(0.1f, framesPerSecond));
+            lightning = null;   // déjà lancé
+        }
         // Cailloux autour du perso, d'autant plus nombreux que le palier est élevé (pas pour Noweight, Sayaman)
         if (transformationRocks != null && (character == null || character.HasTransformationRocks(ki.Level)))
             transformationRocks.Begin(ki.Level, level, TransformationDuration(framesPerSecond), framesPerSecond);
         // Éclairs (SSJ2, SSJ3…) : calés sur l'animation, ils finissent leur fondu seuls après elle
-        if (transformationLightning != null && character != null)
-            transformationLightning.Begin(character.GetTransformLightning(ki.Level), framesPerSecond, spriteRenderer);
+        if (transformationLightning != null && lightning != null)
+            transformationLightning.Begin(lightning, framesPerSecond, spriteRenderer);
         // L'état Transform est taggé "Attack" : on réutilise la même logique d'attente
         yield return Attack("transform");
         if (transformationRocks != null)

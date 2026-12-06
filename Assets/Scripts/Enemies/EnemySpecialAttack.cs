@@ -57,6 +57,12 @@ namespace DBZ.Enemies
             nextTime = Time.time + cooldown;
         }
 
+        // Attaque coupée de l'extérieur (coroutine déjà arrêtée par l'EnemyController) : remettre tout en ordre tout de suite
+        // (Super Buu : bras coupé par le renvoi d'un Ki Blast, KiReflector). Par défaut rien
+        public virtual void Interrupt()
+        {
+        }
+
         protected abstract IEnumerator Perform(EnemyController owner);
     }
 }
