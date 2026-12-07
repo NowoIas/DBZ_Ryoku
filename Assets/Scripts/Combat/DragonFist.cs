@@ -212,7 +212,7 @@ namespace DBZ.Combat
             int to = Mathf.Min(Mathf.Min(freeCells, Mathf.FloorToInt(endDistance)), Mathf.FloorToInt(distance + 1f));
             for (int k = from; k <= to; k++)
             {
-                if (HeightLevel.FirstOnLevel(Physics2D.OverlapCircleAll(CellCenter(k), hitRadius, hitLayers), cellLevels[k]) != null)
+                if (HeightLevel.FirstTargetOnLevel(Physics2D.OverlapCircleAll(CellCenter(k), hitRadius, hitLayers), cellLevels[k]) != null)
                 {
                     endDistance = k;
                     break;

@@ -96,6 +96,13 @@ namespace DBZ.Combat
             Current = Mathf.Clamp(value, 0f, maxHealth);
         }
 
+        // Retour à la vie (reformation de Kid Buu) : PV remis à amount, affiché comme un soin
+        public void Revive(float amount)
+        {
+            Current = Mathf.Clamp(amount, 1f, maxHealth);
+            Healed?.Invoke(Current);
+        }
+
         public void ResetHealth()
         {
             Current = maxHealth;

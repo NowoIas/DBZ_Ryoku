@@ -3,6 +3,19 @@ using UnityEngine;
 
 namespace DBZ.Combat
 {
+    // Composant qui peut reporter la mort (Kid Buu : ses morceaux peuvent encore le reformer).
+    // Renvoie vrai s'il prend la main : DisappearOnDeath ne fait rien, et ContinueDeath sera appelé si la mort est confirmée
+    public interface IDeathOverride
+    {
+        bool TryOverrideDeath();
+    }
+
+    // Morceau qui appartient à un ennemi (morceaux de Kid Buu) : les tirs de cet ennemi passent au travers
+    public interface IOwnedPart
+    {
+        Transform PartOwner { get; }
+    }
+
     // K.O. : l'objet disparaît de la carte.
     // Sans réapparition (ennemis) il est détruit ; avec réapparition (punching-ball) il est seulement caché,
     // puis revient au même endroit avec tous ses PV.
@@ -88,6 +101,13 @@ namespace DBZ.Combat
 
         private void OnDied()
         {
+            foreach (var deathOverride in GetComponents<IDeathOverride>())
+            {
+                if (deathOverride is Behaviour b && !b.enabled)
+                    continue;
+                if (deathOverride.TryOverrideDeath())
+                    return;
+            }
             if (respawn)
                 StartCoroutine(Respawn());
             else if (HasDeathSequence)
@@ -95,6 +115,18 @@ namespace DBZ.Combat
             else
                 Destroy(gameObject);
         }
+
+        // Mort confirmée après un report (IDeathOverride) ; skipAnimation : l'animation de mort a déjà été jouée
+        public void ContinueDeath(bool skipAnimation)
+        {
+            skipDeathAnimation = skipAnimation;
+            if (HasDeathSequence)
+                StartCoroutine(DeathSequence());
+            else
+                Destroy(gameObject);
+        }
+
+        private bool skipDeathAnimation;
 
         private IEnumerator DeathSequence()
         {
@@ -119,7 +151,7 @@ namespace DBZ.Combat
                 StartCoroutine(Explosions());
             }
 
-            if (HasDeathAnimation)
+            if (HasDeathAnimation && !skipDeathAnimation)
             {
                 var spriteRenderer = GetComponent<SpriteRenderer>();
                 float frameTime = 1f / deathFramesPerSecond;
@@ -136,7 +168,7 @@ namespace DBZ.Combat
             {
                 yield return StoneDeath();
             }
-            else if (!HasDeathAnimation)
+            else if (!HasDeathAnimation || skipDeathAnimation)
             {
                 yield return new WaitForSeconds(hideDelay);
                 foreach (var sr in spriteRenderers)

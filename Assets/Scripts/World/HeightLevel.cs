@@ -33,6 +33,24 @@ namespace DBZ.World
             return Of(hit) == wantedLevel;
         }
 
+        // Collider d'un objet à 0 PV encore présent (Kid Buu à terre, sa case reste bloquée) : les techniques passent au travers
+        public static bool IsDeadTarget(Component hit)
+        {
+            var health = hit.GetComponentInParent<DBZ.Combat.Health>();
+            return health != null && health.IsDead;
+        }
+
+        // Premier collider touchable par une technique à ce niveau : comme FirstOnLevel, sans les objets à 0 PV
+        public static Collider2D FirstTargetOnLevel(IEnumerable<Collider2D> hits, int wantedLevel)
+        {
+            foreach (var hit in hits)
+            {
+                if (hit != null && IsOnLevel(hit, wantedLevel) && !IsDeadTarget(hit))
+                    return hit;
+            }
+            return null;
+        }
+
         // Premier collider de la liste à ce niveau (null si aucun)
         public static Collider2D FirstOnLevel(IEnumerable<Collider2D> hits, int wantedLevel)
         {

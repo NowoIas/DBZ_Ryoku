@@ -564,7 +564,7 @@ namespace DBZ.Combat
                 if (piercesTargets)
                     continue;
 
-                target = HeightLevel.FirstOnLevel(Physics2D.OverlapCircleAll(CellCenter(i), hitRadius, hitLayers), cellLevel);
+                target = HeightLevel.FirstTargetOnLevel(Physics2D.OverlapCircleAll(CellCenter(i), hitRadius, hitLayers), cellLevel);
                 if (target != null)
                 {
                     blockedIndex = i;

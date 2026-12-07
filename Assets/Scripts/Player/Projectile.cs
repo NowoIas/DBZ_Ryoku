@@ -150,7 +150,7 @@ public class Projectile : MonoBehaviour
         Collider2D contact = null;
         foreach (Collider2D c in Physics2D.OverlapCircleAll(transform.position, hitRadius, hitLayers))
         {
-            if (!IsOwner(c) && HeightLevel.IsOnLevel(c, level))
+            if (!IsOwner(c) && HeightLevel.IsOnLevel(c, level) && !HeightLevel.IsDeadTarget(c))
             {
                 contact = c;
                 break;
@@ -277,7 +277,7 @@ public class Projectile : MonoBehaviour
         // Premier objet touché à son niveau de hauteur (un tir sur le pont passe au-dessus de ce qui est dessous)
         foreach (RaycastHit2D hit in Physics2D.CircleCastAll(transform.position, hitRadius, direction, distance, hitLayers))
         {
-            if (IsOwner(hit.collider) || !HeightLevel.IsOnLevel(hit.collider, level))
+            if (IsOwner(hit.collider) || !HeightLevel.IsOnLevel(hit.collider, level) || HeightLevel.IsDeadTarget(hit.collider))
                 continue;
             transform.position = hit.centroid;
             Hit(hit.collider, hit.point);
@@ -391,7 +391,13 @@ public class Projectile : MonoBehaviour
 
     private bool IsOwner(Collider2D c)
     {
-        return Owner != null && c.transform.IsChildOf(Owner);
+        if (Owner == null)
+            return false;
+        if (c.transform.IsChildOf(Owner))
+            return true;
+        // Morceau du tireur (Kid Buu) : ses propres tirs passent au travers
+        var part = c.GetComponentInParent<IOwnedPart>();
+        return part != null && part.PartOwner == Owner;
     }
 
     // Arrêté par un calque de collision (case pleine, mur, sens unique) : pas de dégâts, impact au centre de la case

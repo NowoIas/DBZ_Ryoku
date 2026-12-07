@@ -283,7 +283,7 @@ namespace DBZ.Combat
         {
             foreach (var cell in RowCells(index))
             {
-                if (HeightLevel.FirstOnLevel(Physics2D.OverlapCircleAll(cell, hitRadius, hitLayers), level) != null)
+                if (HeightLevel.FirstTargetOnLevel(Physics2D.OverlapCircleAll(cell, hitRadius, hitLayers), level) != null)
                     return true;
             }
             return false;
