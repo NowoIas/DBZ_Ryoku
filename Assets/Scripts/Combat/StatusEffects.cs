@@ -10,6 +10,7 @@ namespace DBZ.Combat
     // il reçoit toujours les coups. Ballon (Volleyball de Gotenks) : son image est remplacée par le ballon ;
     // sans ballon (poing de Goten) : il reste figé sur l'image qu'il avait.
     // Saignement (épée de Trunks) / brûlure (Burning Blast) : dégâts répétés, comptés comme des coups du joueur (PlayerCombat.Hit)
+    // Poison (scorpions, 2026-12-16) : dégâts répétés aussi, plus lents (teinte verte essayée puis retirée, choix util.)
     public class StatusEffects : MonoBehaviour
     {
         // Écart entre deux icônes, en pixels
@@ -46,6 +47,7 @@ namespace DBZ.Combat
         public const string Stun = "stun";
         public const string Bleed = "bleed";
         public const string Burn = "burn";
+        public const string Poison = "poison";
 
         // Personnage étourdi (figé ou ballon) : ni déplacement ni attaque
         public bool IsLocked => isLocked;
@@ -204,7 +206,7 @@ namespace DBZ.Combat
                 entry.icon.sprite = entry.iconFrames[entry.iconFrame];
         }
 
-        // Après l'Animator et les scripts qui changent l'image : le ballon reste affiché ; les icônes suivent la case
+        // Après l'Animator et les scripts qui changent l'image : le ballon reste affiché ; les icônes suivent le personnage
         private void LateUpdate()
         {
             if (lockSprite != null && spriteRenderer != null)
@@ -212,11 +214,14 @@ namespace DBZ.Combat
             PlaceIcons();
         }
 
-        // Case au-dessus du personnage : la 1re icône dans son coin bas gauche, les suivantes à sa droite (pivot des icônes en bas à gauche)
+
+        // Case au-dessus du personnage : la 1re icône dans son coin bas gauche, les suivantes à sa droite (pivot des icônes en bas à gauche).
+        // Calée sur la position réelle (arrondie au pixel) et non sur la case : les icônes glissent avec lui pendant un pas
+        // au lieu de sauter d'une case à l'autre ; à l'arrêt (centre de case), même place qu'avant.
         private void PlaceIcons()
         {
-            Vector2 cell = new Vector2(Mathf.Floor(transform.position.x) + 0.5f, Mathf.Floor(transform.position.y) + 0.5f);
-            Vector2 corner = cell + new Vector2(-0.5f, 0.5f);
+            Vector2 center = new Vector2(Mathf.Round(transform.position.x * 32f) / 32f, Mathf.Round(transform.position.y * 32f) / 32f);
+            Vector2 corner = center + new Vector2(-0.5f, 0.5f);
             float x = 0f;
             foreach (var status in order)
             {

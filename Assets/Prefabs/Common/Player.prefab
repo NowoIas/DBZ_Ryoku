@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 1677622791032686055}
   - component: {fileID: 5909400576233990330}
   - component: {fileID: 6365386621956171336}
+  - component: {fileID: 9062982845962667068}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1217,3 +1218,30 @@ MonoBehaviour:
   poofFramesPerSecond: 12
   revealFrame: 1
   poofOffsetPixels: {x: 0, y: -2}
+--- !u!114 &9062982845962667068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a13ffe999a8128c4c96adb0a8e7c21bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Combat.Stun
+  immunityDuration: 1
+  icon: {fileID: 21300000, guid: 330fc3431235b9245966244f0a99d1c5, type: 3}
+  sparkRedrawPerSecond: 15
+  sparkCount: 4
+  sparkZonePixels:
+    x: -9
+    y: -12
+    width: 18
+    height: 22
+  sparkColor:
+    serializedVersion: 2
+    rgba: 4294967089
+  sparkCoreColor:
+    serializedVersion: 2
+    rgba: 4294967295

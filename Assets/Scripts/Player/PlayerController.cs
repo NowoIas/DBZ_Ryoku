@@ -245,6 +245,11 @@ public class PlayerController : MonoBehaviour
     // Pétrification (crachat de Dabura) : figé, plus aucune décision
     private Petrification petrification;
     public bool IsPetrified => petrification != null && petrification.IsPetrified;
+    // Étourdissement électrique (taser de Ladybug) : figé comme la pétrification, plus court
+    private Stun stun;
+    public bool IsStunned => stun != null && stun.IsStunned;
+    // Figé : ni décision, ni technique tenue (pierre ou étourdi)
+    public bool IsImmobilized => IsPetrified || IsStunned;
     // Bonbon (rayon de Majin Buu) : se déplace seulement
     private CandyCurse candyCurse;
     public bool IsCandy => candyCurse != null && candyCurse.IsCandy;
@@ -266,6 +271,7 @@ public class PlayerController : MonoBehaviour
         transformationRocks = GetComponent<TransformationRocks>();
         transformationLightning = GetComponent<TransformationLightning>();
         petrification = GetComponent<Petrification>();
+        stun = GetComponent<Stun>();
         candyCurse = GetComponent<CandyCurse>();
         groundSortingLayer = spriteRenderer.sortingLayerName;
         controls = new InputSystem_Actions();
@@ -430,7 +436,7 @@ public class PlayerController : MonoBehaviour
         // Pendant un changement de scène (porte), le joueur ne fait plus rien
         // En pierre : le pas en cours se finit, puis plus rien (les appuis restent mémorisés)
         // Avalé par Majin Buu : plus rien
-        if (!isMoving && !isAttacking && !SceneTransition.IsTransitioning && !IsPetrified && !(IsCandy && candyCurse.IsEaten))
+        if (!isMoving && !isAttacking && !SceneTransition.IsTransitioning && !IsImmobilized && !(IsCandy && candyCurse.IsEaten))
         {
             BufferedAction buffered = IsBuffered(bufferedActionTime) ? bufferedAction : BufferedAction.None;
 
@@ -792,7 +798,7 @@ public class PlayerController : MonoBehaviour
         if (!paysWithHealth)
             ki.StartKamehamehaBeam();
 
-        while (key.IsPressed() && beam != null && !beam.IsReleased && !IsPetrified && !IsCandy)
+        while (key.IsPressed() && beam != null && !beam.IsReleased && !IsImmobilized && !IsCandy)
         {
             // Plus assez de Ki (ou de PV : il ne peut pas se tuer avec son propre rayon) : le rayon s'arrête
             if (paysWithHealth ? !health.TrySpend(character.beamHealthPerSecond * Time.deltaTime) : ki.IsDepleted)
@@ -1186,7 +1192,7 @@ public class PlayerController : MonoBehaviour
         activeGenkidama = Instantiate(chargedPrefab, transform.position, Quaternion.identity);
         activeGenkidama.Begin(transform.position, facing, level);
 
-        while (controls.Player.Genkidama.IsPressed() && !IsPetrified && !IsCandy)
+        while (controls.Player.Genkidama.IsPressed() && !IsImmobilized && !IsCandy)
             yield return null;
 
         // Changé en bonbon pendant la charge : la technique est annulée (pas lancée), sans pause

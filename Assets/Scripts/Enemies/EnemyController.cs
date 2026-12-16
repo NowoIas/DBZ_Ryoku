@@ -30,6 +30,9 @@ namespace DBZ.Enemies
         [SerializeField] private Vector2Int preferredRange = new Vector2Int(3, 5);
         [Tooltip("Ranged : nombre maximal de places de tir essayées par calcul de chemin (limite le coût)")]
         [SerializeField] private int maxFiringSpotsTried = 3;
+        [Tooltip("Aucun coup au corps à corps (pas d'images de coup : Ladybug) : coincé contre Goku, il attend son attaque "
+            + "spéciale tourné vers lui")]
+        [SerializeField] private bool noMelee;
 
         [Header("Déplacement")]
         [Tooltip("Vitesse de marche, en cases par seconde (Goku : 4)")]
@@ -135,6 +138,8 @@ namespace DBZ.Enemies
         public float MeleeDamage => meleeDamage;
         // Fin d'un coup au corps à corps (touché ou non)
         public event System.Action MeleeAttackDone;
+        // Coup au corps à corps qui a touché Goku (santé de Goku) : effets en plus des dégâts (saignement : MeleeBleed)
+        public event System.Action<Health> MeleeHitPlayer;
         // Goku repéré et poursuivi (lu par Boss : barre de vie du boss affichée)
         public bool IsChasing => isChasing;
         // Début de poursuite (Goku repéré)
@@ -357,7 +362,7 @@ namespace DBZ.Enemies
                 if (keepsDistance && TryStepAway(myCell, playerCell))
                     return;
                 Face(towardPlayer);
-                if (Time.time >= nextAttackTime)
+                if (!noMelee && Time.time >= nextAttackTime)
                     StartCoroutine(MeleeAttack());
                 return;
             }
@@ -707,7 +712,10 @@ namespace DBZ.Enemies
             {
                 // Goku n'est touché que s'il est encore sur la case visée : s'éloigner à temps esquive le coup
                 if (player.Level == level && IsInMeleeReach(CellOf(player.transform.position)))
+                {
                     KiDrain.Hit(playerHealth, meleeDamage * DamageMultiplier, kiDrainRatio);
+                    MeleeHitPlayer?.Invoke(playerHealth);
+                }
             });
             nextAttackTime = Time.time + attackCooldown;
             MeleeAttackDone?.Invoke();

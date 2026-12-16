@@ -577,30 +577,10 @@ namespace DBZ.Enemies
         }
 
         // Copie de Cell à cet endroit, qui s'efface (effet de vitesse)
+        // Copie qui s'efface seule (AfterimageFade) : reste propre même si l'ennemi meurt pendant le fondu
         private void SpawnAfterimage(Vector3 position)
         {
-            var go = new GameObject("ChargeAfterimage");
-            go.transform.position = position;
-            var copy = go.AddComponent<SpriteRenderer>();
-            copy.sprite = spriteRenderer.sprite;
-            copy.flipX = spriteRenderer.flipX;
-            copy.sortingLayerID = spriteRenderer.sortingLayerID;
-            copy.sortingOrder = spriteRenderer.sortingOrder - 1;
-            copy.color = new Color(1f, 1f, 1f, afterimageAlpha);
-            StartCoroutine(FadeAfterimage(copy));
-        }
-
-        private IEnumerator FadeAfterimage(SpriteRenderer copy)
-        {
-            float t = 0f;
-            while (t < afterimageFade && copy != null)
-            {
-                copy.color = new Color(1f, 1f, 1f, afterimageAlpha * (1f - t / afterimageFade));
-                t += Time.deltaTime;
-                yield return null;
-            }
-            if (copy != null)
-                Destroy(copy.gameObject);
+            AfterimageFade.Spawn(spriteRenderer, position, afterimageAlpha, afterimageFade, "ChargeAfterimage");
         }
     }
 }

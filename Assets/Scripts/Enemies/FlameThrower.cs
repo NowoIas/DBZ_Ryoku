@@ -30,6 +30,8 @@ namespace DBZ.Enemies
         [SerializeField] private float frontPixels = 44f;
         [Tooltip("Extinction de l'amas après le tir (secondes)")]
         [SerializeField] private float fadeDuration = 0.84f;
+        [Tooltip("Tir vers le haut : morceaux de l'amas à moins de N px du canon dessinés derrière le robot (le reste devant lui et Goku)")]
+        [SerializeField] private float nearCanonPixels = 12f;
 
         [Header("Déroulé")]
         [SerializeField] private float chargeDuration = 0.3f;
@@ -118,10 +120,11 @@ namespace DBZ.Enemies
             nextDamageTime = Time.time;
             Vector2Int nozzle = nozzlePixels[dir];
             float front = burstCells >= range ? frontPixels : Mathf.Min(frontPixels, frontPixels * burstCells / Mathf.Max(1, range));
-            // Vers le haut : derrière le robot ; sinon devant lui et devant Goku
-            int order = spriteRenderer.sortingOrder + (dir == 0 ? -1 : 2);
+            // Devant le robot et devant Goku ; vers le haut, les flammes collées au canon restent derrière le robot
+            int order = spriteRenderer.sortingOrder + 2;
+            int nearCanonOrder = dir == 0 ? spriteRenderer.sortingOrder - 1 : order;
             burst = FlameBurst.Spawn(transform.position + new Vector3(nozzle.x, nozzle.y, 0f) / PixelsPerUnit, direction,
-                flameFrames, spriteRenderer.sortingLayerID, order, front, fadeDuration);
+                flameFrames, spriteRenderer.sortingLayerID, order, front, fadeDuration, nearCanonOrder, nearCanonPixels);
 
             for (float t = 0f; t < holdDuration; t += Time.deltaTime)
             {
@@ -130,7 +133,18 @@ namespace DBZ.Enemies
                 Tick();
                 yield return null;
             }
-            Cleanup(true);
+
+            // Bras baissé : l'amas s'éteint sur place et le robot l'attend sans bouger (2026-12-16, util. : la flamme
+            // continuait de s'éteindre pendant qu'il repartait). Sécurité : pas plus que l'extinction + 0,5 s
+            burst.Release();
+            RestoreAnimator();
+            for (float t = 0f; burst != null && t < fadeDuration + 0.5f; t += Time.deltaTime)
+            {
+                if (IsDead()) { Cleanup(false); yield break; }
+                Tick();
+                yield return null;
+            }
+            Cleanup(false);
         }
 
         private void Update()
@@ -237,7 +251,13 @@ namespace DBZ.Enemies
             // Le bras se baisse : l'amas s'arrête sur place et s'éteint
             if (burst != null)
                 burst.Release();
-            if (restoreAnimator && animator != null)
+            if (restoreAnimator)
+                RestoreAnimator();
+        }
+
+        private void RestoreAnimator()
+        {
+            if (animator != null)
             {
                 animator.enabled = true;
                 animator.SetFloat(MoveX, direction.x);

@@ -28,6 +28,9 @@ namespace DBZ.Enemies
         [SerializeField] private int flightColumns = 5;
         [Tooltip("Images de vol par seconde pendant le retour")]
         [SerializeField] private float flightFramesPerSecond = 10f;
+        [Tooltip("Colonne du rebond après une frappe (2026-12-16, planche util. : col. 7) : image fixe, toujours tourné vers Goku "
+            + "pendant qu'il recule. -1 = ancien retour (se retourne et repart en battant des ailes)")]
+        [SerializeField] private int returnColumn = 7;
 
         [Header("Piqué")]
         [Tooltip("Distance minimale de Goku pour piquer, en cases (la portée maximale est Range)")]
@@ -149,9 +152,12 @@ namespace DBZ.Enemies
             if (hit[1])
             {
                 Vector2 back = -direction;
-                lastDirection = back;
+                // Rebond : il recule en restant tourné vers Goku (image returnColumn) ; sans elle, il se retourne et repart
+                bool rebounds = HasColumn(SpritesFor(direction), returnColumn);
+                Vector2 face = rebounds ? direction : back;
+                lastDirection = face;
                 flightTime = 0f;
-                yield return Move(owner, back, returnCells, false, hit);
+                yield return Move(owner, back, returnCells, false, hit, face);
                 if (aborted)
                     yield break;
             }
@@ -172,7 +178,16 @@ namespace DBZ.Enemies
         // possible → il passe à travers et continue passThroughCells cases après lui, sinon arrêt devant (hit[1])
         private IEnumerator Move(EnemyController owner, Vector2 direction, int maxCells, bool strikes, bool[] hit)
         {
-            Sprite[] sprites = SpritesFor(direction);
+            return Move(owner, direction, maxCells, strikes, hit, direction);
+        }
+
+        // face : direction des images (rebond : tourné vers Goku pendant qu'il recule)
+        private IEnumerator Move(EnemyController owner, Vector2 direction, int maxCells, bool strikes, bool[] hit, Vector2 face)
+        {
+            Sprite[] sprites = SpritesFor(face);
+            bool rebound = !strikes && face != direction && HasColumn(sprites, returnColumn);
+            if (rebound)
+                SetSprite(sprites, returnColumn);
             if (strikes)
             {
                 SetSprite(sprites, diveColumn);
@@ -233,7 +248,7 @@ namespace DBZ.Enemies
                     Vector3 position = Vector3.MoveTowards(transform.position, next, step);
                     sinceAfterimage += Vector3.Distance(position, transform.position);
                     owner.MoveDuringSpecial(position, next);
-                    if (!strikes)
+                    if (!strikes && !rebound)
                     {
                         flightTime += Time.deltaTime;
                         int frame = Mathf.FloorToInt(flightTime * flightFramesPerSecond) % Mathf.Max(1, flightColumns);
@@ -296,6 +311,11 @@ namespace DBZ.Enemies
             }
         }
 
+        private static bool HasColumn(Sprite[] sprites, int column)
+        {
+            return column >= 0 && sprites != null && column < sprites.Length && sprites[column] != null;
+        }
+
         private Sprite[] SpritesFor(Vector2 direction)
         {
             if (direction.y > 0.5f) return spritesUp;
@@ -310,30 +330,10 @@ namespace DBZ.Enemies
         }
 
         // Copie du faucon à cet endroit, qui s'efface (effet de vitesse)
+        // Copie qui s'efface seule (AfterimageFade) : reste propre même si l'ennemi meurt pendant le fondu
         private void SpawnAfterimage(Vector3 position)
         {
-            var go = new GameObject("DiveAfterimage");
-            go.transform.position = position;
-            var copy = go.AddComponent<SpriteRenderer>();
-            copy.sprite = spriteRenderer.sprite;
-            copy.flipX = spriteRenderer.flipX;
-            copy.sortingLayerID = spriteRenderer.sortingLayerID;
-            copy.sortingOrder = spriteRenderer.sortingOrder - 1;
-            copy.color = new Color(1f, 1f, 1f, afterimageAlpha);
-            StartCoroutine(FadeAfterimage(copy));
-        }
-
-        private IEnumerator FadeAfterimage(SpriteRenderer copy)
-        {
-            float t = 0f;
-            while (t < afterimageFade && copy != null)
-            {
-                copy.color = new Color(1f, 1f, 1f, afterimageAlpha * (1f - t / afterimageFade));
-                t += Time.deltaTime;
-                yield return null;
-            }
-            if (copy != null)
-                Destroy(copy.gameObject);
+            AfterimageFade.Spawn(spriteRenderer, position, afterimageAlpha, afterimageFade, "DiveAfterimage");
         }
     }
 }

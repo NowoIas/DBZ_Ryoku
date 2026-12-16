@@ -22,6 +22,10 @@ namespace DBZ.Enemies
         private float flameExit = 0.07f, ballEnd = 0.17f;
         private float ballDistance = 30f, holdFront = 44f, growSpeed = 60f, fadeDuration = 0.84f;
         private int sortingLayerId, sortingOrder;
+        // Morceaux à moins de nearCanonPixels du canon : ordre nearCanonOrder (tir vers le haut : derrière le robot, le
+        // reste de l'amas passe devant lui et devant Goku ; 2026-12-16, util.)
+        private int nearCanonOrder;
+        private float nearCanonPixels;
 
         private readonly List<SpriteRenderer> parts = new List<SpriteRenderer>();
         private float startTime;
@@ -35,7 +39,7 @@ namespace DBZ.Enemies
         private float FadeProgress => IsReleased ? (Time.time - releaseTime) / Mathf.Max(0.01f, fadeDuration) : 0f;
 
         public static FlameBurst Spawn(Vector3 nozzle, Vector2 direction, Sprite[] frames, int sortingLayerId, int sortingOrder,
-            float holdFront, float fadeDuration)
+            float holdFront, float fadeDuration, int nearCanonOrder, float nearCanonPixels)
         {
             var go = new GameObject("FlameBurst");
             go.transform.position = nozzle;
@@ -44,6 +48,8 @@ namespace DBZ.Enemies
             burst.direction = direction;
             burst.sortingLayerId = sortingLayerId;
             burst.sortingOrder = sortingOrder;
+            burst.nearCanonOrder = nearCanonOrder;
+            burst.nearCanonPixels = nearCanonPixels;
             burst.holdFront = holdFront;
             burst.fadeDuration = fadeDuration;
             burst.startTime = Time.time;
@@ -126,7 +132,7 @@ namespace DBZ.Enemies
             sr.enabled = true;
             sr.sprite = frames[frame];
             sr.sortingLayerID = sortingLayerId;
-            sr.sortingOrder = sortingOrder;
+            sr.sortingOrder = a < nearCanonPixels ? nearCanonOrder : sortingOrder;
             sr.flipX = flipX;
             sr.flipY = frame == 2;   // p1_2 dessinée vers le haut : retournée pour un tir vers le bas
 
