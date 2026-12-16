@@ -91,6 +91,8 @@ public class Projectile : MonoBehaviour
     [Tooltip("Tête chercheuse : nombre de virages au plus")]
     [Min(0)]
     public int homingMaxTurns = 3;
+    [Tooltip("Tiré par un ennemi (tir de base) : suit Goku en tête chercheuse (roquette du Henchman)")]
+    public bool homesOnPlayer = false;
 
     // Tiré par le joueur (et non par un ennemi) : ses dégâts comptent comme un combat (vol interdit un moment)
     public bool FiredByPlayer { get; set; }

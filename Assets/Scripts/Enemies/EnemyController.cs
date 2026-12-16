@@ -743,6 +743,13 @@ namespace DBZ.Enemies
                 Projectile projectile = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
                 projectile.Owner = transform;
                 projectile.damage *= DamageMultiplier;
+                // Tir à tête chercheuse (roquette du Henchman) : suit Goku
+                if (projectile.homesOnPlayer)
+                {
+                    var player = GameObject.FindWithTag("Player");
+                    if (player != null)
+                        projectile.HomingTarget = player.transform;
+                }
                 projectile.Launch(facing, level);
             });
             nextRangedTime = Time.time + rangedCooldown;

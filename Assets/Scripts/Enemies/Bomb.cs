@@ -5,7 +5,7 @@ using UnityEngine;
 namespace DBZ.Enemies
 {
     // Bombe de TigerBandit (2026-12-16) : objet indépendant (continue même si le lanceur meurt).
-    // Vol en cloche jusqu'à sa case (au-dessus des persos, petite ombre au sol), deux petits rebonds sur place comme les
+    // Vol en cloche jusqu'à sa case (derrière les persos, petite ombre au sol), deux petits rebonds sur place comme les
     // zénis, puis mèche (images p1 qui défilent vite) et explosion : une explosion grise au centre, un petit cratère au
     // sol qui s'efface tout seul, et des dégâts à Goku s'il est sur la case de la bombe ou l'une des 8 autour, à son niveau
     public class Bomb : MonoBehaviour
@@ -68,8 +68,8 @@ namespace DBZ.Enemies
             bomb.body = go.AddComponent<SpriteRenderer>();
             bomb.body.sprite = settings.frames != null && settings.frames.Length > 0 ? settings.frames[0] : null;
             bomb.body.sortingLayerName = "player";
-            // En l'air : au-dessus des persos de son niveau (rang des impacts, comme les zénis en vol)
-            bomb.body.sortingOrder = level * LevelMap.SortingOrdersPerLevel + 2;
+            // Derrière les persos de son niveau, en vol comme posée (2026-12-16, util. : elle passait devant Goku)
+            bomb.body.sortingOrder = level * LevelMap.SortingOrdersPerLevel - 1;
             go.transform.position = start;
             if (settings.shadow != null)
             {
@@ -114,7 +114,6 @@ namespace DBZ.Enemies
 
             // Mèche au sol : les images défilent vite, puis explosion
             SetPosition(ground, 0f);
-            body.sortingOrder = level * LevelMap.SortingOrdersPerLevel + 1;
             if (settings.frames != null && settings.frames.Length > 0)
                 body.sprite = settings.frames[Mathf.FloorToInt(t * settings.fuseFramesPerSecond) % settings.frames.Length];
             if (t >= settings.fuseDuration)
