@@ -42,7 +42,10 @@ namespace DBZ.Player
             new TransformationStage { name = "SSJ3", cost = 20f, drainPerSecond = 5f },
         };
 
-        public float Max => maxKi;
+        // Ki max du prefab × bonus des points de Ki (PlayerStats, réglé par le PlayerController)
+        public float Max => maxKi * maxMultiplier;
+        public float BaseMax => maxKi;
+        private float maxMultiplier = 1f;
         // Ki de la forme actuelle : c'est lui que paient les techniques et la transformation suivante
         public float Current
         {
@@ -91,7 +94,7 @@ namespace DBZ.Player
         private void Awake()
         {
             stageKi = new float[transformations.Length + 1];
-            stageKi[0] = maxKi;
+            stageKi[0] = Max;
         }
 
         // Ki d'une forme (0 = normale), pour l'affichage des jauges
@@ -108,6 +111,16 @@ namespace DBZ.Player
 
         // Remet le Ki gardé et la forme (0 = normale) en arrivant dans une nouvelle scène, sans animation.
         // Une porte ne se prend qu'en marchant : jamais en pleine transformation ni pendant une technique
+        // Points de Ki (PlayerStats) : une jauge pleine reste pleine, les autres gardent leur valeur (bornée au nouveau max)
+        public void SetMaxMultiplier(float multiplier)
+        {
+            float oldMax = Max;
+            maxMultiplier = Mathf.Max(0.01f, multiplier);
+            if (stageKi == null) return;   // avant Awake : Awake remplira la jauge au nouveau max
+            for (int stage = 0; stage < stageKi.Length; stage++)
+                stageKi[stage] = stageKi[stage] >= oldMax - 0.001f ? Max : Mathf.Min(stageKi[stage], Max);
+        }
+
         public void Restore(float[] savedStageKi, int formLevel)
         {
             for (int stage = 0; stage < stageKi.Length && stage < savedStageKi.Length; stage++)
@@ -128,7 +141,8 @@ namespace DBZ.Player
             else if (CurrentForm == Form.Normal && !isFiringKiBlast && !isUsingKamehameha && !isUsingGenkidama
                      && Time.time - lastTechniqueEndTime >= regenDelayAfterKiBlast)
             {
-                Current = Mathf.Min(maxKi, Current + regenPerSecond * Time.deltaTime);
+                // Points de Ki (PlayerStats) : recharge plus rapide
+                Current = Mathf.Min(Max, Current + regenPerSecond * PlayerStats.KiRegenMultiplier * Time.deltaTime);
             }
         }
 
@@ -229,7 +243,7 @@ namespace DBZ.Player
             if (UsesKi)
                 Current -= transformations[stage - 1].cost;
             Level = stage;
-            Current = maxKi;
+            Current = Max;
             CurrentForm = Form.Transforming;
             return true;
         }

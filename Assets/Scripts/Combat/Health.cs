@@ -19,7 +19,10 @@ namespace DBZ.Combat
             + "vers ce point (grands sprites : Yakon, Cell...). 0 = centre de la case")]
         [SerializeField] private Vector2 beamAimPixels;
 
-        public float Max => maxHealth;
+        // PV max réglés × bonus (points d'Endurance du joueur, PlayerStats)
+        public float Max => maxHealth * maxMultiplier;
+        public float BaseMax => maxHealth;
+        private float maxMultiplier = 1f;
         public Vector2 BeamAimPixels => beamAimPixels;
         public float Current { get; private set; }
         public bool IsDead => Current <= 0f;
@@ -40,7 +43,7 @@ namespace DBZ.Combat
 
         private void Awake()
         {
-            Current = maxHealth * startHealthRatio;
+            Current = Max * startHealthRatio;
         }
 
         public void TakeDamage(float amount, bool isCritical = false)
@@ -82,7 +85,7 @@ namespace DBZ.Combat
         {
             if (IsDead || amount <= 0f)
                 return 0f;
-            float healed = Mathf.Min(maxHealth, Current + amount) - Current;
+            float healed = Mathf.Min(Max, Current + amount) - Current;
             if (healed <= 0f)
                 return 0f;
             Current += healed;
@@ -93,19 +96,27 @@ namespace DBZ.Combat
         // Remet une valeur gardée (passage d'une scène à l'autre), sans déclencher d'événement de dégâts
         public void SetCurrent(float value)
         {
-            Current = Mathf.Clamp(value, 0f, maxHealth);
+            Current = Mathf.Clamp(value, 0f, Max);
         }
 
         // Retour à la vie (reformation de Kid Buu) : PV remis à amount, affiché comme un soin
         public void Revive(float amount)
         {
-            Current = Mathf.Clamp(amount, 1f, maxHealth);
+            Current = Mathf.Clamp(amount, 1f, Max);
             Healed?.Invoke(Current);
         }
 
         public void ResetHealth()
         {
-            Current = maxHealth;
+            Current = Max;
+        }
+
+        // Bonus de PV max (points d'Endurance) : des PV pleins restent pleins, sinon bornés au nouveau max
+        public void SetMaxMultiplier(float multiplier)
+        {
+            bool wasFull = Current >= Max - 0.001f;
+            maxMultiplier = Mathf.Max(0.01f, multiplier);
+            Current = wasFull ? Max : Mathf.Min(Current, Max);
         }
     }
 }

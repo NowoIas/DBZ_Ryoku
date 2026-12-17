@@ -17,10 +17,14 @@ namespace DBZ.Combat
 
         // Coup du joueur : compte comme un combat seulement si la cible était encore en vie.
         // Les alliés ne sont jamais blessés par le joueur (ses tirs s'arrêtent quand même sur eux)
-        public static void Hit(Health target, float amount, bool isCritical = false)
+        // isBasicMelee : coup au corps à corps de la touche Ctrl (bonus de Force) ; sinon compétence A / E / R (bonus de Ki)
+        public static void Hit(Health target, float amount, bool isCritical = false, bool isBasicMelee = false)
         {
             if (target.IsDead || target.IsAlly || amount <= 0f)
                 return;
+            // Points de stats (PlayerStats), sauf sur les dégâts que le joueur subit lui-même (poison…)
+            if (!target.CompareTag("Player"))
+                amount *= isBasicMelee ? DBZ.Player.PlayerStats.MeleeDamageMultiplier : DBZ.Player.PlayerStats.SkillDamageMultiplier;
             target.TakeDamage(amount, isCritical);
             RegisterFight();
         }

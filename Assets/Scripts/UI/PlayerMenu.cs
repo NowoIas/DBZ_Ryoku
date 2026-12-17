@@ -19,6 +19,8 @@ namespace DBZ.UI
         [SerializeField] private Sprite[] tabSprites = new Sprite[4];
         [Tooltip("Onglets cliquables (survol + clic), même ordre")]
         [SerializeField] private MenuTab[] tabs = new MenuTab[4];
+        [Tooltip("Contenu affiché seulement sur son onglet, même ordre (vide = rien)")]
+        [SerializeField] private GameObject[] tabContents = new GameObject[4];
 
         private InputSystem_Actions controls;
         private int currentTab;
@@ -57,6 +59,8 @@ namespace DBZ.UI
 
         private void Update()
         {
+            // Valeur tapée au clavier (onglet Statistiques) : M et Échap servent à la saisie
+            if (TextEntry.BlocksKeys) return;
             if (controls.Player.Menu.WasPressedThisFrame()) SetOpen(!IsOpen);
             else if (IsOpen && controls.Player.CloseMenu.WasPressedThisFrame()) SetOpen(false);
         }
@@ -75,6 +79,8 @@ namespace DBZ.UI
             if (menuImage != null && tabSprites[tab] != null) menuImage.sprite = tabSprites[tab];
             for (int i = 0; i < tabs.Length; i++)
                 if (tabs[i] != null) tabs[i].SetActive(i == tab);
+            for (int i = 0; i < tabContents.Length; i++)
+                if (tabContents[i] != null) tabContents[i].SetActive(i == tab);
         }
 
         // Aucune scène n'a d'EventSystem : on en crée un (module de l'Input System) à la 1re ouverture

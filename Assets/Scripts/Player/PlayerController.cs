@@ -16,6 +16,11 @@ public class PlayerController : MonoBehaviour
 
     [Range(0f, 1f)]
     public float criticalChance = 0.2f;
+    // Chance réelle : points de Vitesse (PlayerStats) compris
+    private float CriticalChance => Mathf.Clamp01(criticalChance + PlayerStats.CriticalBonus);
+    // Régénération des PV (points d'Endurance) : seulement après ce délai sans combat (secondes)
+    [SerializeField] private float healthRegenDelay = 5f;
+    private bool playerKeysBlocked;
     public float meleeDamage = 10f;
     // Un coup critique multiplie les dégâts du corps à corps
     public float criticalMultiplier = 2f;
@@ -267,6 +272,7 @@ public class PlayerController : MonoBehaviour
         ki = GetComponent<PlayerKi>();
         ApplyCharacter();
         health = GetComponent<Health>();
+        ApplyStats();
         heightLevel = GetComponent<HeightLevel>();
         transformationRocks = GetComponent<TransformationRocks>();
         transformationLightning = GetComponent<TransformationLightning>();
@@ -369,6 +375,14 @@ public class PlayerController : MonoBehaviour
         controls.Player.Enable();
         health.Died += OnDied;
         health.Damaged += OnDamaged;
+        PlayerStats.Changed += ApplyStats;
+    }
+
+    // Points de statistiques (onglet Statistiques du menu) : PV max et Ki max ; le reste est lu au moment voulu
+    private void ApplyStats()
+    {
+        health.SetMaxMultiplier(PlayerStats.HealthMultiplier);
+        ki.SetMaxMultiplier(PlayerStats.KiMultiplier);
     }
 
     private void OnDisable()
@@ -376,6 +390,7 @@ public class PlayerController : MonoBehaviour
         controls.Player.Disable();
         health.Died -= OnDied;
         health.Damaged -= OnDamaged;
+        PlayerStats.Changed -= ApplyStats;
     }
 
     // Coup reçu : compte comme un combat (vol interdit pendant flyCombatLockout secondes)
@@ -406,6 +421,19 @@ public class PlayerController : MonoBehaviour
         if (isDead)
             return;
 
+        // Saisie au clavier dans le menu (valeur d'une stat) : touches de Goku coupées le temps de la saisie
+        bool keysBlocked = DBZ.UI.TextEntry.BlocksKeys;
+        if (keysBlocked != playerKeysBlocked)
+        {
+            playerKeysBlocked = keysBlocked;
+            if (keysBlocked) controls.Player.Disable();
+            else controls.Player.Enable();
+        }
+
+        // Régénération des PV hors combat (points d'Endurance), sans chiffre vert
+        if (PlayerCombat.SecondsSinceFight >= healthRegenDelay && health.Current < health.Max)
+            health.SetCurrent(health.Current + PlayerStats.HealthRegenPerSecond * Time.deltaTime);
+
         var actions = controls.Player;
 
         // Mis à jour à chaque image, même pendant un déplacement, pour ne rater aucun appui
@@ -431,7 +459,8 @@ public class PlayerController : MonoBehaviour
         // Le déplacement avance ici, avant la décision : en arrivant sur une case, le joueur peut
         // repartir dans la même image, sans repasser par l'Idle (pas de pause entre deux cases)
         if (isMoving)
-            Advance((isFlying ? flySpeed : isRunning ? runSpeed : moveSpeed) * (IsCandy ? candyCurse.SpeedMultiplier : 1f) * Time.deltaTime);
+            Advance((isFlying ? flySpeed : (isRunning ? runSpeed : moveSpeed) * PlayerStats.SpeedMultiplier)
+                    * (IsCandy ? candyCurse.SpeedMultiplier : 1f) * Time.deltaTime);
 
         // Pendant un changement de scène (porte), le joueur ne fait plus rien
         // En pierre : le pas en cours se finit, puis plus rien (les appuis restent mémorisés)
@@ -565,7 +594,7 @@ public class PlayerController : MonoBehaviour
                 // Sinon (touche tenue en pause), il attend sur place
                 if (attackHeld && !meleeOnCooldown)
                 {
-                    bool isCritical = Random.value < criticalChance;
+                    bool isCritical = Random.value < CriticalChance;
                     float damage = isCritical ? meleeDamage * criticalMultiplier : meleeDamage;
                     StartCoroutine(MeleeAttack(isCritical, damage));
                 }
@@ -824,8 +853,9 @@ public class PlayerController : MonoBehaviour
     // Coup au corps à corps (normal ou critique), puis pause avant la prochaine attaque
     IEnumerator MeleeAttack(bool isCritical, float damage)
     {
-        yield return Attack(isCritical ? "criticalAttack" : "attack", meleeHitTime, () => MeleeHit(damage, isCritical));
-        nextMeleeTime = Time.time + (isCritical ? criticalCooldown : meleeCooldown);
+        yield return Attack(isCritical ? "criticalAttack" : "attack", meleeHitTime, () => MeleeHit(damage, isCritical, isBasicMelee: true));
+        // Points de Vitesse (PlayerStats) : vitesse d'attaque = pause plus courte entre deux coups
+        nextMeleeTime = Time.time + (isCritical ? criticalCooldown : meleeCooldown) / PlayerStats.AttackSpeedMultiplier;
     }
 
     // Toupie payée en PV (Piccolo) ou en Ki (Vegeto), selon le personnage
@@ -978,7 +1008,7 @@ public class PlayerController : MonoBehaviour
     // Coup d'épée de Trunks (touche E) : comme un coup normal sur la case devant (critique possible), état Sword (planche s2)
     IEnumerator Sword()
     {
-        bool isCritical = Random.value < criticalChance;
+        bool isCritical = Random.value < CriticalChance;
         float damage = isCritical ? character.swordDamage * criticalMultiplier : character.swordDamage;
         // L'épée déborde de sa case : dans ces directions, il passe devant les ennemis pendant le coup (UpdateBeamSorting)
         isSwordInFront = (character.swordInFrontDirections & SideOf(facing)) != 0;
@@ -1014,7 +1044,7 @@ public class PlayerController : MonoBehaviour
         if (!ki.TryStartKiBlast(character.stunPunchKiCost))
             yield break;
 
-        bool isCritical = Random.value < criticalChance;
+        bool isCritical = Random.value < CriticalChance;
         float damage = isCritical ? character.stunPunchDamage * criticalMultiplier : character.stunPunchDamage;
         yield return PlayAttackState(SpecialShotState, character.stunPunchHitTime,
             () => MeleeHit(damage, isCritical, character.stunDuration, character.stunIcon));
@@ -1405,8 +1435,10 @@ public class PlayerController : MonoBehaviour
 
     // Fusion en cours : temps restant au chrono (secondes), -1 sans fusion (lu par le HUD)
     // Pause qui commence : retient sa durée (filtre du HUD) et renvoie l'heure de fin
+    // Points de Vitesse (PlayerStats) : pauses des compétences A, E, R raccourcies
     private static float StartCooldown(ref float total, float duration)
     {
+        duration *= PlayerStats.CooldownMultiplier;
         total = duration;
         return Time.time + duration;
     }
@@ -1752,7 +1784,8 @@ public class PlayerController : MonoBehaviour
     // onHit : appelé sur chaque cible ni alliée ni K.O. après le coup (saignement de l'épée de Trunks)
     // includeSideCells : frappe aussi les 2 cases voisines de la case devant, sur les côtés (critique de l'épée de Trunks)
     private void MeleeHit(float damage, bool isCritical, float stunDuration = 0f, Sprite stunIcon = null,
-        System.Action<Health> onHit = null, bool includeSideCells = false, System.Action<Health> onAnyHit = null)
+        System.Action<Health> onHit = null, bool includeSideCells = false, System.Action<Health> onAnyHit = null,
+        bool isBasicMelee = false)
     {
         Vector2 front = (Vector2)transform.position + facing;
         Vector2 side = new Vector2(-facing.y, facing.x);
@@ -1775,7 +1808,7 @@ public class PlayerController : MonoBehaviour
             // Une même cible peut avoir plusieurs colliders : on ne la frappe qu'une fois
             if (hitTargets.Add(targetHealth))
             {
-                PlayerCombat.Hit(targetHealth, damage, isCritical);
+                PlayerCombat.Hit(targetHealth, damage, isCritical, isBasicMelee);
                 // Toute cible frappée, même alliée ou mise K.O. par ce coup (effet d'impact)
                 onAnyHit?.Invoke(targetHealth);
                 if (stunDuration > 0f && !targetHealth.IsAlly && !targetHealth.IsDead)

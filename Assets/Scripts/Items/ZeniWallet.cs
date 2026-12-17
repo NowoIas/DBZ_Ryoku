@@ -9,7 +9,7 @@ namespace DBZ.Items
     {
         public static int Total { get; private set; }
 
-        // Nouveau total, pour l'affichage (compteur du HUD)
+        // Nouveau total, pour l'affichage (onglet Inventaire du menu)
         public static event Action<int> Changed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
