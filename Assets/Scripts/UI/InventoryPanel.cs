@@ -34,8 +34,12 @@ namespace DBZ.UI
         [SerializeField] private int trackHeight = 182;
 
         [Header("Carte de l'objet")]
+        [Tooltip("Nom sur 2 lignes au plus")]
         [SerializeField] private PixelText nameText;
+        [Tooltip("Type d'équipement (sous le cadre de l'icône)")]
+        [SerializeField] private PixelText typeText;
         [SerializeField] private PixelText rarityText;
+        [SerializeField] private Color typeColor = new Color32(150, 150, 140, 255);
         [SerializeField] private UIImage cardIcon;
         [SerializeField] private PixelText[] statLabels = new PixelText[4];
         [SerializeField] private PixelText[] statValues = new PixelText[4];
@@ -210,6 +214,7 @@ namespace DBZ.UI
         private void ShowCard(ItemData item)
         {
             nameText?.SetText(item != null ? item.displayName : "", nameColor);
+            typeText?.SetText(item != null && item.equippable ? ItemData.KindName(item.kind) : "", typeColor);
             rarityText?.SetText(item != null ? ItemData.RarityName(item.rarity) : "",
                 item != null ? ItemData.RarityColor(item.rarity) : Color.white);
             if (cardIcon != null)
@@ -217,11 +222,20 @@ namespace DBZ.UI
                 cardIcon.sprite = item != null ? item.icon : null;
                 cardIcon.enabled = item != null && item.icon != null;
             }
-            for (int i = 0; i < statLabels.Length; i++)
+            // Points de stats de l'objet, dans l'ordre Force, Ki, Endurance, Vitesse (stats à 0 sautées)
+            int line = 0;
+            for (int stat = 0; stat < DBZ.Player.PlayerStats.StatCount && item != null; stat++)
             {
-                bool has = item != null && item.stats != null && i < item.stats.Length;
-                statLabels[i]?.SetText(has ? item.stats[i].label : "", labelColor);
-                if (i < statValues.Length) statValues[i]?.SetText(has ? item.stats[i].value : "", valueColor);
+                int bonus = item.Bonus(stat);
+                if (bonus == 0 || line >= statLabels.Length) continue;
+                statLabels[line]?.SetText(ItemData.StatName(stat), labelColor);
+                if (line < statValues.Length) statValues[line]?.SetText((bonus > 0 ? "+" : "") + bonus, valueColor);
+                line++;
+            }
+            for (; line < statLabels.Length; line++)
+            {
+                statLabels[line]?.SetText("", labelColor);
+                if (line < statValues.Length) statValues[line]?.SetText("", valueColor);
             }
             descriptionText?.SetText(item != null ? item.description : "", descriptionColor);
             equippedText?.SetText(Equipment.IsEquipped(item) ? "EQUIPE" : "", equippedColor);

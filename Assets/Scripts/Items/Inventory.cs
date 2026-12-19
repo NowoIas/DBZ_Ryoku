@@ -43,7 +43,11 @@ namespace DBZ.Items
         public static bool Remove(ItemData item)
         {
             bool removed = items.Remove(item);
-            if (removed && !items.Contains(item)) Equipment.Unequip(item);   // plus dans le sac = plus porté
+            if (removed && !items.Contains(item))
+            {
+                Equipment.Unequip(item);   // plus dans le sac = plus porté
+                Hotbar.Remove(item);       // ni dans la barre de raccourcis
+            }
             if (removed) Changed?.Invoke();
             return removed;
         }

@@ -1,0 +1,144 @@
+# Textes des compétences du HUD (info-bulle au survol d'une case).
+#
+# Un bloc par personnage, au nom de sa fiche (Assets/Characters : Goku, Vegeta, GohanAdo...),
+# puis une entrée par case :
+#   passif, kiblast (A), transfo (1), fusion (2), rayon (E), charge (R), vol (F)
+# Chaque entrée a un « nom » et une « description » (une seule ligne, coupée toute seule dans l'info-bulle).
+# « Defaut » sert quand un personnage n'a pas sa propre entrée.
+# Retrait : 2 espaces par niveau. Les lignes qui commencent par # sont ignorées.
+# Coût, pause et dégâts ne s'écrivent pas ici : le jeu les calcule à partir des vrais réglages.
+
+Defaut:
+  passif:
+    nom: Passif
+    description: Talent propre au personnage (pas encore actif).
+  kiblast:
+    nom: Ki Blast
+    description: Tire une boule d'énergie droit devant. Garde la touche pour enchaîner.
+  transfo:
+    nom: Transformation
+    description: Passe à la forme suivante. Le Ki baisse tant qu'elle dure ; Espace pour revenir.
+  fusion:
+    nom: Fusion
+    description: Fusionne avec son partenaire pour un temps limité.
+  rayon:
+    nom: Rayon
+    description: Rayon tenu tant que la touche est enfoncée.
+  charge:
+    nom: Technique chargée
+    description: Garde la touche pour charger, relâche pour lancer.
+  vol:
+    nom: Vol
+    description: Décolle ou atterrit. En vol, passe au-dessus de tout mais ne peut pas attaquer.
+
+Goku:
+  passif:
+    nom: Esprit combatif
+    description: Plus fort face à plusieurs ennemis (pas encore actif).
+  rayon:
+    nom: Kamehameha
+    description: Rayon tenu tant que E est enfoncée. Casse les obstacles et continue.
+  charge:
+    nom: Genkidama
+    description: Garde R pour former la boule et viser, relâche pour la lancer sur la zone.
+  transfo:
+    nom: Super Saiyan
+    description: Passe à la forme suivante (SSJ, SSJ3, SSJ4). Le Ki baisse tant qu'elle dure.
+  fusion:
+    nom: Fusion Gogeta
+    description: Danse de fusion avec Vegeta : devient Gogeta pour un temps limité.
+
+Vegeta:
+  rayon:
+    nom: Final Flash
+    description: Rayon puissant tenu tant que E est enfoncée.
+  charge:
+    nom: Big Bang
+    description: Garde R pour charger la boule, relâche pour la lancer. Plus elle est chargée, plus elle est large.
+  fusion:
+    nom: Fusion Gogeta
+    description: Danse de fusion avec Goku : devient Gogeta pour un temps limité.
+
+Piccolo:
+  kiblast:
+    description: Tire une boule d'énergie droit devant. Payé en PV.
+  rayon:
+    nom: Toupie
+    description: Tourne sur lui-même et frappe les cases autour. Rend une part des dégâts en PV.
+  charge:
+    nom: Makankosappo
+    description: Rayon perçant qui traverse les ennemis. Payé en PV.
+  transfo:
+    nom: Sans poids
+    description: Retire ses vêtements lestés. Coûte des PV, puis dure jusqu'à Espace.
+
+Gohan:
+  rayon:
+    nom: Kamehameha
+  charge:
+    nom: Masenko
+    description: Garde R pour viser, relâche pour lancer. Soigne Gohan et ses alliés proches.
+
+GohanAdo:
+  rayon:
+    nom: Kamehameha
+  charge:
+    nom: Masenko
+    description: Garde R pour viser, relâche pour lancer. Soigne Gohan et ses alliés proches.
+
+GohanUlt:
+  rayon:
+    nom: Kamehameha
+  charge:
+    nom: Masenko
+    description: Garde R pour viser, relâche pour lancer. Soigne Gohan et ses alliés proches.
+
+Trunks:
+  rayon:
+    nom: Épée
+    description: Coup d'épée devant lui. Fait saigner ; un critique frappe 3 cases.
+  charge:
+    nom: Burning Blast
+    description: Tire une boule de feu qui brûle la cible.
+
+TrunksChild:
+  rayon:
+    nom: Aucune
+    description: Pas de technique sur cette touche.
+  charge:
+    nom: Burning Blast
+    description: Tire une boule de feu qui brûle la cible.
+
+Vegeto:
+  rayon:
+    nom: Toupie et lame
+    description: Tourne sur lui-même avec sa lame d'énergie et frappe les 8 cases autour.
+  charge:
+    nom: Banshee
+    description: Rayon tenu tant que R est enfoncée, arrêté par le premier ennemi.
+
+Gogeta:
+  rayon:
+    nom: Big Bang Kamehameha
+    description: Rayon tenu tant que E est enfoncée.
+  charge:
+    nom: Poing du dragon
+    description: Lance un dragon d'énergie qui mord la première cible sur sa route, puis revient.
+
+Gotenks:
+  rayon:
+    nom: Volleyball
+    description: Tire une boule qui enferme l'ennemi dans un ballon quelques secondes.
+  charge:
+    nom: Fantôme kamikaze
+    description: Gotenks devient un fantôme qui vole sans attaquer. Espace pour reprendre sa forme.
+
+Goten:
+  rayon:
+    nom: Kamehameha
+  charge:
+    nom: Poing étourdissant
+    description: Coup de poing qui étourdit la cible quelques secondes.
+  fusion:
+    nom: Fusion Gotenks
+    description: Danse de fusion avec Trunks enfant : devient Gotenks pour un temps limité.

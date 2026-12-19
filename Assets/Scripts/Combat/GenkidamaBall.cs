@@ -45,6 +45,9 @@ namespace DBZ.Combat
         [Tooltip("Rayon de l'explosion en cases autour de la case visée : 1 = zone de 3×3 cases, 0 = case visée seule")]
         [Min(0)]
         [SerializeField] private int blastRadius = 1;
+        public override float Damage => damage;
+        public override float HealAmount => healAmount;
+        public override string AreaText => $"{blastRadius * 2 + 1}X{blastRadius * 2 + 1} CASES";
         [Tooltip("Layer(s) touchés dans la zone : cibles, ennemis, Destructibles")]
         [SerializeField] private LayerMask hitLayers;
         [SerializeField] private float hitRadius = 0.3f;

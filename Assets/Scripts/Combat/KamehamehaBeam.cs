@@ -185,6 +185,9 @@ namespace DBZ.Combat
 
         public bool IsReleased { get; private set; }
         public float Cooldown => cooldown;
+        // Info-bulle des compétences (HUD) : dégâts d'un coup et temps entre deux coups
+        public float Damage => damage;
+        public float DamageInterval => damageInterval;
         public float ClashPower => clashPower;
         public float ClashPushCellsPerSecond => clashPushCellsPerSecond;
         public bool FiredByEnemy => firedByEnemy;

@@ -57,6 +57,13 @@ namespace DBZ.Player
         public int Level { get; private set; }
         public int StageCount => transformations.Length;
 
+        // Info-bulle des compétences (HUD)
+        public float KiBlastCost => kiBlastCost;
+        public float KamehamehaCost => kamehamehaCost;
+        public float KamehamehaDrainPerSecond => kamehamehaDrainPerSecond;
+        public float GenkidamaCost => genkidamaCost;
+        public TransformationStage GetStage(int stage) => stage >= 1 && stage <= transformations.Length ? transformations[stage - 1] : null;
+
         public bool CanFireKiBlast => Current >= kiBlastCost;
         public bool CanFireKamehameha => Current >= kamehamehaCost;
         public bool CanFireGenkidama => Current >= genkidamaCost;

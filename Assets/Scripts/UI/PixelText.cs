@@ -34,6 +34,13 @@ namespace DBZ.UI
             if (built) Build();
         }
 
+        // Retour à la ligne selon la largeur du rectangle (police proportionnelle), pour un texte créé par code
+        public void SetWrap(bool wrap)
+        {
+            maxCharsPerLine = wrap ? 1 : 0;
+            if (built) Build();
+        }
+
         public string Text => text;
         // Nombre de lignes affichées (après retour à la ligne)
         public int LineCount { get; private set; }

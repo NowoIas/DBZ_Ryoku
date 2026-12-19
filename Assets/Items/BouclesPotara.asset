@@ -15,14 +15,10 @@ MonoBehaviour:
   displayName: BOUCLES POTARA
   rarity: 2
   equippable: 1
+  kind: 4
   icon: {fileID: 21300000, guid: 666951291eff53d4f8d78698adff9691, type: 3}
-  stats:
-  - label: FORCE
-    value: +12
-  - label: KI MAX
-    value: +50
-  - label: VITESSE
-    value: +3
-  - label: CRITIQUE
-    value: +5%
+  force: 10
+  ki: 10
+  endurance: 10
+  speed: 10
   description: "Boucles d'oreilles des Kaioshin. Port\xE9es par deux guerriers, elles les fusionnent pour toujours."

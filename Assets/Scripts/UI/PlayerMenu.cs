@@ -84,7 +84,7 @@ namespace DBZ.UI
         }
 
         // Aucune scène n'a d'EventSystem : on en crée un (module de l'Input System) à la 1re ouverture
-        private static void EnsureEventSystem()
+        public static void EnsureEventSystem()
         {
             if (EventSystem.current != null || FindAnyObjectByType<EventSystem>() != null) return;
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));

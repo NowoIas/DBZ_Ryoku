@@ -1468,6 +1468,152 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Info-bulle des compétences du HUD : coût, pause et dégâts de base de la technique que lancerait la touche,
+    // pour le personnage et la forme actuels (mêmes choix que la décision dans Update)
+    public SkillDetails GetSkillDetails(SkillSlot slot)
+    {
+        var d = new SkillDetails();
+        var data = character;
+        if (data == null || ki == null)
+        {
+            d.exists = false;
+            return d;
+        }
+        switch (slot)
+        {
+            case SkillSlot.KiBlast:
+                d.cost = paysWithHealth ? Pv(data.kiBlastHealthCost) : Ki(ki.KiBlastCost);
+                d.cooldown = Reduced(kiBlastCooldown);
+                DescribeProjectile(d, projectilePrefab);
+                break;
+            case SkillSlot.Beam:
+                if (data.noTechniqueOnE) d.exists = false;
+                else if (spinOnE)
+                {
+                    d.cost = paysWithHealth ? Pv(data.spinHealthCost) : Ki(data.spinKiCost);
+                    d.cooldown = Reduced(data.spinCooldown);
+                    d.damage = meleeDamage;
+                    d.area = data.spinHitsDiagonals ? "8 CASES AUTOUR" : "4 CASES AUTOUR";
+                    if (data.spinHealRatio > 0f) d.heal = $"{Mathf.RoundToInt(data.spinHealRatio * 100f)} % DES DEGATS";
+                }
+                else if (swordOnE)
+                {
+                    d.cooldown = Reduced(data.swordCooldown);
+                    d.damage = data.swordDamage;
+                    SetCrit(d);
+                    d.extra = "CRITIQUE SUR 3 CASES";
+                    if (data.bleedDuration > 0f) SetDot(d, "SAIGNEMENT", data.bleedDamage, data.bleedDuration, data.bleedInterval);
+                }
+                else if (projectileOnE != null)
+                {
+                    d.cost = Ki(data.projectileOnEKiCost);
+                    d.cooldown = Reduced(data.projectileOnECooldown);
+                    DescribeProjectile(d, projectileOnE);
+                }
+                else DescribeBeam(d, CurrentBeamPrefab());
+                break;
+            case SkillSlot.Charged:
+                if (stunPunchOnR)
+                {
+                    d.cost = Ki(data.stunPunchKiCost);
+                    d.cooldown = Reduced(data.stunPunchCooldown);
+                    d.damage = data.stunPunchDamage;
+                    SetCrit(d);
+                    d.extra = $"ETOURDIT {Num(data.stunDuration)} S";
+                }
+                else if (ghostController != null)
+                {
+                    d.cost = Ki(data.ghostKiCost);
+                    d.extra = "VOLE SANS ATTAQUER";
+                }
+                else if (dragonFistPrefab != null)
+                {
+                    d.cost = Ki(dragonFistPrefab.KiCost);
+                    d.cooldown = Reduced(dragonFistPrefab.Cooldown);
+                    d.damage = dragonFistPrefab.Damage;
+                }
+                else if (specialProjectilePrefab != null)
+                {
+                    d.cost = Ki(data.specialKiCost);
+                    d.cooldown = Reduced(data.specialCooldown);
+                    DescribeProjectile(d, specialProjectilePrefab);
+                }
+                else if (chargedBeamPrefab != null) DescribeBeam(d, chargedBeamPrefab);
+                else if (chargedPrefab != null)
+                {
+                    d.cost = Ki(ki.GenkidamaCost);
+                    d.cooldown = Reduced(chargedPrefab.Cooldown);
+                    d.damage = chargedPrefab.Damage;
+                    d.area = chargedPrefab.AreaText;
+                    if (chargedPrefab.HealAmount > 0f) d.heal = Num(chargedPrefab.HealAmount) + " PV";
+                }
+                else d.exists = false;
+                break;
+            case SkillSlot.Transform:
+            {
+                int next = NextTransformationStage();
+                var stage = ki.GetStage(next);
+                if (next <= 0 || stage == null) d.exists = false;
+                else if (paysWithHealth) d.cost = Pv(data.transformHealthCost);
+                else d.cost = $"{Ki(stage.cost)} + {Num(stage.drainPerSecond)} KI/S";
+                break;
+            }
+            case SkillSlot.Fusion:
+                if (data.fusionCharacter == null) d.exists = false;
+                else
+                {
+                    d.cost = Ki(data.fusionKiCost);
+                    d.duration = $"{Num(data.fusionDuration)} S";
+                }
+                break;
+            case SkillSlot.Fly:
+                d.extra = $"BLOQUE {Num(flyCombatLockout)} S APRES UN COMBAT";
+                break;
+            case SkillSlot.Extra:
+                d.exists = false;
+                break;
+        }
+        return d;
+    }
+
+    private void DescribeBeam(SkillDetails d, KamehamehaBeam beam)
+    {
+        d.cost = paysWithHealth ? $"{Pv(character.beamHealthCost)} + {Num(character.beamHealthPerSecond)} PV/S"
+            : $"{Ki(ki.KamehamehaCost)} + {Num(ki.KamehamehaDrainPerSecond)} KI/S";
+        if (beam == null) return;
+        d.cooldown = Reduced(beam.Cooldown);
+        d.damage = beam.Damage;
+        d.hitInterval = beam.DamageInterval;
+    }
+
+    private static void DescribeProjectile(SkillDetails d, Projectile projectile)
+    {
+        if (projectile == null) return;
+        d.damage = projectile.damage;
+        if (projectile.burnDuration > 0f) SetDot(d, "BRULURE", projectile.burnDamage, projectile.burnDuration, projectile.burnInterval);
+        if (projectile.lockDuration > 0f) d.extra = $"ENFERME DANS UN BALLON {Num(projectile.lockDuration)} S";
+    }
+
+    private void SetCrit(SkillDetails d)
+    {
+        d.canCrit = true;
+        d.critChance = CriticalChance;
+        d.critMultiplier = criticalMultiplier;
+    }
+
+    private static void SetDot(SkillDetails d, string label, float damage, float duration, float interval)
+    {
+        d.dotLabel = label;
+        d.dotDamage = damage;
+        d.dotTicks = interval > 0f ? Mathf.FloorToInt(duration / interval + 0.001f) : 0;
+    }
+
+    private static float Reduced(float cooldown) => cooldown * PlayerStats.CooldownMultiplier;
+    private static string Ki(float amount) => $"{Num(amount)} KI";
+    private static string Pv(float amount) => $"{Num(amount)} PV";
+    // 2 décimales au plus (0,25 s), point décimal (police du HUD)
+    public static string Num(float value) => (Mathf.Round(value * 100f) / 100f).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
     public bool IsFused => PlayerState.FusionOrigin != null;
     public float FusionTimeLeft => IsFused ? Mathf.Max(0f, PlayerState.FusionEndTime - Time.time) : -1f;
 

@@ -15,6 +15,8 @@ namespace DBZ.UI
     // Clic sur la valeur d'une stat = saisie au clavier de la valeur effective visée (Entrée = en attente comme « + »,
     // Échap ou clic ailleurs = annulé) ; Goku et les touches du menu sont bloqués pendant la saisie (TextEntry).
     // Textes en police font1 de l'util. (2026-12-17) : libellés en gris, chiffres en or (vert = en attente).
+    // Objets équipés (2026-12-18) : leurs points s'ajoutent en or au bout de la barre et en « +n » or sous la valeur ;
+    // la valeur affichée reste celle des points du joueur, les effets comptent tout.
     // Cadres, icônes, noms, « POINTS A REPARTIR » et fond des barres sont dessinés dans l'image de l'onglet ;
     // tout le reste est créé ici. Positions en pixels depuis le coin haut-gauche de la fenêtre.
     public class StatsPanel : MonoBehaviour
@@ -29,18 +31,25 @@ namespace DBZ.UI
         [SerializeField] private Sprite[] barSprites = new Sprite[PlayerStats.StatCount];
         [Tooltip("Barre verte : points ajoutés pas encore validés")]
         [SerializeField] private Sprite bonusBarSprite;
+        [Tooltip("Barre or : points donnés par les objets équipés")]
+        [SerializeField] private Sprite itemBarSprite;
         [SerializeField] private Sprite minusSprite;
         [SerializeField] private Sprite minusOffSprite;
+        [SerializeField] private Sprite minusHoverSprite;
         [SerializeField] private Sprite plusSprite;
         [SerializeField] private Sprite plusOffSprite;
+        [SerializeField] private Sprite plusHoverSprite;
 
         [Header("Bas")]
         [SerializeField] private Sprite cancelSprite;
         [SerializeField] private Sprite cancelOffSprite;
+        [SerializeField] private Sprite cancelHoverSprite;
         [SerializeField] private Sprite validateSprite;
         [SerializeField] private Sprite validateOffSprite;
+        [SerializeField] private Sprite validateHoverSprite;
         [SerializeField] private Sprite resetSprite;
         [SerializeField] private Sprite resetOffSprite;
+        [SerializeField] private Sprite resetHoverSprite;
 
         [Header("Couleurs")]
         [Tooltip("Libellés (DEGATS, /100…)")]
@@ -49,6 +58,8 @@ namespace DBZ.UI
         [SerializeField] private Color valueColor = new Color32(247, 192, 45, 255);
         [Tooltip("Chiffres qui changent avec les points en attente")]
         [SerializeField] private Color pendingColor = new Color32(92, 230, 92, 255);
+        [Tooltip("« +n » des objets équipés")]
+        [SerializeField] private Color itemColor = new Color32(247, 192, 45, 255);
         [Tooltip("Cadre, chiffres et curseur de la valeur en cours de saisie")]
         [SerializeField] private Color typingColor = new Color32(247, 192, 45, 255);
 
@@ -64,12 +75,14 @@ namespace DBZ.UI
         // Par stat et par segment : partie validée (couleur de la stat) et partie ajoutée (verte)
         private readonly UIImage[,] baseSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
         private readonly UIImage[,] bonusSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
+        private readonly UIImage[,] itemSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
         // Morceaux de segment (rangées r0 à r1 depuis le bas) découpés dans les barres, créés une fois
         private readonly Dictionary<(Sprite, int, int, int), Sprite> segmentCache = new Dictionary<(Sprite, int, int, int), Sprite>();
         private readonly PixelText[] valueTexts = new PixelText[PlayerStats.StatCount];
         private readonly PixelText[] maxTexts = new PixelText[PlayerStats.StatCount];
         private readonly string[] maxLabels = new string[PlayerStats.StatCount];   // « /100 », « /200 », « /300 »
         private readonly PixelText[] bonusTexts = new PixelText[PlayerStats.StatCount];
+        private readonly PixelText[] itemTexts = new PixelText[PlayerStats.StatCount];
         // Ligne d'effets : morceaux posés bout à bout, libellés en gris et chiffres en couleur
         private readonly PixelText[,] detailTexts = new PixelText[PlayerStats.StatCount, DetailParts];
         private PixelText pointsText;
@@ -100,11 +113,13 @@ namespace DBZ.UI
                 {
                     baseSegments[s, k] = CreateImage($"Bar{s}_{k}", Vector2.zero, Vector2.zero, null);
                     bonusSegments[s, k] = CreateImage($"BonusBar{s}_{k}", Vector2.zero, Vector2.zero, null);
+                    itemSegments[s, k] = CreateImage($"ItemBar{s}_{k}", Vector2.zero, Vector2.zero, null);
                 }
                 // Textes calés à droite : boîte qui finit sur x 201
                 valueTexts[s] = CreateText($"Value{s}", new Vector2(ValueRight + 1 - 60, -(top + ValueTop)), 60, PixelText.Align.Right);
                 maxTexts[s] = CreateText($"Max{s}", new Vector2(MaxTextX, -(top + ValueTop)), 30, PixelText.Align.Left);
                 bonusTexts[s] = CreateText($"Bonus{s}", new Vector2(ValueRight + 1 - 30, -(top + BonusTop)), 30, PixelText.Align.Right);
+                itemTexts[s] = CreateText($"Item{s}", new Vector2(ValueRight + 1 - 30, -(top + BonusTop)), 30, PixelText.Align.Right);
                 for (int p = 0; p < DetailParts; p++)
                     detailTexts[s, p] = CreateText($"Detail{s}_{p}", new Vector2(DetailX, -(top + DetailTop)), 120, PixelText.Align.Left);
                 // Zone invisible sur la valeur et le « /100 » : clic = saisie au clavier
@@ -114,18 +129,18 @@ namespace DBZ.UI
                 valueZones[s] = zone.rectTransform;
                 var zoneButton = zone.gameObject.AddComponent<MenuButton>();
                 zoneButton.Clicked += () => BeginTyping(stat);
-                minusButtons[s] = CreateButton($"Minus{s}", new Vector2(MinusX, -(top + ButtonsTop)), minusSprite, minusOffSprite);
+                minusButtons[s] = CreateButton($"Minus{s}", new Vector2(MinusX, -(top + ButtonsTop)), minusSprite, minusOffSprite, minusHoverSprite);
                 minusButtons[s].Clicked += () => Change(stat, -1);
-                plusButtons[s] = CreateButton($"Plus{s}", new Vector2(PlusX, -(top + ButtonsTop)), plusSprite, plusOffSprite);
+                plusButtons[s] = CreateButton($"Plus{s}", new Vector2(PlusX, -(top + ButtonsTop)), plusSprite, plusOffSprite, plusHoverSprite);
                 plusButtons[s].Clicked += () => Change(stat, +1);
             }
             // Points à répartir : centrés dans le cadre doré (x 129 à 154)
             pointsText = CreateText("Points", new Vector2(129, -212), 26, PixelText.Align.Center);
-            cancelButton = CreateButton("Cancel", new Vector2(169, -199), cancelSprite, cancelOffSprite);
+            cancelButton = CreateButton("Cancel", new Vector2(169, -199), cancelSprite, cancelOffSprite, cancelHoverSprite);
             cancelButton.Clicked += Cancel;
-            validateButton = CreateButton("Validate", new Vector2(229, -199), validateSprite, validateOffSprite);
+            validateButton = CreateButton("Validate", new Vector2(229, -199), validateSprite, validateOffSprite, validateHoverSprite);
             validateButton.Clicked += Validate;
-            resetButton = CreateButton("Reset", new Vector2(169, -217), resetSprite, resetOffSprite);
+            resetButton = CreateButton("Reset", new Vector2(169, -217), resetSprite, resetOffSprite, resetHoverSprite);
             resetButton.Clicked += ResetPoints;
             // Cadre de saisie (4 traits d'1 px) et curseur : images sans sprite = rectangles de couleur
             for (int i = 0; i < 4; i++) typingFrame.Add(CreateImage($"TypingFrame{i}", Vector2.zero, Vector2.one, null));
@@ -210,15 +225,22 @@ namespace DBZ.UI
                 int value = shown[s];                               // points dépensés
                 int effective = PlayerStats.Effective(value);       // points effectifs affichés
                 int baseEffective = PlayerStats.Effective(Base(s));
+                int total = PlayerStats.WithItems(s, effective);    // + points des objets (or), 300 au plus
                 // Tranche affichée : 0-100, 101-200, 201-300 (100 pile = 1re tranche pleine)
-                int tier = Mathf.Clamp((effective - 1) / PlayerStats.TierSize, 0, PlayerStats.TierCount - 1);
+                int tier = Mathf.Clamp((total - 1) / PlayerStats.TierSize, 0, PlayerStats.TierCount - 1);
                 int tierStart = tier * PlayerStats.TierSize;
-                ShowBar(s, top, Mathf.Clamp(baseEffective - tierStart, 0, PlayerStats.TierSize), effective - tierStart);
+                ShowBar(s, top, Mathf.Clamp(baseEffective - tierStart, 0, PlayerStats.TierSize),
+                    Mathf.Clamp(effective - tierStart, 0, PlayerStats.TierSize), total - tierStart);
                 maxLabels[s] = "/" + (tierStart + PlayerStats.TierSize);
                 maxTexts[s].SetText(maxLabels[s], detailColor);
                 bool pending = value != PlayerStats.Get(s);
-                ShowDetail(s, effective, pending ? pendingColor : valueColor);
+                ShowDetail(s, total, pending ? pendingColor : valueColor);
                 int added = effective - baseEffective;
+                int fromItems = total - effective;
+                // Sous la valeur : « +n » or des objets calé à droite, « +n » vert en attente juste avant
+                itemTexts[s].SetText(fromItems > 0 ? "+" + fromItems : "", itemColor);
+                int itemWidth = fromItems > 0 ? TextWidth("+" + fromItems) + (font != null ? font.AdvanceOf(' ') : 4) + 1 : 0;
+                bonusTexts[s].GetComponent<RectTransform>().anchoredPosition = new Vector2(ValueRight + 1 - 30 - itemWidth, -(top + BonusTop));
                 bonusTexts[s].SetText(added > 0 ? "+" + added : "", pendingColor);
                 if (s != typingStat)
                     valueTexts[s].SetText(effective.ToString(), pending ? pendingColor : valueColor);
@@ -347,17 +369,19 @@ namespace DBZ.UI
             line.rectTransform.sizeDelta = new Vector2(width, height);
         }
 
-        // Barre de la tranche : baseUnits points validés (couleur de la stat) puis jusqu'à shownUnits en vert ;
-        // un point = une rangée d'un segment (4 rangées par segment, remplies de bas en haut)
-        private void ShowBar(int stat, int top, int baseUnits, int shownUnits)
+        // Barre de la tranche : baseUnits points validés (couleur de la stat), jusqu'à shownUnits en vert,
+        // puis jusqu'à totalUnits en or (objets) ; un point = une rangée d'un segment (4 rangées, de bas en haut)
+        private void ShowBar(int stat, int top, int baseUnits, int shownUnits, int totalUnits)
         {
             for (int k = 0; k < SegmentCount; k++)
             {
                 int b = Mathf.Clamp(baseUnits - k * SegmentRows, 0, SegmentRows);
                 int g = Mathf.Clamp(shownUnits - k * SegmentRows, 0, SegmentRows);
+                int o = Mathf.Clamp(totalUnits - k * SegmentRows, 0, SegmentRows);
                 int validated = Mathf.Min(b, g);
                 SetSegment(baseSegments[stat, k], barSprites[stat], top, k, 0, validated);
                 SetSegment(bonusSegments[stat, k], bonusBarSprite, top, k, validated, g);
+                SetSegment(itemSegments[stat, k], itemBarSprite, top, k, g, o);
             }
         }
 
@@ -465,13 +489,13 @@ namespace DBZ.UI
             return text;
         }
 
-        private MenuButton CreateButton(string objectName, Vector2 position, Sprite active, Sprite inactive)
+        private MenuButton CreateButton(string objectName, Vector2 position, Sprite active, Sprite inactive, Sprite hover)
         {
             var size = active != null ? active.rect.size : new Vector2(16, 16);
             var image = CreateImage(objectName, position, size, active);
             image.raycastTarget = true;
             var button = image.gameObject.AddComponent<MenuButton>();
-            button.Setup(active, inactive);
+            button.Setup(active, inactive, hover);
             return button;
         }
 

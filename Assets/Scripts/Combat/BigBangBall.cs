@@ -33,6 +33,8 @@ namespace DBZ.Combat
 
         [Header("Dégâts")]
         [SerializeField] private float damage = 50f;
+        public override float Damage => damage;
+        public override string AreaText => "3 CASES DE LARGE";
         [Tooltip("Cases touchées de chaque côté de la ligne du tir : 1 = 3 cases de large")]
         [Min(0)]
         [SerializeField] private int halfWidth = 1;

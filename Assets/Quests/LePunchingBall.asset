@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf746df9273345a45a2df8cb65bd9364, type: 3}
+  m_Name: LePunchingBall
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Quests.QuestData
+  title: LE PUNCHING-BALL
+  isMain: 0
+  npc: KRILIN
+  place: KAME HOUSE
+  description: ENTRAINE-TOI SUR LE PUNCHING-BALL DE KAME HOUSE.
+  goals:
+  - label: COUPS DONNES
+    required: 10
+  zeniReward: 50
+  xpReward: 30

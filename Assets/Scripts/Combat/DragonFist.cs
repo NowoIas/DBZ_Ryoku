@@ -99,6 +99,7 @@ namespace DBZ.Combat
         [SerializeField] private int sortingOrder = 1;
 
         public float KiCost => kiCost;
+        public float Damage => damage;
         public float Cooldown => cooldown;
         public float LaunchAnimationTime => launchAnimationTime;
         // Le poing est revenu : la technique est finie (l'objet est détruit juste après)

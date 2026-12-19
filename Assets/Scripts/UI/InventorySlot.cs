@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 namespace DBZ.UI
 {
     // Case de l'inventaire : clic gauche = sélection, double-clic = équiper / déséquiper,
-    // glisser = porter l'objet vers une case d'équipement de la fenêtre PERSONNAGE.
+    // glisser = porter l'objet vers une case d'équipement de la fenêtre PERSONNAGE ou une case de la barre de raccourcis.
     public class InventorySlot : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         public int Index { get; set; }
@@ -24,7 +24,7 @@ namespace DBZ.UI
         public void OnBeginDrag(PointerEventData e)
         {
             var item = ItemAt?.Invoke(Index);
-            if (e.button != PointerEventData.InputButton.Left || item == null || !item.equippable) return;
+            if (e.button != PointerEventData.InputButton.Left || item == null) return;   // tout objet : barre de raccourcis ; équipement refusé s'il ne s'équipe pas
             Clicked?.Invoke(Index);   // l'objet porté devient l'objet sélectionné
             ItemDrag.Begin(item, -1, this, e.position);
         }

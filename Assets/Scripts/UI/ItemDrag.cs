@@ -4,12 +4,13 @@ using UIImage = UnityEngine.UI.Image;
 
 namespace DBZ.UI
 {
-    // Objet en cours de glisser-déposer entre l'inventaire et les cases d'équipement :
+    // Objet en cours de glisser-déposer entre l'inventaire, les cases d'équipement et la barre de raccourcis :
     // une icône qui suit la souris (au pixel), l'objet porté et sa case de départ.
     public static class ItemDrag
     {
         public static ItemData Item { get; private set; }
         public static int FromEquipmentSlot { get; private set; } = -1;   // -1 = venu de l'inventaire
+        public static int FromHotbarSlot { get; private set; } = -1;      // case de la barre de raccourcis d'où il vient
         public static bool Dropped { get; set; }                          // posé sur une case d'équipement
 
         private static UIImage icon;
@@ -18,17 +19,18 @@ namespace DBZ.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            Item = null; FromEquipmentSlot = -1; Dropped = false; icon = null; canvasRect = null;
+            Item = null; FromEquipmentSlot = -1; FromHotbarSlot = -1; Dropped = false; icon = null; canvasRect = null;
         }
 
         public static bool IsDragging => Item != null;
 
-        public static void Begin(ItemData item, int fromEquipmentSlot, Component source, Vector2 screenPosition)
+        public static void Begin(ItemData item, int fromEquipmentSlot, Component source, Vector2 screenPosition, int fromHotbarSlot = -1)
         {
             End();
             if (item == null || item.icon == null) return;
             Item = item;
             FromEquipmentSlot = fromEquipmentSlot;
+            FromHotbarSlot = fromHotbarSlot;
             Dropped = false;
             var canvas = source.GetComponentInParent<Canvas>();
             if (canvas == null) return;
@@ -37,6 +39,7 @@ namespace DBZ.UI
             var r = (RectTransform)go.transform;
             r.SetParent(canvasRect, false);
             r.SetAsLastSibling();                 // devant les deux fenêtres
+            r.anchorMin = r.anchorMax = canvasRect.pivot;   // position comptée depuis le pivot du canvas (barre de raccourcis : coin bas-gauche)
             r.sizeDelta = item.icon.rect.size;
             icon = go.GetComponent<UIImage>();
             icon.sprite = item.icon;
@@ -57,6 +60,7 @@ namespace DBZ.UI
             icon = null;
             Item = null;
             FromEquipmentSlot = -1;
+            FromHotbarSlot = -1;
         }
     }
 }
