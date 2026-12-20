@@ -3,39 +3,38 @@ using UIImage = UnityEngine.UI.Image;
 
 namespace DBZ.UI
 {
-    // Chrono de la fusion (Gotenks) : temps restant en minutes:secondes, chiffres rouges (sprites timer_digits),
-    // caché sans fusion. Les images sont créées au lancement ; l'affichage n'est refait que quand la seconde change.
-    // À placer sur un objet enfant du Canvas du HUD (RectTransform) : 1 pixel de sprite = 1 unité d'interface
+    // Chrono de la fusion : temps restant « m:ss » dans le cadre rouge, avec le chronomètre à gauche, sous l'horloge
+    // (ClockPanel) ; caché sans fusion. Les barres des boss se placent dessous (ReservedHeight).
     public class FusionTimer : MonoBehaviour
     {
-        [Tooltip("Sprites des chiffres 0 à 9, dans l'ordre")]
-        [SerializeField] private Sprite[] digitSprites = new Sprite[10];
-        [Tooltip("Sprite des deux-points entre minutes et secondes")]
-        [SerializeField] private Sprite colonSprite;
-        [Tooltip("Écart entre deux caractères, en pixels (l'ombre des chiffres sert déjà d'espace)")]
-        [SerializeField] private int digitSpacing = 0;
+        [SerializeField] private Sprite frameSprite;
+        [SerializeField] private Sprite iconSprite;
+        [SerializeField] private PixelFont font;
+        [SerializeField] private Color textColor = Color.white;
         [Tooltip("Joueur dont on affiche la fusion (vide = l'objet tagué Player)")]
         [SerializeField] private PlayerController player;
 
-        // m:ss ou mm:ss
-        private const int MaxCharacters = 5;
-        private UIImage[] images;
-        private int shownSeconds = int.MinValue;
-        [Tooltip("Écart sous la barre du boss quand elle est affichée, en pixels")]
-        [SerializeField] private int gapBelowBossBar = 2;
-        // Position de départ (en haut à droite), le chrono descend sous la barre du boss quand elle est affichée
-        private Vector2 basePosition;
+        // Hauteur occupée sous l'horloge (0 = chrono caché), lue par BossBar
+        public static float ReservedHeight { get; private set; }
+
         private RectTransform rectTransform;
+        private UIImage background, icon;
+        private PixelText text;
+        private int shownSeconds = int.MinValue;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => ReservedHeight = 0f;
 
         private void Awake()
         {
             rectTransform = (RectTransform)transform;
-            basePosition = rectTransform.anchoredPosition;
-            images = new UIImage[MaxCharacters];
-            for (int i = 0; i < MaxCharacters; i++)
-                images[i] = CreateImage($"Char{i}");
+            ClockPanel.Build(transform, frameSprite, font, ClockPanel.ReservedHeight, out icon, out text);
+            ClockPanel.SetIcon(icon, iconSprite);
+            background = GetComponent<UIImage>();
             Show(-1);
         }
+
+        private void OnDisable() => ReservedHeight = 0f;
 
         private void Update()
         {
@@ -50,45 +49,19 @@ namespace DBZ.UI
             int seconds = timeLeft < 0f ? -1 : Mathf.CeilToInt(timeLeft);
             if (seconds != shownSeconds)
                 Show(seconds);
-
-            float drop = BossBar.VisibleHeight > 0f ? BossBar.VisibleHeight + gapBelowBossBar : 0f;
-            rectTransform.anchoredPosition = basePosition - new Vector2(0f, drop);
+            ClockPanel.Place(rectTransform, ClockPanel.ReservedHeight);
         }
 
         // seconds < 0 : chrono caché
         private void Show(int seconds)
         {
             shownSeconds = seconds;
-            string text = seconds < 0 ? "" : $"{seconds / 60}:{seconds % 60:00}";
-            int x = 0;
-            for (int i = 0; i < images.Length; i++)
-            {
-                var image = images[i];
-                bool visible = i < text.Length;
-                image.enabled = visible;
-                if (!visible)
-                    continue;
-
-                Sprite sprite = text[i] == ':' ? colonSprite : digitSprites[text[i] - '0'];
-                image.sprite = sprite;
-                image.rectTransform.sizeDelta = sprite.rect.size;
-                image.rectTransform.anchoredPosition = new Vector2(x, 0f);
-                x += (int)sprite.rect.width + digitSpacing;
-            }
-        }
-
-        // Image ancrée en bas à gauche de cet objet (positions en pixels entiers)
-        private UIImage CreateImage(string objectName)
-        {
-            var go = new GameObject(objectName, typeof(RectTransform));
-            go.transform.SetParent(transform, false);
-            var image = go.AddComponent<UIImage>();
-            image.raycastTarget = false;
-            var rect = image.rectTransform;
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.zero;
-            rect.pivot = Vector2.zero;
-            return image;
+            bool visible = seconds >= 0;
+            background.enabled = visible;
+            icon.enabled = visible && iconSprite != null;
+            text.gameObject.SetActive(visible);
+            if (visible) text.SetText($"{seconds / 60}:{seconds % 60:00}", textColor);
+            ReservedHeight = visible ? ClockPanel.Step : 0f;
         }
     }
 }

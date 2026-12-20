@@ -45,6 +45,8 @@ namespace DBZ.Player
         // Ki max du prefab × bonus des points de Ki (PlayerStats, réglé par le PlayerController)
         public float Max => maxKi * maxMultiplier;
         public float BaseMax => maxKi;
+        // Recharge du Ki par seconde, points de Ki compris (extension du HUD)
+        public float RegenPerSecond => regenPerSecond * PlayerStats.KiRegenMultiplier;
         private float maxMultiplier = 1f;
         // Ki de la forme actuelle : c'est lui que paient les techniques et la transformation suivante
         public float Current

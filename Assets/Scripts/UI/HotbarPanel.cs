@@ -5,8 +5,8 @@ using UIImage = UnityEngine.UI.Image;
 namespace DBZ.UI
 {
     // Barre à droite du HUD : 6 cases d'objets numérotées 1-6 (glisser-déposer depuis l'inventaire),
-    // puis une bande verte verticale de 6 boutons (de haut en bas) : Inventaire, Stats, Quêtes, Social ouvrent le menu sur leur onglet
-    // (re-clic sur l'onglet affiché = fermer), Dragon Ball et Options ne font rien pour l'instant.
+    // puis une bande verte verticale de 7 boutons (de haut en bas) : Inventaire, Stats, Quêtes, Social ouvrent le menu sur leur onglet
+    // (re-clic sur l'onglet affiché = fermer), radar, Dragon Ball et Options ne font rien pour l'instant.
     // Tout est créé au lancement, au pixel près, depuis le coin bas-gauche de l'objet.
     public class HotbarPanel : MonoBehaviour
     {
@@ -17,6 +17,7 @@ namespace DBZ.UI
         private const int CellHeight = 28;     // cellules carrées (demande util.)
         private const int StripPadding = 2;
         private const int StripWidth = 32;     // bande verticale, boutons de haut en bas
+        private const int ShadowOffset = 3;
         private const int SlotY = 5;           // cases remontées : bas au niveau du bas de la bande (demande util.)
 
         [SerializeField] private PlayerMenu menu;
@@ -32,7 +33,7 @@ namespace DBZ.UI
         [Tooltip("Fond clair derrière l'icône survolée")]
         [SerializeField] private Sprite hoverSprite;
         [Tooltip("Icônes des boutons, dans l'ordre : Inventaire, Stats, Quêtes, Social, Dragon Ball, Options")]
-        [SerializeField] private Sprite[] buttonIcons = new Sprite[6];
+        [SerializeField] private Sprite[] buttonIcons = new Sprite[7];
 
         private readonly UIImage[] itemIcons = new UIImage[Hotbar.SlotCount];
 
@@ -40,8 +41,13 @@ namespace DBZ.UI
         {
             for (int i = 0; i < Hotbar.SlotCount; i++) CreateSlot(i);
             int stripX = Hotbar.SlotCount * SlotStep - (SlotStep - SlotSize) + StripGap;
+            var stripSize = new Vector2(StripWidth, StripPadding * 2 + buttonIcons.Length * CellHeight);
+            // Ombre de la bande, comme la planche gui/36 de l'util. : copie noire à 50 %, décalée de 3 px à droite et vers le bas
+            var shadow = CreateImage(transform, "StripShadow", stripX + ShadowOffset, SlotY - ShadowOffset, StripWidth, stripSprite, false);
+            shadow.rectTransform.sizeDelta = stripSize;
+            shadow.color = new Color(0f, 0f, 0f, 0.5f);
             var strip = CreateImage(transform, "Strip", stripX, SlotY, StripWidth, stripSprite, false);   // bas au niveau du bas des cases
-            strip.rectTransform.sizeDelta = new Vector2(StripWidth, StripPadding * 2 + buttonIcons.Length * CellHeight);
+            strip.rectTransform.sizeDelta = stripSize;
             for (int i = 0; i < buttonIcons.Length; i++) CreateButton(strip.transform, i);
         }
 
@@ -93,7 +99,7 @@ namespace DBZ.UI
 
         private void OnButton(int index)
         {
-            if (menu == null || index >= 4) return;   // Dragon Ball, Options : rien pour l'instant
+            if (menu == null || index >= 4) return;   // radar, Dragon Ball, Options : rien pour l'instant
             if (menu.IsOpen && menu.CurrentTab == index)
             {
                 menu.SetOpen(false);

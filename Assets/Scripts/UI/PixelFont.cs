@@ -5,7 +5,7 @@ namespace DBZ.UI
 {
     // Police pixel art (Create > DBZ > Pixel Font) : une image par caractère, de même chasse,
     // ou proportionnelle (largeur de chaque image + espacement ; font1 de l'util., 2026-12-17).
-    // Les minuscules et les lettres accentuées sont ramenées aux majuscules simples.
+    // Un caractère absent (minuscule, lettre accentuée) est ramené à sa majuscule simple.
     [CreateAssetMenu(menuName = "DBZ/Pixel Font", fileName = "PixelFont")]
     public class PixelFont : ScriptableObject
     {
@@ -53,6 +53,8 @@ namespace DBZ.UI
                 map = new Dictionary<char, Sprite>();
                 for (int i = 0; i < characters.Length && i < glyphs.Length; i++) map[characters[i]] = glyphs[i];
             }
+            // Le caractère lui-même s'il existe (police du chat : minuscules, accents), sinon sa majuscule simple
+            if (map.TryGetValue(ch, out var own)) return own;
             return map.TryGetValue(Normalize(ch), out var sprite) ? sprite : null;
         }
 

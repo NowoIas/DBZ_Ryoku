@@ -17,7 +17,8 @@ public class PlayerController : MonoBehaviour
     [Range(0f, 1f)]
     public float criticalChance = 0.2f;
     // Chance réelle : points de Vitesse (PlayerStats) compris
-    private float CriticalChance => Mathf.Clamp01(criticalChance + PlayerStats.CriticalBonus);
+    // Chance de coup critique (0-1), points de Vitesse compris ; lue aussi par l'extension du HUD
+    public float CriticalChance => Mathf.Clamp01(criticalChance + PlayerStats.CriticalBonus);
     // Régénération des PV (points d'Endurance) : seulement après ce délai sans combat (secondes)
     [SerializeField] private float healthRegenDelay = 5f;
     private bool playerKeysBlocked;

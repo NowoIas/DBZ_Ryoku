@@ -72,9 +72,9 @@ namespace DBZ.Combat
         // La cible est au sol : rang des impacts dans la tranche du niveau (LevelMap.SortingOrdersPerLevel)
         [SerializeField] private string targetSortingLayer = "player";
         [SerializeField] private int targetSortingRank = 2;
-        // L'explosion au niveau 0 : sur le calque des tuiles, au-dessus du décor (1) et des zénis (10), sous les personnages
-        [SerializeField] private string groundImpactSortingLayer = "background";
-        [SerializeField] private int groundImpactSortingOrder = 20;
+        // L'explosion : devant les personnages de son niveau (rang des impacts dans la tranche du niveau, comme le Ki Blast) ;
+        // avant le 2026-12-20 : sous les personnages (background/20 au niveau 0)
+        [SerializeField] private int impactSortingRank = 2;
 
         [Header("Eau (WaterRipples, shader des tilemaps)")]
         [Tooltip("L'explosion fait des ondes circulaires sur l'eau autour d'elle")]
@@ -96,6 +96,8 @@ namespace DBZ.Combat
         [Tooltip("Durée avant que la tache soit effacée, en secondes")]
         [Min(0.1f)]
         [SerializeField] private float scorchDuration = 3f;
+        [Tooltip("Tache descendue de N px sous le centre de l'explosion (perspective, comme la trace des rayons)")]
+        [SerializeField] private float scorchDropPixels = 12f;
 
         public bool IsReady { get; private set; }
 
@@ -295,7 +297,7 @@ namespace DBZ.Combat
             if (makesWaterRipples)
                 WaterRipples.AddRing(impactCell, ringStartPixels, ringMaxPixels, ringDuration, ringCount);
             if (scorchesGround)
-                WaterRipples.AddScorch(impactCell, scorchRadiusPixels, scorchDuration);
+                WaterRipples.AddScorch(impactCell + Vector3.down * (scorchDropPixels / 32f), scorchRadiusPixels, scorchDuration);
 
             if (impactPrefab != null)
             {
@@ -304,16 +306,8 @@ namespace DBZ.Combat
                 {
                     // L'onde se propage au sol, toujours sous les personnages. Niveau 0 : calque des tuiles, au-dessus du décor
                     // et des zénis ; plus haut : dernier ordre de la tranche d'en dessous (comme le Pont), juste sous ce niveau
-                    if (throwLevel == 0)
-                    {
-                        impactRenderer.sortingLayerName = groundImpactSortingLayer;
-                        impactRenderer.sortingOrder = groundImpactSortingOrder;
-                    }
-                    else
-                    {
-                        impactRenderer.sortingLayerName = "player";
-                        impactRenderer.sortingOrder = throwLevel * LevelMap.SortingOrdersPerLevel - 1;
-                    }
+                    impactRenderer.sortingLayerName = "player";
+                    impactRenderer.sortingOrder = throwLevel * LevelMap.SortingOrdersPerLevel + impactSortingRank;
                 }
             }
             Destroy(gameObject);

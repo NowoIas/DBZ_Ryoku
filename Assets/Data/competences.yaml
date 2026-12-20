@@ -6,7 +6,21 @@
 # Chaque entrée a un « nom » et une « description » (une seule ligne, coupée toute seule dans l'info-bulle).
 # « Defaut » sert quand un personnage n'a pas sa propre entrée.
 # Retrait : 2 espaces par niveau. Les lignes qui commencent par # sont ignorées.
-# Coût, pause et dégâts ne s'écrivent pas ici : le jeu les calcule à partir des vrais réglages.
+#
+# Valeurs calculées par le jeu (vrais réglages, points de stats et objets compris), à glisser dans la description :
+#   {cout}            coût (« 15 KI + 10 KI/S », « 2 PV »)
+#   {pause}           pause après la compétence (s)
+#   {duree}           durée (fusion)
+#   {degats}          dégâts d'un coup, bonus compris
+#   {source}          détail des dégâts : « (10 base + 1.5 stats + 0.5 objets) »
+#   {intervalle}      temps entre deux coups d'un rayon tenu (s)
+#   {degats_seconde}  dégâts par seconde d'un rayon tenu
+#   {zone}            zone touchée
+#   {soin}            soin
+#   {critique}        chance de critique (%)      {critique_mult}  multiplicateur du critique (« X2 »)
+#   {tic} / {tics}    dégâts par tic / nombre de tics (saignement, brûlure)
+#   {effet}           effet en plus (étourdit, ballon, vol bloqué…)
+# Un mot-clé sans valeur pour la compétence reste visible avec un « ? » (ex. {soin?}) : faute à corriger.
 
 Defaut:
   passif:
@@ -14,22 +28,22 @@ Defaut:
     description: Talent propre au personnage (pas encore actif).
   kiblast:
     nom: Ki Blast
-    description: Tire une boule d'énergie droit devant. Garde la touche pour enchaîner.
+    description: Tire une boule d'énergie droit devant pour {cout}. Inflige {degats} {source}. Pause de {pause} s.
   transfo:
     nom: Transformation
-    description: Passe à la forme suivante. Le Ki baisse tant qu'elle dure ; Espace pour revenir.
+    description: Passe à la forme suivante pour {cout}. Espace pour revenir.
   fusion:
     nom: Fusion
-    description: Fusionne avec son partenaire pour un temps limité.
+    description: Fusionne avec son partenaire pendant {duree} pour {cout}.
   rayon:
     nom: Rayon
-    description: Rayon tenu tant que la touche est enfoncée.
+    description: Rayon tenu tant que la touche est enfoncée, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Pause de {pause} s.
   charge:
     nom: Technique chargée
-    description: Garde la touche pour charger, relâche pour lancer.
+    description: Garde la touche pour charger, relâche pour lancer. Coûte {cout}, inflige {degats} {source}. Pause de {pause} s.
   vol:
     nom: Vol
-    description: Décolle ou atterrit. En vol, passe au-dessus de tout mais ne peut pas attaquer.
+    description: Décolle ou atterrit. En vol, passe au-dessus de tout mais ne peut pas attaquer. {effet}.
 
 Goku:
   passif:
@@ -37,69 +51,69 @@ Goku:
     description: Plus fort face à plusieurs ennemis (pas encore actif).
   rayon:
     nom: Kamehameha
-    description: Rayon tenu tant que E est enfoncée. Casse les obstacles et continue.
+    description: Rayon tenu tant que E est enfoncée, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Casse les obstacles. Pause de {pause} s.
   charge:
     nom: Genkidama
-    description: Garde R pour former la boule et viser, relâche pour la lancer sur la zone.
+    description: Garde R pour former la boule et viser, relâche pour la lancer. Coûte {cout}, inflige {degats} {source} sur {zone}. Pause de {pause} s.
   transfo:
     nom: Super Saiyan
-    description: Passe à la forme suivante (SSJ, SSJ3, SSJ4). Le Ki baisse tant qu'elle dure.
+    description: Passe à la forme suivante (SSJ, SSJ3, SSJ4) pour {cout}. Espace pour revenir.
   fusion:
     nom: Fusion Gogeta
-    description: Danse de fusion avec Vegeta : devient Gogeta pour un temps limité.
+    description: Danse de fusion avec Vegeta pour {cout} : devient Gogeta pendant {duree}.
 
 Vegeta:
   rayon:
     nom: Final Flash
-    description: Rayon puissant tenu tant que E est enfoncée.
+    description: Rayon puissant tenu tant que E est enfoncée, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Pause de {pause} s.
   charge:
     nom: Big Bang
-    description: Garde R pour charger la boule, relâche pour la lancer. Plus elle est chargée, plus elle est large.
+    description: Garde R pour charger la boule, relâche pour la lancer. Coûte {cout}, inflige {degats} {source} sur {zone}. Pause de {pause} s.
   fusion:
     nom: Fusion Gogeta
-    description: Danse de fusion avec Goku : devient Gogeta pour un temps limité.
+    description: Danse de fusion avec Goku pour {cout} : devient Gogeta pendant {duree}.
 
 Piccolo:
   kiblast:
-    description: Tire une boule d'énergie droit devant. Payé en PV.
+    description: Tire une boule d'énergie droit devant pour {cout}. Inflige {degats} {source}. Pause de {pause} s.
   rayon:
     nom: Toupie
-    description: Tourne sur lui-même et frappe les cases autour. Rend une part des dégâts en PV.
+    description: Tourne sur lui-même pour {cout} et frappe {zone} : {degats} {source}. Rend {soin}. Pause de {pause} s.
   charge:
     nom: Makankosappo
-    description: Rayon perçant qui traverse les ennemis. Payé en PV.
+    description: Rayon perçant qui traverse les ennemis, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Pause de {pause} s.
   transfo:
     nom: Sans poids
-    description: Retire ses vêtements lestés. Coûte des PV, puis dure jusqu'à Espace.
+    description: Retire ses vêtements lestés pour {cout}, puis dure jusqu'à Espace.
 
 Gohan:
   rayon:
     nom: Kamehameha
   charge:
     nom: Masenko
-    description: Garde R pour viser, relâche pour lancer. Soigne Gohan et ses alliés proches.
+    description: Garde R pour viser, relâche pour lancer. Coûte {cout}, inflige {degats} {source} sur {zone} et soigne Gohan et ses alliés proches de {soin}. Pause de {pause} s.
 
 GohanAdo:
   rayon:
     nom: Kamehameha
   charge:
     nom: Masenko
-    description: Garde R pour viser, relâche pour lancer. Soigne Gohan et ses alliés proches.
+    description: Garde R pour viser, relâche pour lancer. Coûte {cout}, inflige {degats} {source} sur {zone} et soigne Gohan et ses alliés proches de {soin}. Pause de {pause} s.
 
 GohanUlt:
   rayon:
     nom: Kamehameha
   charge:
     nom: Masenko
-    description: Garde R pour viser, relâche pour lancer. Soigne Gohan et ses alliés proches.
+    description: Garde R pour viser, relâche pour lancer. Coûte {cout}, inflige {degats} {source} sur {zone} et soigne Gohan et ses alliés proches de {soin}. Pause de {pause} s.
 
 Trunks:
   rayon:
     nom: Épée
-    description: Coup d'épée devant lui. Fait saigner ; un critique frappe 3 cases.
+    description: Coup d'épée devant lui : {degats} {source}, critique {critique_mult} à {critique} sur 3 cases. Fait saigner : {tic} x {tics}. Pause de {pause} s.
   charge:
     nom: Burning Blast
-    description: Tire une boule de feu qui brûle la cible.
+    description: Tire une boule de feu pour {cout}. Inflige {degats} {source} puis brûle : {tic} x {tics}. Pause de {pause} s.
 
 TrunksChild:
   rayon:
@@ -107,38 +121,38 @@ TrunksChild:
     description: Pas de technique sur cette touche.
   charge:
     nom: Burning Blast
-    description: Tire une boule de feu qui brûle la cible.
+    description: Tire une boule de feu pour {cout}. Inflige {degats} {source} puis brûle : {tic} x {tics}. Pause de {pause} s.
 
 Vegeto:
   rayon:
     nom: Toupie et lame
-    description: Tourne sur lui-même avec sa lame d'énergie et frappe les 8 cases autour.
+    description: Tourne sur lui-même avec sa lame d'énergie pour {cout} et frappe {zone} : {degats} {source}. Pause de {pause} s.
   charge:
     nom: Banshee
-    description: Rayon tenu tant que R est enfoncée, arrêté par le premier ennemi.
+    description: Rayon tenu tant que R est enfoncée, arrêté par le premier ennemi, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Pause de {pause} s.
 
 Gogeta:
   rayon:
     nom: Big Bang Kamehameha
-    description: Rayon tenu tant que E est enfoncée.
+    description: Rayon tenu tant que E est enfoncée, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Pause de {pause} s.
   charge:
     nom: Poing du dragon
-    description: Lance un dragon d'énergie qui mord la première cible sur sa route, puis revient.
+    description: Lance un dragon d'énergie pour {cout}, qui mord la première cible sur sa route : {degats} {source}. Pause de {pause} s.
 
 Gotenks:
   rayon:
     nom: Volleyball
-    description: Tire une boule qui enferme l'ennemi dans un ballon quelques secondes.
+    description: Tire une boule pour {cout} : {degats} {source}. {effet}. Pause de {pause} s.
   charge:
     nom: Fantôme kamikaze
-    description: Gotenks devient un fantôme qui vole sans attaquer. Espace pour reprendre sa forme.
+    description: Gotenks devient un fantôme pour {cout} : {effet}. Espace pour reprendre sa forme.
 
 Goten:
   rayon:
     nom: Kamehameha
   charge:
     nom: Poing étourdissant
-    description: Coup de poing qui étourdit la cible quelques secondes.
+    description: Coup de poing pour {cout} : {degats} {source}, critique {critique_mult} à {critique}. {effet}. Pause de {pause} s.
   fusion:
     nom: Fusion Gotenks
-    description: Danse de fusion avec Trunks enfant : devient Gotenks pour un temps limité.
+    description: Danse de fusion avec Trunks enfant pour {cout} : devient Gotenks pendant {duree}.

@@ -27,6 +27,8 @@ namespace DBZ.Combat
                 amount *= isBasicMelee ? DBZ.Player.PlayerStats.MeleeDamageMultiplier : DBZ.Player.PlayerStats.SkillDamageMultiplier;
             target.TakeDamage(amount, isCritical);
             RegisterFight();
+            // Ennemi mis K.O. par le joueur (punching-ball compris) : XP
+            if (target.IsDead && !target.CompareTag("Player")) DBZ.Player.PlayerLevel.AddXp(DBZ.Player.PlayerLevel.XpPerKill);
         }
 
         // Domain Reload désactivé : sans cette remise à zéro, l'heure d'un ancien lancement du mode Play resterait

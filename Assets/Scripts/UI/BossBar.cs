@@ -69,7 +69,7 @@ namespace DBZ.UI
         private const int RageMarginTop = 9;
         private const int RageMargin = 4;
 
-        // Hauteur de toutes les barres affichées (0 = aucune), lue par le chrono de fusion pour se placer dessous
+        // Hauteur de toutes les barres affichées (0 = aucune)
         public static float VisibleHeight { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -140,7 +140,9 @@ namespace DBZ.UI
                 if (boss != null && FindSlot(boss) == null)
                     slots.Add(CreateSlot(boss));
 
-            int y = 0;
+            // Sous l'horloge et le chrono de fusion (en haut à droite)
+            int top = Mathf.RoundToInt(ClockPanel.ReservedHeight + FusionTimer.ReservedHeight);
+            int y = top;
             for (int i = 0; i < slots.Count; i++)
             {
                 Slot slot = slots[i];
@@ -154,7 +156,7 @@ namespace DBZ.UI
                 slot.root.anchoredPosition = new Vector2(ShakeOffset(slot), -y);
                 y += slot.height + barSpacing;
             }
-            VisibleHeight = slots.Count > 0 ? y - barSpacing : 0f;
+            VisibleHeight = slots.Count > 0 ? y - top - barSpacing : 0f;
         }
 
         private Slot FindSlot(Boss boss)

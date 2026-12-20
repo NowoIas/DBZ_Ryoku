@@ -43,9 +43,9 @@ namespace DBZ.UI
         [SerializeField] private RectTransform healthText;
         [SerializeField] private RectTransform kiText;
         [SerializeField] private RectTransform xpText;
-        [Tooltip("XP en attendant le système d'XP")]
-        [SerializeField] private int xpCurrent = 0;
-        [SerializeField] private int xpMax = 100;
+        [Tooltip("Niveau après « NIVEAU : » (gravé dans l'image) : bord droit, haut du texte ; couleur du texte gravé")]
+        [SerializeField] private RectTransform levelText;
+        [SerializeField] private Color levelColor = new Color32(251, 242, 206, 255);
 
         private Health playerHealth;
         private PlayerKi playerKi;
@@ -115,8 +115,10 @@ namespace DBZ.UI
                 SetFill(kiFill, playerKi.Current / playerKi.Max);   // jauge de la forme en cours
                 SetText(kiText, $"{Mathf.CeilToInt(playerKi.Current)}/{Mathf.CeilToInt(playerKi.Max)}");
             }
-            SetFill(xpFill, xpMax > 0 ? (float)xpCurrent / xpMax : 0f);
-            SetText(xpText, $"{xpCurrent}/{xpMax}");
+            // XP du niveau en cours (PlayerLevel) ; niveau max : barre pleine
+            SetFill(xpFill, XpBarAnimation.Fill);   // remplissage animé, comme le HUD
+            SetText(xpText, DBZ.Player.PlayerLevel.IsMax ? "MAX" : $"{DBZ.Player.PlayerLevel.Xp}/{DBZ.Player.PlayerLevel.XpNeeded}");
+            SetText(levelText, DBZ.Player.PlayerLevel.Level.ToString(), levelColor);
         }
 
         // Remplissage au pixel entier (au moins 1 px tant qu'il reste quelque chose)
@@ -130,7 +132,9 @@ namespace DBZ.UI
         }
 
         // Texte aligné à droite sur le repère, une image par caractère (police font1)
-        private void SetText(RectTransform anchor, string text)
+        private void SetText(RectTransform anchor, string text) => SetText(anchor, text, textColor);
+
+        private void SetText(RectTransform anchor, string text, Color color)
         {
             if (anchor == null || font == null) return;
             if (shownTexts.TryGetValue(anchor, out var shown) && shown == text) return;
@@ -151,7 +155,7 @@ namespace DBZ.UI
                 if (sprite == null) continue;
                 x -= sprite.rect.width;
                 image.sprite = sprite;
-                image.color = textColor;
+                image.color = color;
                 image.rectTransform.sizeDelta = sprite.rect.size;
                 image.rectTransform.anchoredPosition = new Vector2(x, 0f);
             }

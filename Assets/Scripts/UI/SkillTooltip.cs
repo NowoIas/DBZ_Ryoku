@@ -5,14 +5,13 @@ using UIImage = UnityEngine.UI.Image;
 
 namespace DBZ.UI
 {
-    // Info-bulle d'une compétence du HUD (survol de sa case) : nom + touche, description (competences.yaml),
-    // puis coût, pause et dégâts calculés sur les vrais réglages du personnage et de sa forme, avec le détail
-    // (base, points de Ki dont ceux des objets, critique). Cadre 9-slice au-dessus de la case, gardé dans l'écran.
+    // Info-bulle d'une compétence du HUD (survol de sa case) : nom + touche, puis la description de competences.yaml
+    // où les mots-clés {cout}, {pause}, {degats}, {source}… sont remplacés par les valeurs calculées sur les vrais
+    // réglages du personnage et de sa forme. Cadre 9-slice au-dessus de la case, gardé dans l'écran.
     public class SkillTooltip : MonoBehaviour
     {
         private const int Width = 160;
         private const int Padding = 5;
-        private const int Indent = 6;
         private const int SectionGap = 3;
         private const float RefreshInterval = 0.25f;
 
@@ -36,6 +35,7 @@ namespace DBZ.UI
             public Color leftColor, rightColor;
             public int indent;
             public int gapBefore;
+            public List<(string text, Color color)> runs;   // texte en couleurs mêlées (description)
         }
 
         private RectTransform rect;
@@ -114,60 +114,195 @@ namespace DBZ.UI
             string name = SkillTexts.Get(character, slotKey, "nom");
             if (name.Length == 0) name = slotKey.ToUpperInvariant();
             Add(name, titleColor, string.IsNullOrEmpty(keyLabel) ? "" : $"[{keyLabel}]", labelColor);
-            string description = SkillTexts.Get(character, slotKey, "description");
-            if (description.Length > 0)
-                foreach (var line in PixelText.WrapToWidth(description, font, Width - Padding * 2))
-                    Add(line, textColor);
 
             var d = player.GetSkillDetails(slot);
-            int gap = SectionGap;
             if (!d.exists)
             {
                 if (slot != SkillSlot.Passive && slot != SkillSlot.Extra)
-                    Add(slot == SkillSlot.Transform ? "FORME MAXIMALE" : "INDISPONIBLE", labelColor, gap: gap);
+                    Add(slot == SkillSlot.Transform ? "FORME MAXIMALE" : "INDISPONIBLE", labelColor, gap: SectionGap);
                 return;
             }
-            bool paidSkill = slot == SkillSlot.KiBlast || slot == SkillSlot.Beam || slot == SkillSlot.Charged
-                             || slot == SkillSlot.Transform || slot == SkillSlot.Fusion;
-            if (d.cost.Length > 0 || paidSkill)
-            {
-                Add("COUT", labelColor, d.cost.Length > 0 ? d.cost : "GRATUIT", valueColor, gap: gap);
-                gap = 0;
-            }
-            if (d.cooldown > 0f) { Add("PAUSE", labelColor, $"{N(d.cooldown)} S", valueColor, gap: gap); gap = 0; }
-            if (d.duration.Length > 0) { Add("DUREE", labelColor, d.duration, valueColor, gap: gap); gap = 0; }
-
-            float mult = PlayerStats.SkillDamageMultiplier;
-            if (d.damage > 0f)
-            {
-                float total = d.damage * mult;
-                Add("DEGATS", labelColor, d.hitInterval > 0f ? $"{N(total)} / {N(d.hitInterval)} S" : N(total), damageColor, gap: SectionGap);
-                if (d.hitInterval > 0f) Add("PAR SECONDE", labelColor, N(total / d.hitInterval), damageColor, Indent);
-                if (d.area.Length > 0) Add("ZONE", labelColor, d.area, valueColor, Indent);
-                Add("BASE", labelColor, N(d.damage), valueColor, Indent);
-                AddKiBonus(mult);
-                if (d.canCrit)
-                    Add("CRITIQUE", labelColor, $"X{N(d.critMultiplier)} ({N(d.critChance * 100f)} %)", valueColor, Indent);
-            }
-            if (d.dotTicks > 0)
-            {
-                Add(d.dotLabel, labelColor, $"{N(d.dotDamage * mult)} X {d.dotTicks}", damageColor, gap: d.damage > 0f ? 0 : SectionGap);
-                if (d.damage <= 0f) AddKiBonus(mult);
-            }
-            if (d.heal.Length > 0) Add("SOIN", labelColor, d.heal, bonusColor);
-            if (d.extra.Length > 0)
-                foreach (var line in PixelText.WrapToWidth(d.extra, font, Width - Padding * 2))
-                    Add(line, textColor);
+            string description = SkillTexts.Get(character, slotKey, "description");
+            if (description.Length > 0) AddRichText(Fill(description, d));
         }
 
-        // Bonus des points de Ki (PlayerStats.SkillDamageMultiplier), dont ceux des objets portés
-        private void AddKiBonus(float mult)
+        // Remplace les mots-clés {…} de la description par les vraies valeurs (en couleur).
+        // Mot-clé inconnu ou sans valeur pour cette compétence : laissé visible « {nom?} » pour repérer la faute.
+        private List<(char ch, Color color)> Fill(string text, SkillDetails d)
         {
-            int points = PlayerStats.GetTotal(PlayerStats.Ki);
-            if (points <= 0) return;
-            Add($"KI {points} PTS", labelColor, $"+{N((mult - 1f) * 100f)} %", bonusColor, Indent);
-            int items = Mathf.Min(PlayerStats.ItemBonus(PlayerStats.Ki), points);
-            if (items > 0) Add("DONT OBJETS", labelColor, $"+{items} PTS", bonusColor, Indent * 2);
+            var output = new List<(char, Color)>();
+            int i = 0;
+            while (i < text.Length)
+            {
+                int close = text[i] == '{' ? text.IndexOf('}', i) : -1;
+                if (close < 0)
+                {
+                    output.Add((text[i], textColor));
+                    i++;
+                    continue;
+                }
+                string key = text.Substring(i + 1, close - i - 1).Trim().ToLowerInvariant();
+                if (!AppendValue(key, d, output)) AppendPlain("{" + key + "?}", labelColor, output);
+                i = close + 1;
+            }
+            return output;
+        }
+
+        private bool AppendValue(string key, SkillDetails d, List<(char, Color)> output)
+        {
+            float mult = PlayerStats.SkillDamageMultiplier;
+            switch (key)
+            {
+                case "cout":
+                    AppendPlain(d.cost.Length > 0 ? d.cost : "0", damageColor, output);
+                    return true;
+                case "pause":
+                    if (d.cooldown <= 0f) return false;
+                    AppendPlain(N(d.cooldown), damageColor, output);
+                    return true;
+                case "duree":
+                    if (d.duration.Length == 0) return false;
+                    AppendPlain(d.duration, damageColor, output);
+                    return true;
+                case "degats":
+                    if (d.damage <= 0f) return false;
+                    AppendPlain(N(d.damage * mult), damageColor, output);
+                    return true;
+                case "intervalle":
+                    if (d.hitInterval <= 0f) return false;
+                    AppendPlain(N(d.hitInterval), damageColor, output);
+                    return true;
+                case "degats_seconde":
+                    if (d.damage <= 0f || d.hitInterval <= 0f) return false;
+                    AppendPlain(N(d.damage * mult / d.hitInterval), damageColor, output);
+                    return true;
+                case "source":
+                    if (d.damage > 0f) AppendSource(d.damage, output);
+                    else if (d.dotTicks > 0) AppendSource(d.dotDamage, output);
+                    else return false;
+                    return true;
+                case "zone":
+                    if (d.area.Length == 0) return false;
+                    AppendPlain(d.area, damageColor, output);
+                    return true;
+                case "soin":
+                    if (d.heal.Length == 0) return false;
+                    AppendPlain(d.heal, bonusColor, output);
+                    return true;
+                case "critique":
+                    if (!d.canCrit) return false;
+                    AppendPlain(N(d.critChance * 100f) + " %", damageColor, output);
+                    return true;
+                case "critique_mult":
+                    if (!d.canCrit) return false;
+                    AppendPlain("X" + N(d.critMultiplier), damageColor, output);
+                    return true;
+                case "tic":
+                    if (d.dotTicks <= 0) return false;
+                    AppendPlain(N(d.dotDamage * mult), damageColor, output);
+                    return true;
+                case "tics":
+                    if (d.dotTicks <= 0) return false;
+                    AppendPlain(d.dotTicks.ToString(), damageColor, output);
+                    return true;
+                case "effet":
+                    if (d.extra.Length == 0) return false;
+                    AppendPlain(d.extra, damageColor, output);
+                    return true;
+            }
+            return false;
+        }
+
+        // « (10 base + 1.5 stats + 0.5 objets) » : bonus des points de Ki partagé entre les points du joueur
+        // et ceux des objets portés (effet linéaire : chaque point compte pareil)
+        private void AppendSource(float baseDamage, List<(char, Color)> output)
+        {
+            int total = PlayerStats.GetTotal(PlayerStats.Ki);
+            int items = Mathf.Clamp(total - PlayerStats.GetEffective(PlayerStats.Ki), 0, total);
+            float perPoint = baseDamage * PlayerStats.SkillDamagePerPoint;
+            AppendPlain("(", textColor, output);
+            AppendPlain(N(baseDamage), damageColor, output);
+            AppendPlain(" base", textColor, output);
+            if (total - items > 0)
+            {
+                AppendPlain(" + ", textColor, output);
+                AppendPlain(N(perPoint * (total - items)), bonusColor, output);
+                AppendPlain(" stats", textColor, output);
+            }
+            if (items > 0)
+            {
+                AppendPlain(" + ", textColor, output);
+                AppendPlain(N(perPoint * items), bonusColor, output);
+                AppendPlain(" objets", textColor, output);
+            }
+            AppendPlain(")", textColor, output);
+        }
+
+        private static void AppendPlain(string text, Color color, List<(char, Color)> output)
+        {
+            foreach (char ch in text) output.Add((ch, color));
+        }
+
+        // Texte en couleurs mêlées, coupé aux espaces selon la largeur en pixels : une ligne = des morceaux
+        private void AddRichText(List<(char ch, Color color)> chars)
+        {
+            int maxWidth = Width - Padding * 2;
+            int spaceWidth = font != null ? font.AdvanceOf(' ') : 4;
+            var words = new List<List<(char ch, Color color)>>();
+            var word = new List<(char ch, Color color)>();
+            foreach (var c in chars)
+            {
+                if (c.ch == ' ' || c.ch == '\n')
+                {
+                    if (word.Count > 0) words.Add(word);
+                    word = new List<(char ch, Color color)>();
+                }
+                else word.Add(c);
+            }
+            if (word.Count > 0) words.Add(word);
+
+            var line = new List<(char ch, Color color)>();
+            int lineWidth = 0;
+            bool first = true;
+            foreach (var w in words)
+            {
+                int width = 0;
+                foreach (var c in w) width += font != null ? font.AdvanceOf(c.ch) : 4;
+                if (line.Count > 0 && lineWidth + spaceWidth + width > maxWidth)
+                {
+                    AddRuns(line, first ? SectionGap : 0);
+                    first = false;
+                    line = new List<(char ch, Color color)>();
+                    lineWidth = 0;
+                }
+                if (line.Count > 0)
+                {
+                    line.Add((' ', line[line.Count - 1].color));
+                    lineWidth += spaceWidth;
+                }
+                line.AddRange(w);
+                lineWidth += width;
+            }
+            if (line.Count > 0) AddRuns(line, first ? SectionGap : 0);
+        }
+
+        private void AddRuns(List<(char ch, Color color)> line, int gap)
+        {
+            var runs = new List<(string text, Color color)>();
+            var current = new System.Text.StringBuilder();
+            Color color = line[0].color;
+            foreach (var c in line)
+            {
+                if (c.color != color && c.ch != ' ')
+                {
+                    runs.Add((current.ToString(), color));
+                    current.Clear();
+                    color = c.color;
+                }
+                current.Append(c.ch);
+            }
+            runs.Add((current.ToString(), color));
+            rows.Add(new Row { runs = runs, gapBefore = gap });
         }
 
         private void Add(string left, Color leftColor, string right = "", Color rightColor = default, int indent = 0, int gap = 0)
@@ -188,6 +323,17 @@ namespace DBZ.UI
             foreach (var row in rows)
             {
                 y += row.gapBefore;
+                if (row.runs != null)
+                {
+                    int x = 0;
+                    foreach (var run in row.runs)
+                    {
+                        CreateText(run.text, run.color, x, y, PixelText.Align.Left);
+                        if (font != null) foreach (char ch in run.text) x += font.AdvanceOf(ch);
+                    }
+                    y += lineHeight;
+                    continue;
+                }
                 CreateText(row.left, row.leftColor, row.indent, y, PixelText.Align.Left);
                 if (!string.IsNullOrEmpty(row.right)) CreateText(row.right, row.rightColor, 0, y, PixelText.Align.Right);
                 y += lineHeight;

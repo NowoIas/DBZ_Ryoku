@@ -21,6 +21,8 @@ namespace DBZ.UI
         [SerializeField] private float trailDrainSpeed = 1f;
         // Jauge bleue (forme normale)
         [SerializeField] private Image kiFill;
+        [Tooltip("Barre d'XP (3e barre du cadre, xp_fill) : progression dans le niveau, pleine au niveau max")]
+        [SerializeField] private Image xpFill;
         // Une jauge par palier de transformation, dans l'ordre (jaune = SSJ, orange = SSJ3...),
         // affichée par-dessus la bleue ; seule celle du palier actuel est visible
         [SerializeField] private Image[] transformedKiFills;
@@ -58,6 +60,7 @@ namespace DBZ.UI
             // Chaque jauge affiche le Ki de sa forme : la bleue reste figée pendant une transformation
             bool noKi = playerController != null && playerController.PaysWithHealth;
             kiFill.fillAmount = noKi ? 0f : playerKi.GetStageKi(0) / playerKi.Max;
+            if (xpFill != null) xpFill.fillAmount = XpBarAnimation.Fill;   // remplissage animé
 
             var form = playerKi.CurrentForm;
             if (form == PlayerKi.Form.Transforming && previousForm != PlayerKi.Form.Transforming)

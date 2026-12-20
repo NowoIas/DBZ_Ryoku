@@ -129,6 +129,11 @@ namespace DBZ.UI
                 valueZones[s] = zone.rectTransform;
                 var zoneButton = zone.gameObject.AddComponent<MenuButton>();
                 zoneButton.Clicked += () => BeginTyping(stat);
+                // Zone invisible sur la barre (2 px de marge en haut et en bas) : clic ou glissé = valeur à cet endroit
+                var barZone = CreateImage($"BarZone{s}", new Vector2(BarX - 2, -(top + BarTop - 2)), new Vector2(SegmentCount * SegmentPixels + 4, SegmentRows + 4), null);
+                barZone.color = Color.clear;
+                barZone.raycastTarget = true;
+                barZone.gameObject.AddComponent<StatBarZone>().Pointed += local => SetFromBar(stat, local);
                 minusButtons[s] = CreateButton($"Minus{s}", new Vector2(MinusX, -(top + ButtonsTop)), minusSprite, minusOffSprite, minusHoverSprite);
                 minusButtons[s].Clicked += () => Change(stat, -1);
                 plusButtons[s] = CreateButton($"Plus{s}", new Vector2(PlusX, -(top + ButtonsTop)), plusSprite, plusOffSprite, plusHoverSprite);
@@ -193,6 +198,35 @@ namespace DBZ.UI
             if (delta > 0 && (Remaining <= 0 || value > PlayerStats.MaxSpentPerStat)) return;
             if (delta < 0 && value < Base(stat)) return;
             shown[stat] = value;
+            Refresh();
+        }
+
+        // Souris sur la barre : segment visé (colonne) et rangée (1 rangée = 1 point, remplie de bas en haut),
+        // dans la tranche affichée ; mis en attente comme « + », entre les points validés et les points restants
+        private void SetFromBar(int stat, Vector2 local)
+        {
+            if (typingStat >= 0) StopTyping();
+            int x = Mathf.FloorToInt(local.x) - 2;
+            int y = Mathf.FloorToInt(local.y) - 2;
+            int units;
+            if (x < 0) units = 0;
+            else
+            {
+                int column = Mathf.Clamp(x / SegmentPixels, 0, SegmentCount - 1);
+                int rowFromTop = Mathf.Clamp(y, 0, SegmentRows - 1);
+                units = column * SegmentRows + (SegmentRows - rowFromTop);
+            }
+            int effective = PlayerStats.Effective(shown[stat]);
+            int total = PlayerStats.WithItems(stat, effective);
+            int tier = Mathf.Clamp((total - 1) / PlayerStats.TierSize, 0, PlayerStats.TierCount - 1);
+            int fromItems = total - effective;
+            int wanted = Mathf.Clamp(tier * PlayerStats.TierSize + units - fromItems, 0, PlayerStats.MaxEffective);
+            int spent = PlayerStats.SpentFor(wanted);
+            int most = shown[stat] + Remaining;
+            if (spent > most) spent = PlayerStats.SpentFor(PlayerStats.Effective(most));   // pas de demi-point perdu
+            spent = Mathf.Clamp(spent, Base(stat), PlayerStats.MaxSpentPerStat);
+            if (spent == shown[stat]) return;
+            shown[stat] = spent;
             Refresh();
         }
 

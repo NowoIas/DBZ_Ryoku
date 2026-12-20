@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using DBZ.Social;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UIImage = UnityEngine.UI.Image;
 
 namespace DBZ.UI
 {
-    // Contenu de l'onglet SOCIAL (maquette Claude validée le 2026-12-18) : « EN LIGNE n/total », puis une ligne
+    // Contenu de l'onglet SOCIAL (maquette Claude validée le 2026-12-18) : barre de recherche + « EN LIGNE n/total » à droite, puis une ligne
     // par ami (portrait = tête d'un perso, nom, état coloré EN LIGNE / INACTIF / HORS LIGNE, niveau), hors ligne grisés et en bas de la liste.
     // Clic sur une ligne = la sélectionner (cadre or + barre or) ; la ligne sélectionnée a un bouton RETIRER.
     // « + AJOUTER » ne fait rien pour l'instant (choix util.). Liste qui défile (molette ou poignée) au-delà de 6 amis.
@@ -29,6 +30,14 @@ namespace DBZ.UI
         [SerializeField] private Sprite removeHoverSprite;
         [SerializeField] private Sprite addSprite;
         [SerializeField] private Sprite addHoverSprite;
+        [SerializeField] private Sprite messageSprite;
+        [SerializeField] private Sprite messageHoverSprite;
+        [Tooltip("Fenêtre de confirmation de RETIRER : cadre 9-slice et boutons OUI / NON")]
+        [SerializeField] private Sprite dialogSprite;
+        [SerializeField] private Sprite yesSprite;
+        [SerializeField] private Sprite yesHoverSprite;
+        [SerializeField] private Sprite noSprite;
+        [SerializeField] private Sprite noHoverSprite;
 
         [Header("Couleurs")]
         [SerializeField] private Color goldColor = new Color32(247, 192, 45, 255);
@@ -44,6 +53,16 @@ namespace DBZ.UI
         private const int AddX = 13, AddY = 212;
         private const int LevelRight = 258, RemoveWidth = 51, RemoveHeight = 12;
 
+        // Barre de recherche (à gauche de l'en-tête) : clic = saisie, filtre les amis par nom
+        private const int SearchX = 13, SearchY = 25, SearchWidth = 150, SearchHeight = 13, HeaderRight = 278;
+        private PixelText searchText;
+        private UIImage searchCursor;
+        private string search = "";
+        private bool searching;
+        // Confirmation de RETIRER
+        private GameObject dialog;
+        private PixelText dialogText;
+        private FriendList.Friend pendingRemove;
         private PixelText headerLabel;
         private PixelText headerCount;
         private RectTransform content;
@@ -57,9 +76,18 @@ namespace DBZ.UI
 
         private void Awake()
         {
-            headerLabel = CreateText(transform, "OnlineLabel", HeaderX, HeaderY, 60, PixelText.Align.Left);
+            // « EN LIGNE n/total » calé à droite ; la barre de recherche prend sa place à gauche
+            headerLabel = CreateText(transform, "OnlineLabel", 0, HeaderY, 60, PixelText.Align.Left);
             headerLabel.SetText("EN LIGNE", greyColor);
-            headerCount = CreateText(transform, "OnlineCount", HeaderX + TextWidth("EN LIGNE") + 4, HeaderY, 40, PixelText.Align.Left);
+            headerCount = CreateText(transform, "OnlineCount", 0, HeaderY, 40, PixelText.Align.Left);
+            var searchBack = CreateImage(transform, "Search", SearchX, SearchY, SearchWidth, SearchHeight, rowSprite);
+            searchBack.type = UIImage.Type.Sliced;
+            searchBack.raycastTarget = true;
+            searchBack.gameObject.AddComponent<MenuButton>().Clicked += BeginSearch;
+            searchText = CreateText(searchBack.transform, "Text", 4, 3, SearchWidth - 8, PixelText.Align.Left);
+            searchCursor = CreateImage(searchBack.transform, "Cursor", 4, 3, 1, 7, null);
+            searchCursor.color = creamColor;
+            ShowSearch();
 
             // Zone de la liste : masque + fond transparent qui reçoit la molette
             var viewport = CreateImage(transform, "FriendList", ListX, ListTop, ListWidth, ListHeight, null);
@@ -91,7 +119,121 @@ namespace DBZ.UI
             Rebuild();
         }
 
-        private void OnDisable() => FriendList.Changed -= Rebuild;
+        private void OnDisable()
+        {
+            FriendList.Changed -= Rebuild;
+            StopSearch();
+            CloseDialog();
+        }
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return;
+            if (dialog != null && dialog.activeSelf)
+            {
+                if (keyboard.escapeKey.wasPressedThisFrame) CloseDialog();
+                else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) ConfirmRemove();
+                return;
+            }
+            if (!searching) return;
+            if (keyboard.escapeKey.wasPressedThisFrame)
+            {
+                search = "";
+                StopSearch();
+                Rebuild();
+            }
+            else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) StopSearch();
+            else if (keyboard.backspaceKey.wasPressedThisFrame && search.Length > 0)
+            {
+                search = search.Substring(0, search.Length - 1);
+                Rebuild();
+            }
+            if (searching) searchCursor.enabled = Mathf.Repeat(Time.unscaledTime, 1f) < 0.5f;
+        }
+
+        // Recherche : touches de Goku et du menu bloquées pendant la frappe (TextEntry), texte lu selon le clavier
+        private void BeginSearch()
+        {
+            if (searching || TextEntry.BlocksKeys) return;
+            searching = true;
+            TextEntry.Begin();
+            if (Keyboard.current != null) Keyboard.current.onTextInput += OnSearchInput;
+            ShowSearch();
+        }
+
+        private void StopSearch()
+        {
+            if (!searching) return;
+            searching = false;
+            TextEntry.End();
+            if (Keyboard.current != null) Keyboard.current.onTextInput -= OnSearchInput;
+            ShowSearch();
+        }
+
+        private void OnSearchInput(char ch)
+        {
+            if (!searching || char.IsControl(ch) || search.Length >= 16) return;
+            search += ch;
+            Rebuild();
+        }
+
+        private void ShowSearch()
+        {
+            bool empty = search.Length == 0;
+            searchText.SetText(empty && !searching ? "RECHERCHER..." : search.ToUpperInvariant(), empty && !searching ? dimColor : creamColor);
+            ((RectTransform)searchCursor.transform).anchoredPosition = new Vector2(4 + (empty ? 0 : TextWidth(search.ToUpperInvariant()) + 1), -3);
+            searchCursor.enabled = searching;
+        }
+
+        // RETIRER : fenêtre « Retirer X de tes amis ? » OUI / NON au milieu de l'onglet ; Échap ou NON annulent
+        private void AskRemove(FriendList.Friend friend)
+        {
+            pendingRemove = friend;
+            if (dialog == null) BuildDialog();
+            dialogText.SetText($"RETIRER {friend.name}", creamColor);
+            dialog.SetActive(true);
+            dialog.transform.SetAsLastSibling();
+        }
+
+        private void ConfirmRemove()
+        {
+            var friend = pendingRemove;
+            CloseDialog();
+            if (friend != null) Remove(friend);
+        }
+
+        private void CloseDialog()
+        {
+            pendingRemove = null;
+            if (dialog != null) dialog.SetActive(false);
+        }
+
+        private void BuildDialog()
+        {
+            // Voile transparent sur tout l'onglet : rien d'autre ne répond tant que la fenêtre est ouverte
+            var blocker = CreateImage(transform, "RemoveDialog", 0, 0, 299, 245, null);
+            blocker.color = new Color(0f, 0f, 0f, 0.35f);
+            blocker.raycastTarget = true;
+            dialog = blocker.gameObject;
+            const int W = 150, H = 50;
+            int x = (299 - W) / 2, y = 90;
+            var box = CreateImage(dialog.transform, "Box", x, y, W, H, dialogSprite);
+            box.type = UIImage.Type.Sliced;
+            CreateImage(box.transform, "Inside", 2, 2, W - 4, H - 4, null).color = new Color32(16, 12, 10, 240);
+            dialogText = CreateText(box.transform, "Question", 0, 10, W, PixelText.Align.Center);
+            CreateText(box.transform, "Question2", 0, 19, W, PixelText.Align.Center).SetText("DE TES AMIS ?", greyColor);
+            var yes = CreateImage(box.transform, "Yes", W / 2 - 40, 32, 36, 12, yesSprite);
+            yes.raycastTarget = true;
+            var yesButton = yes.gameObject.AddComponent<MenuButton>();
+            yesButton.Setup(yesSprite, null, yesHoverSprite);
+            yesButton.Clicked += ConfirmRemove;
+            var no = CreateImage(box.transform, "No", W / 2 + 4, 32, 36, 12, noSprite);
+            no.raycastTarget = true;
+            var noButton = no.gameObject.AddComponent<MenuButton>();
+            noButton.Setup(noSprite, null, noHoverSprite);
+            noButton.Clicked += CloseDialog;
+        }
 
         private void Select(FriendList.Friend friend)
         {
@@ -108,7 +250,12 @@ namespace DBZ.UI
 
         private void Rebuild()
         {
-            headerCount.SetText($"{FriendList.OnlineCount}/{FriendList.Count}", goldColor);
+            string count = $"{FriendList.OnlineCount}/{FriendList.Count}";
+            headerCount.SetText(count, goldColor);
+            int countX = HeaderRight - TextWidth(count);
+            ((RectTransform)headerCount.transform).anchoredPosition = new Vector2(countX, -HeaderY);
+            ((RectTransform)headerLabel.transform).anchoredPosition = new Vector2(countX - 4 - TextWidth("EN LIGNE"), -HeaderY);
+            ShowSearch();
 
             for (int i = content.childCount - 1; i >= 0; i--)
             {
@@ -116,8 +263,10 @@ namespace DBZ.UI
                 child.SetActive(false);   // caché tout de suite, détruit en fin d'image
                 Destroy(child);
             }
-            var friends = FriendList.Sorted;
-            if (selected != null && !friends.Contains(selected)) selected = null;
+            var friends = new List<FriendList.Friend>();
+            foreach (var f in FriendList.Sorted)
+                if (search.Length == 0 || f.name.IndexOf(search, System.StringComparison.OrdinalIgnoreCase) >= 0) friends.Add(f);
+            if (selected != null && !friends.Contains(selected)) selected = friends.Count > 0 ? friends[0] : null;
             int y = 0;
             for (int i = 0; i < friends.Count; i++)
             {
@@ -166,7 +315,13 @@ namespace DBZ.UI
                 remove.raycastTarget = true;
                 var removeButton = remove.gameObject.AddComponent<MenuButton>();
                 removeButton.Setup(removeSprite, null, removeHoverSprite);
-                removeButton.Clicked += () => Remove(friend);
+                removeButton.Clicked += () => AskRemove(friend);
+                // MESSAGE (bleu) à gauche de RETIRER : canal Privé du chat vers cet ami
+                var message = CreateImage(r, "MessageButton", right - RemoveWidth + 1 - RemoveWidth - 3, 7, RemoveWidth, RemoveHeight, messageSprite);
+                message.raycastTarget = true;
+                var messageButton = message.gameObject.AddComponent<MenuButton>();
+                messageButton.Setup(messageSprite, null, messageHoverSprite);
+                messageButton.Clicked += () => ChatPanel.StartPrivate(friend.name);
             }
         }
 

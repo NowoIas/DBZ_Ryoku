@@ -132,6 +132,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Chat",
+                    "type": "Button",
+                    "id": "b78e3571-6372-4876-b4c1-c190a1120fa1",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Menu",
                     "type": "Button",
                     "id": "0f01555b-a706-4290-953a-cb41f5195208",
@@ -367,7 +376,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Interact",
+                    "action": "Chat",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -378,7 +387,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Interact",
+                    "action": "Chat",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

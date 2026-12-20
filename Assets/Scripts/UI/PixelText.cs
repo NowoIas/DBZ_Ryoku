@@ -128,6 +128,46 @@ namespace DBZ.UI
             return lines;
         }
 
+        // Coupe aux espaces (l'espace de la coupure disparaît, les autres sont gardés) ; un mot plus large que la ligne
+        // est coupé au caractère (saisie du chat, bulles des messages sur la carte)
+        public static List<string> WrapCut(string text, PixelFont font, int maxWidth)
+        {
+            var lines = new List<string>();
+            var line = new System.Text.StringBuilder();
+            int lineWidth = 0, lastSpace = -1;
+            foreach (char ch in text ?? "")
+            {
+                int advance = font != null ? font.AdvanceOf(ch) : 4;
+                if (lineWidth + advance > maxWidth && line.Length > 0)
+                {
+                    if (ch == ' ')
+                    {
+                        lines.Add(line.ToString());
+                        line.Clear();
+                        lineWidth = 0;
+                        lastSpace = -1;
+                        continue;
+                    }
+                    string rest = "";
+                    if (lastSpace >= 0)
+                    {
+                        rest = line.ToString(lastSpace + 1, line.Length - lastSpace - 1);
+                        line.Length = lastSpace;
+                    }
+                    lines.Add(line.ToString());
+                    line.Clear().Append(rest);
+                    lineWidth = 0;
+                    foreach (char r in rest) lineWidth += font != null ? font.AdvanceOf(r) : 4;
+                    lastSpace = -1;
+                }
+                if (ch == ' ') lastSpace = line.Length;
+                line.Append(ch);
+                lineWidth += advance;
+            }
+            lines.Add(line.ToString());
+            return lines;
+        }
+
         public static List<string> Wrap(string value, int maxChars)
         {
             var lines = new List<string>();
