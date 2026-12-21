@@ -47,14 +47,14 @@ namespace DBZ.UI
         [SerializeField] private Color greenColor = new Color32(124, 240, 90, 255);
         [SerializeField] private Color thumbColor = new Color32(225, 86, 27, 255);
 
-        private const int HeaderX = 15, HeaderY = 29;
-        private const int ListX = 13, ListTop = 44, ListWidth = 265, ListHeight = 161, RowHeight = 26, RowGap = 1;
+        private const int HeaderX = 15, HeaderY = 32;
+        private const int ListX = 13, ListTop = 49, ListWidth = 265, ListHeight = 161, RowHeight = 26, RowGap = 1;
         private const int ThumbX = 281, ThumbWidth = 5, ScrollStep = 9, MinThumb = 8;
-        private const int AddX = 13, AddY = 212;
+        private const int AddX = 13, AddY = 214;
         private const int LevelRight = 258, RemoveWidth = 51, RemoveHeight = 12;
 
         // Barre de recherche (à gauche de l'en-tête) : clic = saisie, filtre les amis par nom
-        private const int SearchX = 13, SearchY = 25, SearchWidth = 150, SearchHeight = 13, HeaderRight = 278;
+        private const int SearchX = 13, SearchY = 28, SearchWidth = 150, SearchHeight = 13, HeaderRight = 278;
         private PixelText searchText;
         private UIImage searchCursor;
         private string search = "";
