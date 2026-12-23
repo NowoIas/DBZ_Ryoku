@@ -71,6 +71,7 @@
   - Bord avant au point de contact : bout avancé dans la cible, bord de la case contre un mur, bord avant du départ si collé.
   - Rang +1 (rayon sous la cible : départ −1) ; arrière arrondi du départ gardé.
 - Bouchage du départ : le `StartFiller` est coupé à la largeur du trou (`startFillerGapPixels`, 4 px vers le haut) quand le morceau suivant n'est pas du corps (impact, bout) ; sinon inchangé ✅.
+- À 2 cases de la cible (impact juste après le départ) : l'`EndFiller` est coupé à la largeur de l'avancée (8 px, `CutsEndFiller`), sinon il recouvrait le départ et dépassait de son arrière arrondi ; rayons à 1 morceau par case seulement (aussi `YakonFinalFlash`) ✅.
 - Décalages : haut (0,−4), bas (0,11), côtés 0. `startBehindPlayerDirections` = Up.
 - `openDuration` / `closeDuration` (défaut du script 0,1 s, 0 = aucune ; prefab 0,05 s / 0,05 s) : tout le rayon naît à 2 px puis s'élargit **ensemble** depuis la sortie de la 1re case (échelle y, px pairs) ; au relâchement tout s'amincit d'un coup, puis détruit ✅.
 

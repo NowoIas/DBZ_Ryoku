@@ -256,6 +256,9 @@ namespace DBZ.Combat
             new System.Collections.Generic.Dictionary<Sprite, Sprite>();
         // Morceau de corps derrière le bout avancé dans la case de la cible (targetOverlapPixels), bouche le trou laissé
         private SpriteRenderer endFiller;
+        // Corps coupé à la largeur de l'avancée (quand le morceau d'avant est le départ), créé une fois par image
+        private readonly System.Collections.Generic.Dictionary<Sprite, Sprite> cutEndFillerSprites =
+            new System.Collections.Generic.Dictionary<Sprite, Sprite>();
         // Bout de corps raccourci devant le départ, quand lui seul est affiché devant la cible (Final Flash à une case libre)
         private SpriteRenderer tipExtension;
         // Impact posé sur le départ quand lui seul est affiché (un morceau par case : Final Flash collé à la cible ou à une case d'elle) :
@@ -1077,7 +1080,12 @@ namespace DBZ.Combat
                 Destroy(cut);
             foreach (var cut in cutFillerSprites.Values)
                 Destroy(cut);
+            foreach (var cut in cutEndFillerSprites.Values)
+                Destroy(cut);
         }
+
+        // Avancée du bout dans la case de la cible, en cases
+        private float TipOverlap => Mathf.Min(targetOverlapPixels / 32f, 1f / segmentsPerCell);
 
         // Bout du rayon avancé de targetOverlapPixels dans la case de la cible ; les autres morceaux restent à leur place
         private void UpdateTipOverlap(int visible, bool overlapping)
@@ -1086,7 +1094,7 @@ namespace DBZ.Combat
                 return;
             int last = visible - 1;
             // Au plus un morceau, sinon le bouchage ne suffit plus
-            float overlap = Mathf.Min(targetOverlapPixels / 32f, 1f / segmentsPerCell);
+            float overlap = TipOverlap;
             bool behindTarget = (tipBehindTargetDirections & DirectionSide(direction)) != 0;
 
             // Seul le départ est affiché (Final Flash à une case libre de la cible) : il reste dans les mains,
@@ -1118,8 +1126,10 @@ namespace DBZ.Combat
 
             // Bouchage collé au bord arrière du bout avancé (pas dessous : il se verrait dans ses parties transparentes)
             endFiller.enabled = overlapping;
+            // (coupé, son pivot est son bord avant : EndFillerSprite)
             if (endFiller.enabled)
-                endFiller.transform.localPosition = segmentPositions[last] + new Vector3(overlap - 1f / segmentsPerCell, 0f, 0f);
+                endFiller.transform.localPosition = segmentPositions[last]
+                    + new Vector3(overlap - (CutsEndFiller(last) ? 0.5f : 1f) / segmentsPerCell, 0f, 0f);
             UpdateEndFiller(visible);
         }
 
@@ -1204,9 +1214,31 @@ namespace DBZ.Combat
                 endFiller.enabled = false;
                 return;
             }
-            endFiller.sprite = CurrentBody();
+            Sprite body = CurrentBody();
+            endFiller.sprite = CutsEndFiller(last) && body != null ? EndFillerSprite(body) : body;
             endFiller.sortingOrder = Mathf.Min(previous.sortingOrder, tip.sortingOrder);
             endFiller.transform.localScale = tip.transform.localScale;
+        }
+
+        // Bout juste après le départ : un bouchage entier recouvrirait le départ et dépasserait de son arrière arrondi
+        // (Final Flash à 2 cases). Seulement à un morceau par case : à 2 (Buu, Kamehameha), il complète l'arrière du rayon
+        private bool CutsEndFiller(int last)
+        {
+            return last == 1 && segmentsPerCell == 1;
+        }
+
+        // Colonnes du corps côté bout, sur la largeur de l'avancée, pivot sur leur bord avant
+        private Sprite EndFillerSprite(Sprite body)
+        {
+            if (cutEndFillerSprites.TryGetValue(body, out var cut))
+                return cut;
+            Rect r = body.rect;
+            float width = Mathf.Min(Mathf.Round(TipOverlap * 32f), r.width);
+            cut = Sprite.Create(body.texture, new Rect(r.xMax - width, r.y, width, r.height), new Vector2(1f, 0.5f),
+                body.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            cut.name = body.name + "_bouchage_bout";
+            cutEndFillerSprites[body] = cut;
+            return cut;
         }
 
         // Le morceau de bouchage n'a de sens qu'entre le départ et le morceau suivant : affiché quand les deux le sont
