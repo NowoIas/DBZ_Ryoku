@@ -59,14 +59,26 @@ public class PlayerController : MonoBehaviour
     [Header("Personnage")]
     [Tooltip("Personnage joué au lancement (fiche dans Assets/Characters)")]
     public CharacterData character;
-    [Tooltip("Pour les tests : F2 passe au personnage suivant de cette liste (forme normale, au sol), gardé d'une scène à l'autre")]
-    public CharacterData[] testCharacters;
 
     // Un Animator Override Controller par palier de transformation, dans l'ordre (SSJ, SSJ3...), pris dans la fiche du personnage.
     // L'animation de transformation jouée est le clip "transform" de la forme actuelle. Vide = pas de transformation
     private AnimatorOverrideController[] transformedControllers = new AnimatorOverrideController[0];
-    // Appui sur la touche de test (F2), appliqué dès que le joueur est libre
-    private bool characterSwitchRequested;
+    // Perso choisi dans le menu de sélection (F2, bouton JOUER), appliqué dès que le joueur est libre
+    private CharacterData requestedCharacter;
+
+    // Copie de démonstration (zone verte du menu de sélection, CharacterDemo) : sans clavier, sans étiquette « Player »,
+    // ne touche ni à PlayerState, ni aux portes, ni au compteur de combat ; pilotée par CharacterDemo
+    public static bool SpawningDemo;
+    private bool isDemo;
+    public bool IsDemo => isDemo;
+    private Vector2 demoWalkDirection;
+    // Touche « tenue » de la démo (rayon, charge) : relâchée par DemoRelease
+    private bool demoHold;
+    private Coroutine demoRelease;   // relâchement de la démo en cours (annulé par la démo suivante)
+
+    // Disable Domain Reload : remis à zéro à chaque Play
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetDemoStatics() => SpawningDemo = false;
 
     [Tooltip("Vitesse des animations de transformation (normal → SSJ, SSJ → SSJ3), en images par seconde (clips faits à 4)")]
     [Min(0.1f)]
@@ -266,8 +278,9 @@ public class PlayerController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        // Personnage choisi par la touche de test (gardé d'une scène à l'autre et à la mort), sinon celui du prefab
-        if (PlayerState.Character != null)
+        isDemo = SpawningDemo;
+        // Personnage choisi dans le menu de sélection (gardé d'une scène à l'autre et à la mort), sinon celui du prefab
+        if (PlayerState.Character != null && !isDemo)
             character = PlayerState.Character;
         // Avant ApplyCharacter, qui règle le Ki selon la fiche
         ki = GetComponent<PlayerKi>();
@@ -298,6 +311,8 @@ public class PlayerController : MonoBehaviour
     // Dans Start et non Awake : le calque Niveaux et les portes doivent s'être inscrits (leur OnEnable) avant qu'on les interroge
     private void Start()
     {
+        if (isDemo)
+            return;
         // Arrivée par une porte : on ressort de la porte d'arrivée, avec les PV, le Ki et la forme d'avant
         if (SceneTransition.TryTakeArrival(out var arrival))
         {
@@ -373,7 +388,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable()
     {
-        controls.Player.Enable();
+        if (!isDemo)
+            controls.Player.Enable();
         health.Died += OnDied;
         health.Damaged += OnDamaged;
         PlayerStats.Changed += ApplyStats;
@@ -397,6 +413,8 @@ public class PlayerController : MonoBehaviour
     // Coup reçu : compte comme un combat (vol interdit pendant flyCombatLockout secondes)
     private void OnDamaged(float amount, bool isCritical)
     {
+        if (isDemo)
+            return;
         PlayerCombat.RegisterFight();
     }
 
@@ -421,9 +439,15 @@ public class PlayerController : MonoBehaviour
         // Mort : plus aucune action, la coroutine Death s'occupe de la suite
         if (isDead)
             return;
+        if (isDemo)
+        {
+            DemoUpdate();
+            return;
+        }
 
         // Saisie au clavier dans le menu (valeur d'une stat) : touches de Goku coupées le temps de la saisie
-        bool keysBlocked = DBZ.UI.TextEntry.BlocksKeys;
+        // Menu de sélection des persos ouvert : touches coupées aussi (le jeu continue derrière)
+        bool keysBlocked = DBZ.UI.TextEntry.BlocksKeys || DBZ.UI.CharacterSelect.IsOpen;
         if (keysBlocked != playerKeysBlocked)
         {
             playerKeysBlocked = keysBlocked;
@@ -453,9 +477,6 @@ public class PlayerController : MonoBehaviour
         BufferPress(actions.Detransform, BufferedAction.Detransform);
         BufferPress(actions.Fly, BufferedAction.Fly);
         BufferPress(actions.Fusion, BufferedAction.Fusion);
-        // Touche de test, hors des contrôles du jeu (pas de remappage) : à retirer avec un vrai choix du personnage
-        if (Keyboard.current != null && Keyboard.current.f2Key.wasPressedThisFrame)
-            characterSwitchRequested = true;
 
         // Le déplacement avance ici, avant la décision : en arrivant sur une case, le joueur peut
         // repartir dans la même image, sans repasser par l'Idle (pas de pause entre deux cases)
@@ -498,7 +519,7 @@ public class PlayerController : MonoBehaviour
                 attackHeld = rangedAttackHeld = kamehamehaHeld = genkidamaHeld = false;
                 transformPressed = detransformPressed = flyPressed = fusionPressed = false;
                 buffered = BufferedAction.None;
-                characterSwitchRequested = false;
+                requestedCharacter = null;
             }
 
             // Une direction tapotée puis relâchée (pendant le déplacement ou l'attaque) passe avant celle tenue, pour un pas
@@ -519,12 +540,16 @@ public class PlayerController : MonoBehaviour
                 bufferedAction = BufferedAction.None;
             bufferedDirection = Vector2.zero;
 
-            // Changement de personnage (test) : seulement en forme normale et au sol, sinon l'appui est oublié
-            if (characterSwitchRequested)
+            // Perso choisi dans le menu de sélection : seulement quand c'est encore possible, sinon le choix est oublié
+            if (requestedCharacter != null)
             {
-                characterSwitchRequested = false;
-                if (!isFlying && ki.CurrentForm == PlayerKi.Form.Normal)
-                    SwitchCharacter();
+                var next = requestedCharacter;
+                requestedCharacter = null;
+                if (CanChangeCharacter && next != character)
+                {
+                    SetCharacter(next);
+                    Debug.Log($"Personnage choisi : {character.displayName}");
+                }
             }
 
             // En vol : seulement se déplacer ou atterrir (pas d'attaque, de technique ni de transformation)
@@ -828,7 +853,7 @@ public class PlayerController : MonoBehaviour
         if (!paysWithHealth)
             ki.StartKamehamehaBeam();
 
-        while (key.IsPressed() && beam != null && !beam.IsReleased && !IsImmobilized && !IsCandy)
+        while (Held(key) && beam != null && !beam.IsReleased && !IsImmobilized && !IsCandy)
         {
             // Plus assez de Ki (ou de PV : il ne peut pas se tuer avec son propre rayon) : le rayon s'arrête
             if (paysWithHealth ? !health.TrySpend(character.beamHealthPerSecond * Time.deltaTime) : ki.IsDepleted)
@@ -1223,7 +1248,7 @@ public class PlayerController : MonoBehaviour
         activeGenkidama = Instantiate(chargedPrefab, transform.position, Quaternion.identity);
         activeGenkidama.Begin(transform.position, facing, level);
 
-        while (controls.Player.Genkidama.IsPressed() && !IsImmobilized && !IsCandy)
+        while (Held(controls.Player.Genkidama) && !IsImmobilized && !IsCandy)
             yield return null;
 
         // Changé en bonbon pendant la charge : la technique est annulée (pas lancée), sans pause
@@ -1411,23 +1436,124 @@ public class PlayerController : MonoBehaviour
         return beamPrefab;
     }
 
-    // Touche de test F2 : personnage suivant de testCharacters, gardé pour les prochaines scènes (met fin à une fusion)
-    private void SwitchCharacter()
-    {
-        if (testCharacters == null || testCharacters.Length == 0)
-            return;
+    // Changement de perso permis (menu de sélection, bouton JOUER) : au sol, en forme normale, ni fusionné ni fantôme
+    public bool CanChangeCharacter => !isDead && !isFlying && !isGhost && !IsFused && ki != null && ki.CurrentForm == PlayerKi.Form.Normal;
 
-        PlayerState.FusionOrigin = null;
-        int index = System.Array.IndexOf(testCharacters, character);
-        SetCharacter(testCharacters[(index + 1) % testCharacters.Length]);
-        Debug.Log($"Personnage de test : {character.displayName}");
+    // Bouton JOUER du menu de sélection : appliqué à la prochaine décision (fin du pas ou de l'attaque en cours)
+    public void RequestCharacter(CharacterData newCharacter)
+    {
+        requestedCharacter = newCharacter;
+    }
+
+    // --- Copie de démonstration (menu de sélection) ---
+
+    // Perso montré par la démo, en forme normale (PV et Ki remis au plein)
+    public void ShowDemoCharacter(CharacterData newCharacter)
+    {
+        if (!isDemo || newCharacter == null)
+            return;
+        StopAllCoroutines();
+        isAttacking = false;
+        SetCharacter(newCharacter);
+        health.SetCurrent(health.Max);
+    }
+
+    // Marche sur place dans cette direction (zéro = immobile, tourné vers direction)
+    public void DemoWalk(Vector2 direction, bool walking)
+    {
+        if (!isDemo)
+            return;
+        demoWalkDirection = walking ? direction : Vector2.zero;
+        Face(direction);
+    }
+
+    // Touche tenue : la vraie touche en jeu, la touche simulée en démo
+    private bool Held(InputAction key) => isDemo ? demoHold : key.IsPressed();
+
+    // Place la copie sur une case du studio (centre de case)
+    public void DemoPlace(Vector3 cellCenter)
+    {
+        if (isDemo)
+            transform.position = cellCenter;
+    }
+
+    // Compétence au corps à corps (la démo place alors la copie contre le mannequin)
+    public bool DemoSkillIsMelee(SkillSlot slot)
+    {
+        if (slot == SkillSlot.Beam)
+            return spinOnE || swordOnE;
+        return slot == SkillSlot.Charged && stunPunchOnR;
+    }
+
+    public bool IsDemoBusy => isAttacking;
+
+    // Lance une compétence vers la droite, comme la touche A / E / R (mêmes coroutines qu'en jeu) ;
+    // holdSeconds = temps de touche tenue (rayon, charge). Faux si rien n'est lancé
+    public bool DemoSkill(SkillSlot slot, float holdSeconds) => DemoSkill(slot, holdSeconds, Vector2.right);
+
+    // Même chose dans un autre sens (essais de rayons tirés vers la gauche, le haut…)
+    public bool DemoSkill(SkillSlot slot, float holdSeconds, Vector2 direction)
+    {
+        if (!isDemo || isAttacking || isDead)
+            return false;
+        IEnumerator routine = null;
+        switch (slot)
+        {
+            case SkillSlot.KiBlast:
+                routine = KiBlast();
+                break;
+            case SkillSlot.Beam:
+                if (character == null || character.noTechniqueOnE)
+                    return false;
+                routine = spinOnE ? Spin() : swordOnE ? Sword() : projectileOnE != null ? ProjectileOnE()
+                    : Kamehameha(CurrentBeamPrefab(), controls.Player.Kamehameha, true);
+                break;
+            case SkillSlot.Charged:
+                routine = stunPunchOnR ? StunPunch()
+                    : ghostController != null ? GhostTransformation()
+                    : dragonFistPrefab != null ? DragonFistAttack()
+                    : specialProjectilePrefab != null ? SpecialShot()
+                    : chargedBeamPrefab != null ? Kamehameha(chargedBeamPrefab, controls.Player.Genkidama, false) : Genkidama();
+                break;
+        }
+        if (routine == null)
+            return false;
+        demoWalkDirection = Vector2.zero;
+        Face(direction);
+        nextKiBlastTime = nextBeamTime = nextChargedTime = 0f;
+        ki.Restore(new[] { ki.Max }, 0);   // Ki plein à chaque démo (sinon il s'épuise d'une démo à l'autre)
+        demoHold = true;
+        if (demoRelease != null)
+            StopCoroutine(demoRelease);
+        StartCoroutine(routine);
+        demoRelease = StartCoroutine(DemoRelease(holdSeconds));
+        return true;
+    }
+
+    IEnumerator DemoRelease(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        demoHold = false;
+        demoRelease = null;
+    }
+
+    private void DemoUpdate()
+    {
+        // Ki et PV toujours pleins : un rayon tenu (Ki, ou PV pour Piccolo) ne s'arrête pas tout seul
+        if (ki.Current < ki.Max)
+            ki.Restore(new[] { ki.Max }, 0);
+        if (health.Current < health.Max)
+            health.SetCurrent(health.Max);
+        animator.SetBool("isMoving", demoWalkDirection != Vector2.zero);
+        animator.SetBool("isRunning", false);
     }
 
     // Change de personnage sur place, en forme normale ; PV et Ki gardés
     private void SetCharacter(CharacterData newCharacter)
     {
         character = newCharacter;
-        PlayerState.Character = character;
+        if (!isDemo)
+            PlayerState.Character = character;
         ApplyCharacter();
         SwitchController(baseController);
         // Le nouvel Animator repart de zéro : on lui redonne la direction actuelle

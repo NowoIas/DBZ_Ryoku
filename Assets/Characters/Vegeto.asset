@@ -18,6 +18,7 @@ MonoBehaviour:
   - {fileID: 22100000, guid: 7bb040026f56d4a41beb070736ebe873, type: 2}
   transformAtDetransformSpeed: 0
   transformAtDetransformSpeedPerStage: 
+  stagesWithoutRocks: 
   startSprite: {fileID: -1571553376, guid: c0b526a3cea222948bd87d3ebf4ec8f9, type: 3}
   beamPrefab: {fileID: 0}
   transformedBeamPrefabs: []
@@ -51,7 +52,57 @@ MonoBehaviour:
   swordDamage: 20
   swordCooldown: 0
   swordInFrontDirections: 13
+  swordImpactPrefab: {fileID: 0}
+  bleedDuration: 0
+  bleedDamage: 3
+  bleedInterval: 0.5
+  bleedIcon: {fileID: 0}
+  bleedIconFrames: []
   noTechniqueOnE: 0
   specialProjectilePrefab: {fileID: 0}
   specialKiCost: 15
   specialCooldown: 0.5
+  dragonFistPrefab: {fileID: 0}
+  fusionCharacter: {fileID: 0}
+  fusionKiCost: 50
+  fusionDuration: 180
+  separationClip: {fileID: 0}
+  fusionArrivals: []
+  fusionArrivalFramesPerSecond: 30
+  fusionPairHideTime: 0.26
+  fusionShowTime: 0.48
+  separationArrival:
+    backFrames: []
+    frontFrames: []
+  separationFramesPerSecond: 30
+  separationHideTime: 0.9
+  separationShowTime: 1.133
+  transformLightnings: []
+  formSparks: []
+  stunPunchOnR: 0
+  stunPunchDamage: 15
+  stunDuration: 2
+  stunIcon: {fileID: 0}
+  stunPunchKiCost: 10
+  stunPunchCooldown: 1
+  stunPunchHitTime: 0.25
+  projectileOnE: {fileID: 0}
+  projectileOnEKiCost: 15
+  projectileOnECooldown: 1
+  ghostController: {fileID: 0}
+  transformedGhostControllers: []
+  ghostKiCost: 20
+  passiveIcon: {fileID: 0}
+  kiBlastIcon: {fileID: 0}
+  transformIcon: {fileID: 0}
+  transformedTransformIcons: []
+  fusionIcon: {fileID: 0}
+  beamIcon: {fileID: 0}
+  chargedIcon: {fileID: 0}
+  extraIcon: {fileID: 0}
+  flyIcon: {fileID: 0}
+  selectionHead: {fileID: 21300000, guid: 2e0d0a88b004b094b8f26adbd7f0ef03, type: 3}
+  formLabels:
+  - SSJ
+  formPreviewSprites:
+  - {fileID: -1642630548, guid: d8d9b5f25c131ab45b17c34bbfb5e7dc, type: 3}

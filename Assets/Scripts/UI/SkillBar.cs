@@ -32,6 +32,7 @@ namespace DBZ.UI
             [System.NonSerialized] public string shownText;
             [System.NonSerialized] public UIImage keyImage;
             [System.NonSerialized] public string keyLabel;
+            [System.NonSerialized] public UIImage frame;
         }
 
         [SerializeField] private Slot[] slots = new Slot[0];
@@ -43,6 +44,8 @@ namespace DBZ.UI
         [SerializeField] private PlayerController player;
         [Tooltip("Teinte de l'icône quand la compétence n'est plus possible (ex. dernière forme : plus de transformation)")]
         [SerializeField] private Color unavailableColor = new Color(0.35f, 0.35f, 0.35f, 1f);
+        [Tooltip("Cadre seul (intérieur vide), posé sur une icône grisée de même taille : le dessin s'assombrit, pas le cadre")]
+        [SerializeField] private Sprite iconFrame;
 
         [Tooltip("Police de la lettre des touches (3×5)")]
         [SerializeField] private PixelFont keyFont;
@@ -200,8 +203,7 @@ namespace DBZ.UI
                     if (slot.skill != SkillSlot.Transform)
                         continue;
                     ShowIcon(slot, shownCharacter != null ? shownCharacter.GetTransformIcon(stage) : null);
-                    if (slot.icon != null)
-                        slot.icon.color = canTransform ? Color.white : unavailableColor;
+                    SetAvailable(slot, canTransform);
                 }
             }
 
@@ -212,8 +214,8 @@ namespace DBZ.UI
                 shownCanFuse = canFuse;
                 foreach (var slot in slots)
                 {
-                    if (slot.skill == SkillSlot.Fusion && slot.icon != null)
-                        slot.icon.color = canFuse ? Color.white : unavailableColor;
+                    if (slot.skill == SkillSlot.Fusion)
+                        SetAvailable(slot, canFuse);
                 }
             }
 
@@ -225,6 +227,30 @@ namespace DBZ.UI
                 ShowTime(slot, left);
                 if (slot.keyImage != null) slot.keyImage.enabled = slot.keyImage.sprite != null && left <= 0f;   // cachée pendant la pause
             }
+        }
+
+        // Compétence impossible : icône grisée. Le cadre fait partie de l'image de l'icône : on le repose par-dessus,
+        // sinon il s'assombrirait avec le dessin
+        private void SetAvailable(Slot slot, bool available)
+        {
+            if (slot.icon == null)
+                return;
+            slot.icon.color = available ? Color.white : unavailableColor;
+
+            var sprite = slot.icon.sprite;
+            bool showFrame = !available && iconFrame != null && sprite != null && sprite.rect.size == iconFrame.rect.size;
+            if (showFrame && slot.frame == null)
+            {
+                slot.frame = CreateChar(slot.box, 0);
+                slot.frame.gameObject.name = "Frame";
+                slot.frame.sprite = iconFrame;
+                slot.frame.transform.SetSiblingIndex(slot.icon.transform.GetSiblingIndex() + 1);
+            }
+            if (slot.frame == null)
+                return;
+            slot.frame.enabled = showFrame;
+            slot.frame.rectTransform.sizeDelta = slot.icon.rectTransform.sizeDelta;
+            slot.frame.rectTransform.anchoredPosition = slot.icon.rectTransform.anchoredPosition;
         }
 
         // Icône à sa taille réelle, au pixel : centrée (arrondi vers le haut / la gauche) ou calée en bas

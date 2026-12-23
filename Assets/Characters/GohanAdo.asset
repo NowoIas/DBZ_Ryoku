@@ -55,6 +55,7 @@ MonoBehaviour:
   swordDamage: 20
   swordCooldown: 0
   swordInFrontDirections: 13
+  swordImpactPrefab: {fileID: 0}
   bleedDuration: 0
   bleedDamage: 3
   bleedInterval: 0.5
@@ -69,6 +70,18 @@ MonoBehaviour:
   fusionKiCost: 50
   fusionDuration: 180
   separationClip: {fileID: 0}
+  fusionArrivals: []
+  fusionArrivalFramesPerSecond: 30
+  fusionPairHideTime: 0.26
+  fusionShowTime: 0.48
+  separationArrival:
+    backFrames: []
+    frontFrames: []
+  separationFramesPerSecond: 30
+  separationHideTime: 0.9
+  separationShowTime: 1.133
+  transformLightnings: []
+  formSparks: []
   stunPunchOnR: 0
   stunPunchDamage: 15
   stunDuration: 2
@@ -91,3 +104,10 @@ MonoBehaviour:
   chargedIcon: {fileID: 0}
   extraIcon: {fileID: 0}
   flyIcon: {fileID: 0}
+  selectionHead: {fileID: 21300000, guid: 0f596a1ea08bbdb42b8cbce21a71bfe4, type: 3}
+  formLabels:
+  - SSJ
+  - SAYAMAN
+  formPreviewSprites:
+  - {fileID: 1394408739, guid: 4c9986507714ed545b58e0582938585e, type: 3}
+  - {fileID: 767337605, guid: 568a73bb81a4b7a4a8a21b039fc41500, type: 3}

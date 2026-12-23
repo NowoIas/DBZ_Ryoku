@@ -158,6 +158,7 @@ MonoBehaviour:
   separationHideTime: 0.333
   separationShowTime: 0.433
   transformLightnings: []
+  formSparks: []
   stunPunchOnR: 1
   stunPunchDamage: 15
   stunDuration: 2
@@ -180,3 +181,8 @@ MonoBehaviour:
   chargedIcon: {fileID: 0}
   extraIcon: {fileID: 0}
   flyIcon: {fileID: 0}
+  selectionHead: {fileID: 21300000, guid: 66c73356fe0af8d4385c9830cb3335a7, type: 3}
+  formLabels:
+  - SSJ
+  formPreviewSprites:
+  - {fileID: -375531401, guid: 1c1d726d68e2e3c468e1c730f7277eaa, type: 3}

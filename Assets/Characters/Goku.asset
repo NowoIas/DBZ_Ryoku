@@ -357,15 +357,24 @@ MonoBehaviour:
   ghostController: {fileID: 0}
   transformedGhostControllers: []
   ghostKiCost: 20
-  passiveIcon: {fileID: -53002268, guid: e49885b0232eed4448701d7a4489c47c, type: 3}
-  kiBlastIcon: {fileID: 251116124, guid: e49885b0232eed4448701d7a4489c47c, type: 3}
-  transformIcon: {fileID: -225640080, guid: e49885b0232eed4448701d7a4489c47c, type: 3}
+  passiveIcon: {fileID: 1676308008278888504, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  kiBlastIcon: {fileID: 3403258472632580065, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  transformIcon: {fileID: -3270749691070897954, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
   transformedTransformIcons:
-  - {fileID: 21300000, guid: 381c8c755d032854488943c9a82c484e, type: 3}
-  - {fileID: 21300000, guid: 1922cdea7eda90a4c91e16f3d772957a, type: 3}
-  - {fileID: 21300000, guid: 1922cdea7eda90a4c91e16f3d772957a, type: 3}
-  fusionIcon: {fileID: -773451537, guid: e49885b0232eed4448701d7a4489c47c, type: 3}
-  beamIcon: {fileID: -703249973, guid: e49885b0232eed4448701d7a4489c47c, type: 3}
-  chargedIcon: {fileID: 894640661, guid: e49885b0232eed4448701d7a4489c47c, type: 3}
-  extraIcon: {fileID: 0}
-  flyIcon: {fileID: 21300000, guid: acb5a3747b95dfa4882744812e59b12d, type: 3}
+  - {fileID: 1611213677, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  - {fileID: 1106197509, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  - {fileID: 1106197509, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  fusionIcon: {fileID: -7637036698441226068, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  beamIcon: {fileID: -8065029926712156904, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  chargedIcon: {fileID: -591448513898628455, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  extraIcon: {fileID: 1216849358509855973, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  flyIcon: {fileID: -3610600748765567780, guid: 2f7f935dd5dd4ce4790a4e0605a10bc0, type: 3}
+  selectionHead: {fileID: 21300000, guid: cf80fa7305e83ba4fa562cb1a2e8c812, type: 3}
+  formLabels:
+  - SSJ
+  - SSJ3
+  - SSJ4
+  formPreviewSprites:
+  - {fileID: -3032065040688111137, guid: 54f606e33d1714f4eb1f3d52cc770fd0, type: 3}
+  - {fileID: 612085103, guid: 74c50a0d9be800b4192019da9ddb5af6, type: 3}
+  - {fileID: -62539052, guid: 20a97358510b38c4cbc2df1e06b9181d, type: 3}

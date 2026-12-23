@@ -346,6 +346,14 @@ namespace DBZ.Player
         [Tooltip("Touche F : vol (dernière petite case)")]
         public Sprite flyIcon;
 
+        [Header("Menu de sélection des persos (F2)")]
+        [Tooltip("Tête affichée dans la liste des persos")]
+        public Sprite selectionHead;
+        [Tooltip("Nom de chaque palier, dans l'ordre de Transformed Controllers (SSJ, SSJ3…) ; case vide = palier sauté")]
+        public string[] formLabels = new string[0];
+        [Tooltip("Image de face de chaque palier, même ordre (la forme normale prend Start Sprite)")]
+        public Sprite[] formPreviewSprites = new Sprite[0];
+
         // Icône de chaque case du HUD, dans l'ordre de SkillSlot
         public Sprite GetSkillIcon(SkillSlot slot)
         {

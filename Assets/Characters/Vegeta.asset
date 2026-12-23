@@ -166,6 +166,7 @@ MonoBehaviour:
     groundFrames: []
     groundFramesPerSecond: 30
     groundDelay: 0
+    leadTime: 0
   - backFrames: []
     frontFrames: []
     framesPerSecond: 30
@@ -173,6 +174,7 @@ MonoBehaviour:
     groundFrames: []
     groundFramesPerSecond: 30
     groundDelay: 0
+    leadTime: 0
   - backFrames:
     - {fileID: 206345996288276276, guid: b8082562c445b0342ad350d2595e98ec, type: 3}
     - {fileID: -2725728148239296832, guid: b8082562c445b0342ad350d2595e98ec, type: 3}
@@ -218,6 +220,7 @@ MonoBehaviour:
     groundFrames: []
     groundFramesPerSecond: 30
     groundDelay: 0
+    leadTime: 0
   formSparks:
   - frames: []
   - frames: []
@@ -268,3 +271,10 @@ MonoBehaviour:
   chargedIcon: {fileID: 0}
   extraIcon: {fileID: 0}
   flyIcon: {fileID: 0}
+  selectionHead: {fileID: 21300000, guid: 1e59fcc75c914614db11e1135a48978b, type: 3}
+  formLabels:
+  - SSJ
+  - SSJ2
+  formPreviewSprites:
+  - {fileID: 1937171430, guid: 7d81efe620d6aa642bdbe0b62bc55a88, type: 3}
+  - {fileID: 843981495, guid: 89f5d4198b2f26542affbd464137de23, type: 3}

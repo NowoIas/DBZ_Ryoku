@@ -18,6 +18,8 @@ namespace DBZ.UI
         private bool interactable = true;
 
         public event Action Clicked;
+        // Survol (entrée = vrai, sortie = faux) : info-bulle du menu de sélection des persos
+        public event Action<bool> HoverChanged;
 
         public bool Interactable
         {
@@ -50,12 +52,14 @@ namespace DBZ.UI
         {
             hovered = true;
             Refresh();
+            HoverChanged?.Invoke(true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             hovered = false;
             Refresh();
+            HoverChanged?.Invoke(false);
         }
 
         // Bouton caché pendant le survol (menu fermé, onglet changé) : pas de surbrillance au retour

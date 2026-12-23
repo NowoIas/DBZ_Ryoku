@@ -38,6 +38,8 @@ namespace DBZ.UI
         [SerializeField] private Sprite yesHoverSprite;
         [SerializeField] private Sprite noSprite;
         [SerializeField] private Sprite noHoverSprite;
+        [Tooltip("Poignée de défilement (celle de l'inventaire) : toujours visible, en haut quand la liste ne défile pas ; vide = rectangle de Thumb Color à la taille de la liste")]
+        [SerializeField] private Sprite thumbSprite;
 
         [Header("Couleurs")]
         [SerializeField] private Color goldColor = new Color32(247, 192, 45, 255);
@@ -97,7 +99,8 @@ namespace DBZ.UI
             content = CreateRect(viewport.transform, "Content", 0, 0, ListWidth, 0);
 
             var thumbImage = CreateImage(transform, "FriendThumb", ThumbX, ListTop, ThumbWidth, ListHeight, null);
-            thumbImage.color = thumbColor;
+            if (thumbSprite != null) thumbImage.sprite = thumbSprite;
+            else thumbImage.color = thumbColor;
             thumbImage.raycastTarget = true;
             thumb = thumbImage.rectTransform;
             var drag = thumbImage.gameObject.AddComponent<InventoryScrollThumb>();
@@ -344,11 +347,11 @@ namespace DBZ.UI
         {
             offset = Mathf.Clamp(offset, 0, MaxOffset);
             content.anchoredPosition = new Vector2(0f, offset);
+            // Poignée toujours visible (comme dans l'inventaire) : en haut tant que la liste ne défile pas
             bool scrolls = MaxOffset > 0;
-            thumb.gameObject.SetActive(scrolls);
-            if (!scrolls) return;
-            int h = Mathf.Max(MinThumb, Mathf.RoundToInt(ListHeight * (float)ListHeight / contentHeight));
-            int top = Mathf.RoundToInt((ListHeight - h) * offset / (float)MaxOffset);
+            int h = thumbSprite != null ? Mathf.RoundToInt(thumbSprite.rect.height)
+                : Mathf.Max(MinThumb, Mathf.RoundToInt(ListHeight * (float)ListHeight / Mathf.Max(contentHeight, ListHeight)));
+            int top = scrolls ? Mathf.RoundToInt((ListHeight - h) * offset / (float)MaxOffset) : 0;
             thumb.sizeDelta = new Vector2(ThumbWidth, h);
             thumb.anchoredPosition = new Vector2(ThumbX, -(ListTop + top));
         }

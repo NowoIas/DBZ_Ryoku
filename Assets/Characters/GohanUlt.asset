@@ -16,6 +16,8 @@ MonoBehaviour:
   animatorController: {fileID: 22100000, guid: 958fc7e7b7cf7fc4dbe426a909b7ed1e, type: 2}
   transformedControllers: []
   transformAtDetransformSpeed: 0
+  transformAtDetransformSpeedPerStage: 
+  stagesWithoutRocks: 
   startSprite: {fileID: -774844874, guid: 659c3464ec1cc5246b649a29598b5999, type: 3}
   beamPrefab: {fileID: 2334404194698315446, guid: 5e0d3b3d3683e454c8d1cfd7367d21bf, type: 3}
   transformedBeamPrefabs: []
@@ -27,6 +29,77 @@ MonoBehaviour:
   beamHealthPerSecond: 5
   transformHealthCost: 10
   spinOnE: 0
+  spinHitsDiagonals: 0
   spinHealthCost: 5
+  spinKiCost: 5
   spinHealRatio: 0.5
   spinCooldown: 0
+  spinSpeed: 1.25
+  spinBladeStraight: {fileID: 0}
+  spinBladeDiagonal: {fileID: 0}
+  spinBladeStepDegrees: 45
+  spinBladeBehindDirections: 14
+  spinBladeRightOffsetPixels: {x: 0, y: 0}
+  spinBladeUpRightOffsetPixels: {x: 0, y: 0}
+  spinBladeUpOffsetPixels: {x: 0, y: 0}
+  spinBladeUpLeftOffsetPixels: {x: 0, y: 0}
+  spinBladeLeftOffsetPixels: {x: 0, y: 0}
+  spinBladeDownLeftOffsetPixels: {x: 0, y: 0}
+  spinBladeDownOffsetPixels: {x: 0, y: 0}
+  spinBladeDownRightOffsetPixels: {x: 0, y: 0}
+  swordOnE: 0
+  swordDamage: 20
+  swordCooldown: 0
+  swordInFrontDirections: 13
+  swordImpactPrefab: {fileID: 0}
+  bleedDuration: 0
+  bleedDamage: 3
+  bleedInterval: 0.5
+  bleedIcon: {fileID: 0}
+  bleedIconFrames: []
+  noTechniqueOnE: 0
+  specialProjectilePrefab: {fileID: 0}
+  specialKiCost: 15
+  specialCooldown: 0.5
+  dragonFistPrefab: {fileID: 0}
+  fusionCharacter: {fileID: 0}
+  fusionKiCost: 50
+  fusionDuration: 180
+  separationClip: {fileID: 0}
+  fusionArrivals: []
+  fusionArrivalFramesPerSecond: 30
+  fusionPairHideTime: 0.26
+  fusionShowTime: 0.48
+  separationArrival:
+    backFrames: []
+    frontFrames: []
+  separationFramesPerSecond: 30
+  separationHideTime: 0.9
+  separationShowTime: 1.133
+  transformLightnings: []
+  formSparks: []
+  stunPunchOnR: 0
+  stunPunchDamage: 15
+  stunDuration: 2
+  stunIcon: {fileID: 0}
+  stunPunchKiCost: 10
+  stunPunchCooldown: 1
+  stunPunchHitTime: 0.25
+  projectileOnE: {fileID: 0}
+  projectileOnEKiCost: 15
+  projectileOnECooldown: 1
+  ghostController: {fileID: 0}
+  transformedGhostControllers: []
+  ghostKiCost: 20
+  passiveIcon: {fileID: 0}
+  kiBlastIcon: {fileID: 0}
+  transformIcon: {fileID: 0}
+  transformedTransformIcons: []
+  fusionIcon: {fileID: 0}
+  beamIcon: {fileID: 0}
+  chargedIcon: {fileID: 0}
+  extraIcon: {fileID: 0}
+  flyIcon: {fileID: 0}
+  selectionHead: {fileID: 21300000, guid: ec04c942d76005c48b26d36fb9344cc9, type: 3}
+  formLabels: []
+  formPreviewSprites: []

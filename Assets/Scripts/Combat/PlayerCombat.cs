@@ -26,6 +26,8 @@ namespace DBZ.Combat
             if (!target.CompareTag("Player"))
                 amount *= isBasicMelee ? DBZ.Player.PlayerStats.MeleeDamageMultiplier : DBZ.Player.PlayerStats.SkillDamageMultiplier;
             target.TakeDamage(amount, isCritical);
+            // Mannequin de la démo du menu de sélection : ni combat compté (vol, régénération), ni XP
+            if (target.GetComponent<DemoTarget>() != null) return;
             RegisterFight();
             // Ennemi mis K.O. par le joueur (punching-ball compris) : XP
             if (target.IsDead && !target.CompareTag("Player")) DBZ.Player.PlayerLevel.AddXp(DBZ.Player.PlayerLevel.XpPerKill);

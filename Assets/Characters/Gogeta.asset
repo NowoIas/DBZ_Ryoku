@@ -539,3 +539,14 @@ MonoBehaviour:
   chargedIcon: {fileID: 0}
   extraIcon: {fileID: 0}
   flyIcon: {fileID: 0}
+  selectionHead: {fileID: 21300000, guid: 29ac12627505c2b48884e7a98de94d5c, type: 3}
+  formLabels:
+  - SSJ
+  - 
+  - SSJ4
+  - BLUE
+  formPreviewSprites:
+  - {fileID: -111107308, guid: cca4dcfae44e6da45a89464c5865d5e0, type: 3}
+  - {fileID: 0}
+  - {fileID: -422144478, guid: d518421e89b657344bacba61361d0f0c, type: 3}
+  - {fileID: -136238247, guid: 0c700ce2a7d9059469f9b340808df522, type: 3}
