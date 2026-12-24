@@ -109,7 +109,9 @@ namespace DBZ.UI
         private void BuildRows()
         {
             rows.Clear();
-            string character = player.character != null ? player.character.name : "";
+            // Passif d'une fusion : texte du perso d'origine
+            var sheet = player.character != null && slot == SkillSlot.Passive ? player.character.PassiveSource : player.character;
+            string character = sheet != null ? sheet.name : "";
             string slotKey = SlotKeys[slot];
             string name = SkillTexts.Get(character, slotKey, "nom");
             if (name.Length == 0) name = slotKey.ToUpperInvariant();
@@ -150,7 +152,7 @@ namespace DBZ.UI
 
         private bool AppendValue(string key, SkillDetails d, List<(char, Color)> output)
         {
-            float mult = PlayerStats.SkillDamageMultiplier;
+            float mult = PlayerStats.SkillDamageMultiplier * PlayerRage.DamageMultiplier;
             switch (key)
             {
                 case "cout":
@@ -234,6 +236,22 @@ namespace DBZ.UI
                 AppendPlain(" + ", textColor, output);
                 AppendPlain(N(perPoint * items), bonusColor, output);
                 AppendPlain(" objets", textColor, output);
+            }
+            // Passif de Vegeta : points de Ki par ennemi autour
+            float passive = perPoint * PlayerStats.PassiveKiPoints;
+            if (passive > 0f)
+            {
+                AppendPlain(" + ", textColor, output);
+                AppendPlain(N(passive), bonusColor, output);
+                AppendPlain(" passif", textColor, output);
+            }
+            // Rage de Gohan : multiplie la base et les autres bonus
+            float rage = (baseDamage + perPoint * total + passive) * (PlayerRage.DamageMultiplier - 1f);
+            if (rage > 0f)
+            {
+                AppendPlain(" + ", textColor, output);
+                AppendPlain(N(rage), bonusColor, output);
+                AppendPlain(" rage", textColor, output);
             }
             AppendPlain(")", textColor, output);
         }

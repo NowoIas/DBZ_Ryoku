@@ -283,9 +283,9 @@ namespace DBZ.Combat
                         {
                             // Joueur et alliés : soignés (PlayerCombat.Hit ne leur fait rien) ; les autres : frappés
                             if (health.IsAlly || health.CompareTag("Player"))
-                                health.Heal(healAmount);
+                                health.Heal(healAmount * DBZ.Player.PlayerRage.HealMultiplier);
                             else
-                                PlayerCombat.Hit(health, damage);
+                                PlayerCombat.Hit(health, damage, source: this);
                         }
 
                         if (canDestroyObstacles && hit.TryGetComponent(out DestructibleTilemap destructibles))

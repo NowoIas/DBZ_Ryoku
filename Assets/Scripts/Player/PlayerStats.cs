@@ -87,16 +87,24 @@ namespace DBZ.Player
         }
 
         // Effets des points validés
-        public static float MeleeDamageMultiplier => 1f + MeleeDamagePerPoint * GetTotal(Force);
-        public static float SkillDamageMultiplier => 1f + SkillDamagePerPoint * GetTotal(Ki);
+        public static float MeleeDamageMultiplier => 1f + MeleeDamagePerPoint * (GetTotal(Force) + PassiveForcePoints);
+        public static float SkillDamageMultiplier => 1f + SkillDamagePerPoint * (GetTotal(Ki) + PassiveKiPoints);
         public static float KiMultiplier => 1f + KiMaxPerPoint * GetTotal(Ki);
-        public static float KiRegenMultiplier => 1f + KiRegenPerPoint * GetTotal(Ki);
+        public static float KiRegenMultiplier => 1f + KiRegenPerPoint * (GetTotal(Ki) + PassiveKiPoints);
         public static float HealthMultiplier => 1f + HealthMaxPerPoint * GetTotal(Endurance);
         public static float HealthRegenPerSecond => BaseHealthRegen * (1f + HealthRegenPerPoint * GetTotal(Endurance));
-        public static float SpeedMultiplier => 1f + MoveSpeedPerPoint * GetTotal(Speed);
-        public static float CriticalBonus => CriticalPerPoint * GetTotal(Speed);
-        public static float CooldownMultiplier => Mathf.Max(0.1f, 1f - CooldownPerPoint * GetTotal(Speed));
-        public static float AttackSpeedMultiplier => 1f + AttackSpeedPerPoint * GetTotal(Speed);
+        // Points donnés par le passif du perso pour chaque ennemi autour de lui (Goku : Force, Vegeta : Ki), en plus du maximum.
+        // Le Ki max n'en profite pas : la jauge sauterait à chaque ennemi qui approche
+        public static float PassiveForcePoints => PlayerNearbyEnemies.ForcePoints;
+        public static float PassiveKiPoints => PlayerNearbyEnemies.KiPoints;
+        // Points de Vitesse donnés par le passif du perso : rage de Gohan, PV bas de Trunks
+        public static float PassiveSpeedPoints => PlayerRage.SpeedPoints + PlayerLowHealthSpeed.SpeedPoints;
+        // Vitesse : points + objets (300 au plus) + passif (en plus du maximum, sinon il serait perdu)
+        private static float SpeedTotal => GetTotal(Speed) + PassiveSpeedPoints;
+        public static float SpeedMultiplier => 1f + MoveSpeedPerPoint * SpeedTotal;
+        public static float CriticalBonus => CriticalPerPoint * SpeedTotal;
+        public static float CooldownMultiplier => Mathf.Max(0.1f, 1f - CooldownPerPoint * SpeedTotal);
+        public static float AttackSpeedMultiplier => 1f + AttackSpeedPerPoint * SpeedTotal;
 
         // Valide une nouvelle répartition (bouton Valider) ; refusée si elle demande plus de points qu'il n'y en a
         public static bool Apply(int[] values)

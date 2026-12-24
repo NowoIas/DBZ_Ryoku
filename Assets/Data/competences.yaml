@@ -8,12 +8,12 @@
 # « Defaut » sert quand un personnage n'a pas sa propre entrée.
 # Retrait : 2 espaces par niveau. Les lignes qui commencent par # sont ignorées.
 #
-# Valeurs calculées par le jeu (vrais réglages, points de stats et objets compris), à glisser dans la description :
+# Valeurs calculées par le jeu (vrais réglages, points de stats, objets et rage de Gohan compris), à glisser dans la description :
 #   {cout}            coût (« 15 KI + 10 KI/S », « 2 PV »)
 #   {pause}           pause après la compétence (s)
 #   {duree}           durée (fusion)
 #   {degats}          dégâts d'un coup, bonus compris
-#   {source}          détail des dégâts : « (10 base + 1.5 stats + 0.5 objets) »
+#   {source}          détail des dégâts : « (10 base + 1.5 stats + 0.5 objets + 6 rage) »
 #   {intervalle}      temps entre deux coups d'un rayon tenu (s)
 #   {degats_seconde}  dégâts par seconde d'un rayon tenu
 #   {zone}            zone touchée
@@ -52,9 +52,9 @@ Defaut:
 
 Goku:
   passif:
-    nom: Esprit combatif
-    resume: Plus fort face à plusieurs ennemis
-    description: Plus fort face à plusieurs ennemis (pas encore actif).
+    nom: Zone de Pression
+    resume: Gagne de la Force pour chaque ennemi autour de lui
+    description: Gagne de la Force pour chaque ennemi à {zone} ou moins : {effet}.
   rayon:
     nom: Kamehameha
     resume: Rayon tenu qui casse les obstacles
@@ -71,6 +71,10 @@ Goku:
     description: Danse de fusion avec Vegeta pour {cout} : devient Gogeta pendant {duree}.
 
 Vegeta:
+  passif:
+    nom: Fierté des saiyans
+    resume: Gagne du Ki pour chaque ennemi autour de lui
+    description: Gagne du Ki pour chaque ennemi à {zone} ou moins : {effet}.
   rayon:
     nom: Final Flash
     resume: Rayon puissant tenu
@@ -84,6 +88,10 @@ Vegeta:
     description: Danse de fusion avec Goku pour {cout} : devient Gogeta pendant {duree}.
 
 Piccolo:
+  passif:
+    nom: Régénération Namek
+    resume: Attaque avec ses PV et se soigne au corps à corps
+    description: Pas de Ki : ses attaques coûtent des PV. Ses coups au corps à corps et sa Toupie lui rendent {effet}.
   kiblast:
     description: Tire une boule d'énergie droit devant pour {cout}. Inflige {degats} {source}. Pause de {pause} s.
   rayon:
@@ -99,6 +107,10 @@ Piccolo:
     description: Retire ses vêtements lestés pour {cout}, puis dure jusqu'à Espace.
 
 Gohan:
+  passif:
+    nom: Colère Intérieure
+    resume: Chaque coup donné ou reçu remplit sa jauge de colère
+    description: Chaque coup donné ou reçu remplit sa jauge. Pleine, elle se vide en donnant {effet}.
   rayon:
     nom: Kamehameha
   charge:
@@ -107,6 +119,10 @@ Gohan:
     description: Garde R pour viser, relâche pour lancer. Coûte {cout}, inflige {degats} {source} sur {zone} et soigne Gohan et ses alliés proches de {soin}. Pause de {pause} s.
 
 GohanAdo:
+  passif:
+    nom: Colère Intérieure
+    resume: Chaque coup donné ou reçu remplit sa jauge de colère
+    description: Chaque coup donné ou reçu remplit sa jauge. Pleine, elle se vide en donnant {effet}.
   rayon:
     nom: Kamehameha
   charge:
@@ -115,6 +131,10 @@ GohanAdo:
     description: Garde R pour viser, relâche pour lancer. Coûte {cout}, inflige {degats} {source} sur {zone} et soigne Gohan et ses alliés proches de {soin}. Pause de {pause} s.
 
 GohanUlt:
+  passif:
+    nom: Colère Intérieure
+    resume: Chaque coup donné ou reçu remplit sa jauge de colère
+    description: Chaque coup donné ou reçu remplit sa jauge. Pleine, elle se vide en donnant {effet}.
   rayon:
     nom: Kamehameha
   charge:
@@ -123,6 +143,10 @@ GohanUlt:
     description: Garde R pour viser, relâche pour lancer. Coûte {cout}, inflige {degats} {source} sur {zone} et soigne Gohan et ses alliés proches de {soin}. Pause de {pause} s.
 
 Trunks:
+  passif:
+    nom: Protecteur du monde en Ruine
+    resume: Plus ses PV sont bas, plus sa Vitesse monte
+    description: Plus ses PV sont bas, plus sa Vitesse monte : {effet}.
   rayon:
     nom: Épée
     resume: Coup d'épée qui fait saigner
@@ -133,6 +157,10 @@ Trunks:
     description: Tire une boule de feu pour {cout}. Inflige {degats} {source} puis brûle : {tic} x {tics}. Pause de {pause} s.
 
 TrunksArmored:
+  passif:
+    nom: Protecteur du monde en Ruine
+    resume: Plus ses PV sont bas, plus sa Vitesse monte
+    description: Plus ses PV sont bas, plus sa Vitesse monte : {effet}.
   rayon:
     nom: Épée
     resume: Coup d'épée qui fait saigner
@@ -143,6 +171,10 @@ TrunksArmored:
     description: Tire une boule de feu pour {cout}. Inflige {degats} {source} puis brûle : {tic} x {tics}. Pause de {pause} s.
 
 TrunksChild:
+  passif:
+    nom: Protecteur du monde en Ruine
+    resume: Plus ses PV sont bas, plus sa Vitesse monte
+    description: Plus ses PV sont bas, plus sa Vitesse monte : {effet}.
   rayon:
     nom: Aucune
     resume: Pas de technique sur cette touche
@@ -173,6 +205,10 @@ Gogeta:
     description: Lance un dragon d'énergie pour {cout}, qui mord la première cible sur sa route : {degats} {source}. Pause de {pause} s.
 
 Gotenks:
+  passif:
+    nom: Génie Précoce
+    resume: Gagne 2 fois plus d'expérience
+    description: Gagne {effet} à chaque ennemi mis K.O.
   rayon:
     nom: Volleyball
     resume: Boule qui change l'ennemi en ballon
@@ -183,6 +219,10 @@ Gotenks:
     description: Gotenks devient un fantôme pour {cout} : {effet}. Espace pour reprendre sa forme.
 
 Goten:
+  passif:
+    nom: Génie Précoce
+    resume: Gagne 2 fois plus d'expérience
+    description: Gagne {effet} à chaque ennemi mis K.O.
   rayon:
     nom: Kamehameha
   charge:

@@ -82,6 +82,9 @@ Rayons dessinés vers la droite et tournés par code, sauf mention « non tourn�
 | `dragon_fist_impact` | 256×128, cases 64×64 | colonnes bas, haut, droite, gauche ; ligne du haut `_<dir>_impact`, du bas `_<dir>_approche` |
 | `volleyball_beam` | 40×96 | 3 de 40×32, de plus en plus longues |
 | `volleyball_lock` | 32×32 | ennemi en ballon |
+| `volleyball_lock_anim` | 128×33, cases 32×33 | ennemi en ballon, 4 images en boucle, trait noir dessous ; pivot à 17 px du bas (ballon à la même place que `volleyball_lock`) |
+| `Enemies/Common/Bomber/Vert/Bomber`, `Blanc/MadBomber`, `Orange/Grenadier`, chacun avec `s1` | 224×128, 128×128 | disposition du TigerBandit orange (voir `docs/ennemis.md`) |
+| `Enemies/Common/Criminal/Criminal`, `Hooligan`, `Rapscallion` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
 | `sword_impact` | 128×32, 4 img 32×32, fond (71,255,187) → transparent, pivot centré | étincelle des coups d'épée de Trunks (diagonale) |
 
 ### Duel de rayons

@@ -49,6 +49,14 @@ Deux fusions : Goku + Vegeta → **Gogeta**, Goten → **Gotenks**. Touche é (2
 - Statut : Gogeta → Goku / Vegeta ⏳, Gotenks → Goten ⏳.
 - Copies des anciennes séparations : `.claude/sauvegardes/2026-12-03_separation_gotenks/` (`tr0goten`, `gotenks_separation`).
 
+## Passif hérité (`CharacterData.inheritedPassive`, `PassiveSource`) 🧪
+
+- Gogeta a le passif (effet, icône, texte) du perso qui a lancé la fusion, dans toutes ses formes, jusqu'à la défusion (choix util. 24/12/2026).
+- Sans fusion (choisi au menu F2) : passif de la fiche `inheritedPassive` = Goku pour `Gogeta` et `Vegeto`.
+- Vegeto viendra des Potalas (pas encore en jeu) : la règle vaudra si `PlayerState.FusionOrigin` est rempli et si la fiche d'origine a `fusionCharacter` = Vegeto.
+- Tout nouveau passif se lit sur `character.PassiveSource`, jamais sur `character` — sinon les fusions ne l'ont pas.
+- Passifs de Goku et de Vegeta : voir `docs/personnages.md` « Passifs par ennemi autour ».
+
 ## Chrono de fusion
 
 - `Scripts/UI/FusionTimer.cs`, enfant `FusionTimer` du `HUD`, sous l'horloge (« m:ss »), caché sans fusion : voir `docs/ui.md` (horloge et chrono).

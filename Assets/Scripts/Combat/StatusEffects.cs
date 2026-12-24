@@ -40,6 +40,10 @@ namespace DBZ.Combat
         private Health health;
         // Ballon : image affichée à la place du personnage (vide = figé sur son image), et son image d'avant (rendue s'il n'a pas d'Animator)
         private Sprite lockSprite;
+        // Ballon animé (facultatif) : images en boucle, à la place de lockSprite
+        private Sprite[] lockFrames;
+        private float lockFramesPerSecond;
+        private float lockAnimationStart;
         private Sprite spriteBeforeLock;
         private bool animatorWasEnabled;
         private bool isLocked;
@@ -86,8 +90,8 @@ namespace DBZ.Combat
         }
 
         // Étourdi pendant duration secondes (relancé : la durée repart de zéro) ; ballSprite vide = figé sur son image
-        // (un ballon déjà affiché le reste)
-        public void Lock(float duration, Sprite ballSprite, Sprite icon)
+        // (un ballon déjà affiché le reste) ; ballFrames (facultatif) : ballon animé, en boucle
+        public void Lock(float duration, Sprite ballSprite, Sprite icon, Sprite[] ballFrames = null, float framesPerSecond = 0f)
         {
             if (!isLocked)
             {
@@ -98,7 +102,14 @@ namespace DBZ.Combat
                 isLocked = true;
             }
             if (ballSprite != null)
+            {
+                // Touché à nouveau : l'animation continue, sans repartir de sa première image
+                if (lockSprite == null)
+                    lockAnimationStart = Time.time;
                 lockSprite = ballSprite;
+                lockFrames = ballFrames;
+                lockFramesPerSecond = framesPerSecond;
+            }
             Add(Stun, duration, icon);
         }
 
@@ -166,6 +177,16 @@ namespace DBZ.Combat
             else if (spriteRenderer != null && lockSprite != null)
                 spriteRenderer.sprite = spriteBeforeLock;
             lockSprite = null;
+            lockFrames = null;
+        }
+
+        // Image du ballon à cet instant (l'image fixe s'il n'est pas animé)
+        private Sprite CurrentLockSprite()
+        {
+            if (lockFrames == null || lockFrames.Length == 0 || lockFramesPerSecond <= 0f)
+                return lockSprite;
+            var frame = lockFrames[Mathf.FloorToInt((Time.time - lockAnimationStart) * lockFramesPerSecond) % lockFrames.Length];
+            return frame != null ? frame : lockSprite;
         }
 
         private void ClearAll()
@@ -210,7 +231,7 @@ namespace DBZ.Combat
         private void LateUpdate()
         {
             if (lockSprite != null && spriteRenderer != null)
-                spriteRenderer.sprite = lockSprite;
+                spriteRenderer.sprite = CurrentLockSprite();
             PlaceIcons();
         }
 

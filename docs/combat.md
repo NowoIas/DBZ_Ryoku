@@ -82,7 +82,7 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 
 ### Verrouillage (`Lock`)
 
-- `Lock` (état `stun`) : image `volleyball_lock` (`LateUpdate`) ou perso figé sans ballon ; Animator coupé puis rendu ; relancé = durée repartie ; retiré à la mort ; `IsLocked` indépendant de l'image.
+- `Lock` (état `stun`) : image `volleyball_lock`, animée si `lockFrames` est rempli (`LateUpdate`) ou perso figé sans ballon ; Animator coupé puis rendu ; relancé = durée repartie ; retiré à la mort ; `IsLocked` indépendant de l'image.
 - Sources : Volleyball de Gotenks, poing étourdissant de Goten (voir `docs/personnages.md`).
 - `EnemyController` verrouillé : inactif (attaque coupée, pas fini sur sa case, `Freeze`) ; reçoit les coups.
 

@@ -158,7 +158,7 @@ namespace DBZ.UI
             if (shown > 0f) Refresh();
         }
 
-        // Valeurs réelles : points de stats et objets compris, forme actuelle
+        // Valeurs réelles : points de stats, objets et passif (rage de Gohan, Vitesse de Trunks) compris, forme actuelle
         private void Refresh()
         {
             nextRefresh = Time.unscaledTime + refreshInterval;
@@ -170,8 +170,8 @@ namespace DBZ.UI
                 health = tagged.GetComponent<Health>();
                 ki = tagged.GetComponent<PlayerKi>();
             }
-            Set(0, Bonus(PlayerStats.MeleeDamageMultiplier));
-            Set(1, Bonus(PlayerStats.SkillDamageMultiplier));
+            Set(0, Bonus(PlayerStats.MeleeDamageMultiplier * PlayerRage.DamageMultiplier));
+            Set(1, Bonus(PlayerStats.SkillDamageMultiplier * PlayerRage.DamageMultiplier));
             Set(2, health != null ? Mathf.RoundToInt(health.Max).ToString() : "-");
             Set(3, N(PlayerStats.HealthRegenPerSecond) + "/s");
             Set(4, player != null ? N(player.CriticalChance * 100f) + "%" : "-");

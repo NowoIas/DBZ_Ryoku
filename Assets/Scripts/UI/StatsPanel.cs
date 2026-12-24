@@ -58,6 +58,8 @@ namespace DBZ.UI
         [SerializeField] private Color valueColor = new Color32(247, 192, 45, 255);
         [Tooltip("Chiffres qui changent avec les points en attente")]
         [SerializeField] private Color pendingColor = new Color32(92, 230, 92, 255);
+        [Tooltip("Chiffres augmentés par la rage (Gohan), tant qu'elle dure")]
+        [SerializeField] private Color rageColor = new Color32(230, 36, 24, 255);
         [Tooltip("« +n » des objets équipés")]
         [SerializeField] private Color itemColor = new Color32(247, 192, 45, 255);
         [Tooltip("Cadre, chiffres et curseur de la valeur en cours de saisie")]
@@ -71,11 +73,16 @@ namespace DBZ.UI
 
         private readonly int[] shown = new int[PlayerStats.StatCount];
         private bool resetPending;
+        // Rage prise en compte dans les chiffres affichés
+        private bool shownRage;
+        private float shownPassiveSpeed;
+        private float shownPassiveForce, shownPassiveKi;
 
         // Par stat et par segment : partie validée (couleur de la stat) et partie ajoutée (verte)
         private readonly UIImage[,] baseSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
         private readonly UIImage[,] bonusSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
         private readonly UIImage[,] itemSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
+        private readonly UIImage[,] rageSegments = new UIImage[PlayerStats.StatCount, SegmentCount];
         // Morceaux de segment (rangées r0 à r1 depuis le bas) découpés dans les barres, créés une fois
         private readonly Dictionary<(Sprite, int, int, int), Sprite> segmentCache = new Dictionary<(Sprite, int, int, int), Sprite>();
         private readonly PixelText[] valueTexts = new PixelText[PlayerStats.StatCount];
@@ -114,6 +121,7 @@ namespace DBZ.UI
                     baseSegments[s, k] = CreateImage($"Bar{s}_{k}", Vector2.zero, Vector2.zero, null);
                     bonusSegments[s, k] = CreateImage($"BonusBar{s}_{k}", Vector2.zero, Vector2.zero, null);
                     itemSegments[s, k] = CreateImage($"ItemBar{s}_{k}", Vector2.zero, Vector2.zero, null);
+                    rageSegments[s, k] = CreateImage($"RageBar{s}_{k}", Vector2.zero, Vector2.zero, null);
                 }
                 // Textes calés à droite : boîte qui finit sur x 201
                 valueTexts[s] = CreateText($"Value{s}", new Vector2(ValueRight + 1 - 60, -(top + ValueTop)), 60, PixelText.Align.Right);
@@ -252,6 +260,10 @@ namespace DBZ.UI
 
         private void Refresh()
         {
+            shownRage = PlayerRage.IsEnraged;
+            shownPassiveSpeed = PlayerStats.PassiveSpeedPoints;
+            shownPassiveForce = PlayerStats.PassiveForcePoints;
+            shownPassiveKi = PlayerStats.PassiveKiPoints;
             int remaining = Remaining;
             for (int s = 0; s < PlayerStats.StatCount; s++)
             {
@@ -264,7 +276,7 @@ namespace DBZ.UI
                 int tier = Mathf.Clamp((total - 1) / PlayerStats.TierSize, 0, PlayerStats.TierCount - 1);
                 int tierStart = tier * PlayerStats.TierSize;
                 ShowBar(s, top, Mathf.Clamp(baseEffective - tierStart, 0, PlayerStats.TierSize),
-                    Mathf.Clamp(effective - tierStart, 0, PlayerStats.TierSize), total - tierStart);
+                    Mathf.Clamp(effective - tierStart, 0, PlayerStats.TierSize), total - tierStart, RagePoints(s, total));
                 maxLabels[s] = "/" + (tierStart + PlayerStats.TierSize);
                 maxTexts[s].SetText(maxLabels[s], detailColor);
                 bool pending = value != PlayerStats.Get(s);
@@ -292,6 +304,9 @@ namespace DBZ.UI
 
         private void Update()
         {
+            // Le passif change menu ouvert (rage, PV, ennemis autour) : chiffres recalculés aussitôt
+            if (shownRage != PlayerRage.IsEnraged || shownPassiveSpeed != PlayerStats.PassiveSpeedPoints
+                || shownPassiveForce != PlayerStats.PassiveForcePoints || shownPassiveKi != PlayerStats.PassiveKiPoints) Refresh();
             if (typingStat < 0) return;
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
@@ -404,8 +419,8 @@ namespace DBZ.UI
         }
 
         // Barre de la tranche : baseUnits points validés (couleur de la stat), jusqu'à shownUnits en vert,
-        // puis jusqu'à totalUnits en or (objets) ; un point = une rangée d'un segment (4 rangées, de bas en haut)
-        private void ShowBar(int stat, int top, int baseUnits, int shownUnits, int totalUnits)
+        // puis jusqu'à totalUnits en or (objets), puis la rage dans la couleur de la stat, dans la place qui reste ; un point = une rangée d'un segment (4 rangées, de bas en haut)
+        private void ShowBar(int stat, int top, int baseUnits, int shownUnits, int totalUnits, int rageUnits)
         {
             for (int k = 0; k < SegmentCount; k++)
             {
@@ -416,7 +431,31 @@ namespace DBZ.UI
                 SetSegment(baseSegments[stat, k], barSprites[stat], top, k, 0, validated);
                 SetSegment(bonusSegments[stat, k], bonusBarSprite, top, k, validated, g);
                 SetSegment(itemSegments[stat, k], itemBarSprite, top, k, g, o);
+                int r = Mathf.Clamp(totalUnits + rageUnits - k * SegmentRows, 0, SegmentRows);
+                SetSegment(rageSegments[stat, k], barSprites[stat], top, k, o, r);
             }
+        }
+
+        // Bonus du passif (rage de Gohan, Vitesse de Trunks, ennemis autour de Goku / Vegeta) traduit en points de la stat : +50 % de dégâts = 100 points au moins en Force et en Ki
+        private static int RagePoints(int stat, int total)
+        {
+            switch (stat)
+            {
+                case PlayerStats.Force:
+                    return DamagePassivePoints(PlayerStats.MeleeDamagePerPoint, total, PlayerStats.PassiveForcePoints);
+                case PlayerStats.Ki:
+                    return DamagePassivePoints(PlayerStats.SkillDamagePerPoint, total, PlayerStats.PassiveKiPoints);
+                case PlayerStats.Speed:
+                    return Mathf.RoundToInt(PlayerStats.PassiveSpeedPoints);
+                default:
+                    return 0;
+            }
+        }
+
+        // Points du passif (ennemis autour) + rage, qui multiplie le tout
+        private static int DamagePassivePoints(float perPoint, int total, float passive)
+        {
+            return Mathf.RoundToInt(passive + (1f + perPoint * (total + passive)) * (PlayerRage.DamageMultiplier - 1f) / perPoint);
         }
 
         // Rangées r0 à r1 (depuis le bas) du segment k ; rien si r1 <= r0
@@ -456,48 +495,55 @@ namespace DBZ.UI
                     text.SetText("");
                     continue;
                 }
-                var (value, isNumber) = parts[p];
-                text.SetText(value, isNumber ? numberColor : detailColor);
+                var (value, isNumber, isRaged) = parts[p];
+                text.SetText(value, !isNumber ? detailColor : isRaged ? rageColor : numberColor);
                 text.GetComponent<RectTransform>().anchoredPosition = new Vector2(x, -(top + DetailTop));
                 // Un espace après un libellé, deux après un chiffre (avant le libellé suivant)
                 x += TextWidth(value) + 1 + (isNumber ? 2 * spacing : spacing);
             }
         }
 
-        // Effets réels pour ce nombre de points effectifs
-        private List<(string, bool)> EffectParts(int stat, int effective)
+        // Effets réels pour ce nombre de points effectifs, rage comprise : (texte, est un chiffre, augmenté par la rage)
+        private List<(string, bool, bool)> EffectParts(int stat, int effective)
         {
-            var parts = new List<(string, bool)>();
+            var parts = new List<(string, bool, bool)>();
+            bool rage = PlayerRage.IsEnraged;
+            float speed = effective + PlayerStats.PassiveSpeedPoints;
+            float force = effective + PlayerStats.PassiveForcePoints;   // Goku : ennemis autour
+            bool stronger = PlayerStats.PassiveForcePoints > 0f;
+            float energy = effective + PlayerStats.PassiveKiPoints;     // Vegeta : ennemis autour (sauf Ki max)
+            bool energized = PlayerStats.PassiveKiPoints > 0f;
+            bool faster = PlayerStats.PassiveSpeedPoints > 0f;   // rage de Gohan ou PV bas de Trunks
             switch (stat)
             {
                 case PlayerStats.Force:
-                    parts.Add(("DEGATS", false));
-                    parts.Add(("+" + Percent(PlayerStats.MeleeDamagePerPoint * effective) + "%", true));
+                    parts.Add(("DEGATS", false, false));
+                    parts.Add(("+" + Percent((1f + PlayerStats.MeleeDamagePerPoint * force) * PlayerRage.DamageMultiplier - 1f) + "%", true, rage || stronger));
                     break;
                 case PlayerStats.Ki:
                     float kiMax = 1f + PlayerStats.KiMaxPerPoint * effective;
-                    parts.Add(("KI", false));
-                    parts.Add((playerKi != null ? Mathf.RoundToInt(playerKi.BaseMax * kiMax).ToString() : "+" + Percent(kiMax - 1f) + "%", true));
-                    parts.Add(("REGENERATION", false));
-                    parts.Add(("+" + Percent(PlayerStats.KiRegenPerPoint * effective) + "%", true));
-                    parts.Add(("DEGATS", false));
-                    parts.Add(("+" + Percent(PlayerStats.SkillDamagePerPoint * effective) + "%", true));
+                    parts.Add(("KI", false, false));
+                    parts.Add((playerKi != null ? Mathf.RoundToInt(playerKi.BaseMax * kiMax).ToString() : "+" + Percent(kiMax - 1f) + "%", true, false));
+                    parts.Add(("REGENERATION", false, false));
+                    parts.Add(("+" + Percent(PlayerStats.KiRegenPerPoint * energy) + "%", true, energized));
+                    parts.Add(("DEGATS", false, false));
+                    parts.Add(("+" + Percent((1f + PlayerStats.SkillDamagePerPoint * energy) * PlayerRage.DamageMultiplier - 1f) + "%", true, rage || energized));
                     break;
                 case PlayerStats.Endurance:
                     float hpMax = 1f + PlayerStats.HealthMaxPerPoint * effective;
                     float regen = PlayerStats.BaseHealthRegen * (1f + PlayerStats.HealthRegenPerPoint * effective);
-                    parts.Add(("PV", false));
-                    parts.Add((playerHealth != null ? Mathf.RoundToInt(playerHealth.BaseMax * hpMax).ToString() : "+" + Percent(hpMax - 1f) + "%", true));
-                    parts.Add(("REGENERATION", false));
-                    parts.Add((regen.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "/S", true));
+                    parts.Add(("PV", false, false));
+                    parts.Add((playerHealth != null ? Mathf.RoundToInt(playerHealth.BaseMax * hpMax).ToString() : "+" + Percent(hpMax - 1f) + "%", true, false));
+                    parts.Add(("REGENERATION", false, false));
+                    parts.Add((regen.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "/S", true, false));
                     break;
                 default:
-                    parts.Add(("DEPLACEMENT", false));
-                    parts.Add(("+" + Percent(PlayerStats.MoveSpeedPerPoint * effective) + "%", true));
-                    parts.Add(("CRITIQUES", false));
-                    parts.Add(("+" + Percent(PlayerStats.CriticalPerPoint * effective) + "%", true));
-                    parts.Add(("DELAIS", false));
-                    parts.Add(("-" + Percent(PlayerStats.CooldownPerPoint * effective) + "%", true));
+                    parts.Add(("DEPLACEMENT", false, false));
+                    parts.Add(("+" + Percent(PlayerStats.MoveSpeedPerPoint * speed) + "%", true, faster));
+                    parts.Add(("CRITIQUES", false, false));
+                    parts.Add(("+" + Percent(PlayerStats.CriticalPerPoint * speed) + "%", true, faster));
+                    parts.Add(("DELAIS", false, false));
+                    parts.Add(("-" + Percent(PlayerStats.CooldownPerPoint * speed) + "%", true, faster));
                     break;
             }
             return parts;

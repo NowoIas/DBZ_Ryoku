@@ -24,6 +24,7 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 - Remplissages = `Image` Filled horizontal.
 - `transformedKiFills` (une par palier) : seule celle du palier actuel est affichée, sur la jauge bleue figée ; elle monte en `transformedFillDuration` 1,5 s puis suit le Ki.
 - `xpFill` : barre d'XP (voir Barre d'XP).
+- `PlayerBars > RageBar` [`RageBar`] (77,+11), 66×18, sur le bord haut du cadre : barre de rage, visible seulement si la fiche a `hasRage` ; dessinée au pixel dans une texture (12,5 img/s) : cadre `rage_cadre` / `rage_cadre_rouge` (rouge fixe pendant la rage), feu calculé (`Fire`), flamme penchée `rage_flamme` (6 img 8×9) ; les 3 images ont Read/Write coché (obligatoire) ; régénérer : `.claude/icones_competences/gohan_rage/exporter.py`. 🧪
 
 ### Traînée de PV
 - `HealthBar > Trail` : sous `Fill`, même place ; `hp_fill_trail.png` = `hp_fill` recolorée en orange.
@@ -51,7 +52,14 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 - Fusion grisée si `PlayerController.CanFuseInCurrentForm` est faux (forme seule, sans tester Ki ni sol). ✅
 - Icônes de Goku : planche `Sprites/skills.png` (194×20, Multiple, 32 PPU, Point), **cadres compris**, posée au pixel sur ceux du HUD : `skills_0` passif, `_1` Ki Blast, `_2` SSJ, `_3` fusion, `_4` Kamehameha, `_5` Genkidama, `_6` course (case 6, sans compétence), `_7` vol, `_8` SSJ3, `_9` SSJ4 ; petites 16×12, grandes 17×20. 🧪
 - Vegeta : planche `Sprites/skills_vegeta.png`, même taille, même découpage (`skills_vegeta_0` … `_9`, mêmes numéros que Goku) ; passif (`_0`) et Ki Blast (`_1`, même icône que Goku : une seule pour tous les persos, choix util.), SSJ (`_2`) et SSJ2 (`_8`) reliés ; normal → SSJ, SSJ → SSJ2, SSJ2 → SSJ2 grisée ; fusion (`_3`), course (`_6`) et vol (`_7`) reliés, copies de celles de Goku (course et vol : les mêmes pour tous les persos, choix util.) ; Final Flash (`_4`, deux gants en coupe autour de l'éclat, de face) relié ; Big Bang (`_5`, bras tendu de profil, paume contre la boule) relié ; `_9` vide (pas de 3e transfo) (24/12/2026). ✅
-- Piccolo : planche `Sprites/skills_piccolo.png`, même découpage (`skills_piccolo_0` … `_9`) ; passif (`_0`, cœur + chevrons verts : vol de vie), Ki Blast, course et vol (communs), Sans poids (`_2`, tête de face, antennes et oreilles ; même icône grisée une fois transformé), Toupie (`_4`, bras écartés, arcs blancs), Makankosappo (`_5`, rayon et spirale) reliés ; `_3` (fusion), `_8`, `_9` vides (24/12/2026). ✅ Autres persos : plus tard, un à un.
+- Piccolo : planche `Sprites/skills_piccolo.png`, même découpage (`skills_piccolo_0` … `_9`) ; passif (`_0`, cœur moitié rouge, moitié vert : PV à la place du Ki et vol de vie ; version à chevrons dans `.claude/sauvegardes/2026-12-24_piccolo_passif_chevrons/`), Ki Blast, course et vol (communs), Sans poids (`_2`, tête de face, antennes et oreilles ; même icône grisée une fois transformé), Toupie (`_4`, bras écartés, arcs blancs), Makankosappo (`_5`, rayon et spirale) reliés ; `_3` (fusion), `_8`, `_9` vides (24/12/2026). ✅ Autres persos : plus tard, un à un.
+- Gohan (enfant, ado, Ultime) : planche `Sprites/skills_gohan.png`, même découpage (`skills_gohan_0` … `_9`) ; passif (`_0`, flamme rouge à cœur jaune, couleurs de l'aura de rage), Ki Blast (`_1`), course (`_6`) et vol (`_7`) communs reliés aux 3 fiches (24/12/2026) ; SSJ (`_2`) et SSJ2 (`_8`, éclairs + mèche sur le front) : mêmes icônes pour enfant et ado (choix util. ; l'ado montre donc la SSJ2 avant Sayaman ; Ultime : SSJ toujours grisée, il ne se transforme pas), tenue violette ; Kamehameha (`_4`) = celui de Goku, relié aux 3 fiches ; Masenko (`_5`) = boule dorée + 4 croix vertes (il soigne aussi, choix util.), relié aux 3 fiches. 🧪
+- Trunks (normal, armure, enfant) : planche `Sprites/skills_trunks.png` (même découpage) ; Ki Blast (`_1`), course (`_6`), vol (`_7`) communs, SSJ (`_2`, raie au milieu, veste bleue), SSJ2 (`_8`, même tête + éclairs), épée et sang (`_4`), Burning Blast en feu (`_5`) (24/12/2026) ; armure : SSJ toujours grisée ; enfant : pas d'épée, case E vide ; passif (`_0`, 3 traits de vitesse + cœur presque vide à fond rouge sombre) relié aux 3 fiches. 🧪
+- Goten : planche `Sprites/skills_goten.png` (même découpage) ; Ki Blast (`_1`), course (`_6`), vol (`_7`) communs, Kamehameha (`_4`) de Goku, SSJ (`_2`, cheveux de Goku, kimono à manches bleues), fusion (`_3`, Goten + Trunks enfant), poing étourdissant (`_5`, de face, aura jaune), passif (`_0`, « XP » + les deux flèches de Vegeta en vert), aussi relié à Gotenks (24/12/2026). 🧪
+- Gotenks : planche `Sprites/skills_gotenks.png` (même découpage) ; communs (`_1`, `_6`, `_7`), SSJ (`_2`, cheveux de Goku, gilet gris à épaulettes jaunes), SSJ3 (`_8`), Volleyball (`_4`, ballon seul), Fantôme (`_5`, devant une explosion, sans yeux ni bouche) ; passif = `skills_goten_0` (24/12/2026). 🧪
+- Gogeta : planche `Sprites/skills_gogeta.png` (même découpage) ; communs (`_1`, `_6`, `_7`), SSJ (`_2`, mèche sur le front, gilet à épaulettes orange), SSJ4 (`_8`, cheveux rouges), Blue (`_9`, tête de la SSJ en bleu), Big Bang Kamehameha (`_4`, boule, rayon et anneau), Poing du dragon (`_5`, tête de face) ; `transformedTransformIcons` = SSJ4, SSJ4 (palier 2 sauté), Blue, Blue ; passif hérité du perso d'origine (voir `docs/fusion.md`) (24/12/2026). 🧪
+- Vegeto : planche `Sprites/skills_vegeto.png` (même découpage) ; communs (`_1`, `_6`, `_7`), SSJ (`_2`, deux mèches, Potara jaunes, tunique bleue), Toupie et lame (`_4`, lame et arc), Banshee (`_5`, quatre traits et impact) ; SSJ grisée une fois transformé ; passif hérité du perso d'origine (voir `docs/fusion.md`) (24/12/2026). 🧪
+- Transformations de Goku (`skills_2`, `_8`, `_9`) et Vegeta (`skills_vegeta_2`, `_8`) : têtes de face, même visage pour tous (24/12/2026) ; anciennes versions de profil gardées dans `.claude/sauvegardes/2026-12-24_icones_transfo_profil/` (recopier les deux planches pour revenir). ⏳
 - Icône grisée : `SkillBar.iconFrame` (`Sprites/UI/skills_cadre.png`, cadre seul) reposé par-dessus, le cadre reste doré. 🧪
 
 ### Pauses (filtre et compteur)
@@ -69,7 +77,7 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 - Contenu : nom + `[touche]`, puis la description seule (mots-clés remplacés) ; mentions FORME MAXIMALE / INDISPONIBLE gardées.
 - Valeurs lues dans les vrais réglages : `PlayerController.GetSkillDetails(SkillSlot)` (mêmes choix que la décision : rayon de la forme, toupie, épée, Volleyball, poing, fantôme, Poing du dragon, Burning Blast, Makankosappo, Genkidama / Big Bang / Masenko ; pauses × points de Vitesse) + classe `Scripts/Player/SkillDetails.cs` ; `PlayerController.Num` = 2 décimales, point.
 - Accès utilisés : `KamehamehaBeam.Damage` / `DamageInterval`, `ChargedTechnique.Damage` / `HealAmount` / `AreaText` (surchargés par `GenkidamaBall`, `BigBangBall`), `DragonFist.Damage`, `PlayerKi.KiBlastCost` / `KamehamehaCost` / `KamehamehaDrainPerSecond` / `GenkidamaCost` / `GetStage`.
-- Bonus de dégâts : `PlayerStats.SkillDamageMultiplier` (points de Ki du joueur + objets). Seul le critique existe comme boost pour l'instant.
+- Bonus de dégâts : `PlayerStats.SkillDamageMultiplier` (points de Ki du joueur + objets). × `PlayerRage.DamageMultiplier` pendant la rage de Gohan.
 - Texte en couleurs mêlées coupé aux espaces au pixel (`AddRichText` : une ligne = plusieurs `PixelText`).
 
 ### Textes : `Assets/Data/competences.yaml`
@@ -84,7 +92,7 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 | `{pause}` | pause |
 | `{duree}` | durée |
 | `{degats}` | dégâts, bonus compris |
-| `{source}` | détail « (10 base + 1 stats + 0.5 objets) » (parties à 0 omises) |
+| `{source}` | détail « (10 base + 1 stats + 0.5 objets + 5.75 rage) » (parties à 0 omises) |
 | `{intervalle}` | intervalle entre deux coups (rayons) |
 | `{degats_seconde}` | dégâts par seconde |
 | `{zone}` | zone touchée |
@@ -113,6 +121,7 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 - Icônes 9×9 dorées (palette des ornements du HUD : (73,26,25), (178,108,23), (248,208,64), (255,239,90), (252,254,236), lumière en haut à gauche) : `hud_stat_coups`, `_tech`, `_pv`, `_regpv`, `_crit`, `_ki`, `_regki`, `_depl`, `_delai`, `_attaque`.
 - Images dans `Sprites/UI/StatsPanel/` (Single, 32 PPU, Point, Full Rect) ; scripts de fabrication dans `.claude/sauvegardes/2026-12-20_hud_stats/` (`images.py`, `icones.py`, `fond_transparent.py` avec `ALPHA` 0,95, `ombres.py`).
 - Effets des stats : voir section Menu du joueur (onglet STATS).
+- Rage de Gohan : dégâts des coups / techniques, déplacement, critique, délais et vitesse d'attaque affichent le total, même couleur. 🧪
 
 ## Barre d'XP et niveaux
 
@@ -120,7 +129,7 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 - Statique, gardé entre scènes et à la mort, niveau 1 au Play ; valeurs de test. ⏳
 - 5 niveaux au plus ; XP pour passer au suivant : 100 / 150 / 200 / 250 (700 en tout).
 - Chaque niveau : +5 points de stats (`PlayerStats.AddPoints`) + message du jeu dans le chat « Niveau N ! +5 points de stats à répartir. ».
-- Tout ennemi mis K.O. par le joueur donne `XpPerKill` 100 XP, punching-ball compris (`PlayerCombat.Hit` : cible à 0 PV après le coup, pas le joueur) → 7 K.O. = niveau 5.
+- Tout ennemi mis K.O. par le joueur donne `XpPerKill` 100 XP, punching-ball compris (`PlayerCombat.Hit` : cible à 0 PV après le coup, pas le joueur) → 7 K.O. = niveau 5 ; × `CharacterData.xpMultiplier` (Goten / Gotenks : 200 XP → 4 K.O.).
 - Événements `Changed` / `LevelUp` ; niveau max : barre pleine, « MAX ».
 
 ### Barres
@@ -389,6 +398,8 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 | Vitesse | marche / course +0,1 % (pas le vol), critique +0,05 point de % (`PlayerController.CriticalChance`), pauses des compétences −0,1 % (`StartCooldown`, A / E / R), pause entre deux coups ÷ (1 + 0,1 %) (animation inchangée) |
 
 - **`Scripts/UI/StatsPanel.cs`** (sur `StatsContent`) : crée barres (Image Filled), valeurs, lignes d'effets (effet réel, vert si changé), « +n » vert des points en attente, « +n » or des objets sous la valeur (le vert se met juste à sa gauche), boutons.
+  - Rage de Gohan : DEGATS (Force, Ki) et toute la ligne VITESSE affichent le total en rouge (`rageColor` (230,36,24)) tant qu'elle dure ; bonus ajouté dans les barres Force / Ki / Vitesse, couleur de la barre (`RagePoints`, coupé à la fin de la tranche : barres pleines avec les réglages actuels) ; nombre de points inchangé. 🧪
+  - Passif de Trunks : la ligne VITESSE passe en rouge et sa barre se remplit dès le premier PV perdu (barre pleine à partir de 100 points, soit ≈ 70 % des PV) ; texte `passif` dans `competences.yaml`. 🧪
   - « + » / « − » mettent des points **en attente** (vert) ; « − » seulement sur les points en attente ; **Annuler / Valider** au-dessus de **Réinitialiser** (gratuit : tout à 0 en attente) ; quitter l'onglet ou fermer le menu = annuler.
 - **Saisie au clavier** : clic sur la valeur (zone invisible `ValueZone{s}`, x 184-219) = valeur actuelle en or + cadre doré autour du nombre et du « /n » (1 px de marge, calculé sur la largeur réelle du texte, s'élargit vers la gauche).
   - On tape la **valeur effective visée** (rangée des chiffres = touches physiques sans Maj en AZERTY, ou pavé ; 3 chiffres ; Retour arrière) ; 1er chiffre tapé = remplace la valeur ; curseur qui clignote seulement si tout est effacé.

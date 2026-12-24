@@ -327,6 +327,70 @@ namespace DBZ.Player
         [Tooltip("Ki payé en devenant fantôme (ensuite, aucune consommation ni limite de durée)")]
         [Min(0f)] public float ghostKiCost = 20f;
 
+        [Header("Passif : rage (Gohan)")]
+        [Tooltip("Coché : la jauge de rage se remplit aux coups donnés et reçus (PlayerRage) et sa barre s'affiche sur le HUD")]
+        public bool hasRage;
+        [Tooltip("Rage qui remplit la jauge et déclenche la rage")]
+        [Min(1f)] public float rageMax = 100f;
+        [Tooltip("Rage gagnée par coup donné (une boule ou un projectile compte une fois, un rayon à chaque tic)")]
+        [Min(0f)] public float ragePerHitGiven = 5f;
+        [Tooltip("Rage gagnée à chaque perte de PV (tics de poison, de brûlure et de lance-flammes compris)")]
+        [Min(0f)] public float ragePerHitReceived = 10f;
+        [Tooltip("Secondes sans combat avant que la jauge redescende")]
+        [Min(0f)] public float rageDecayDelay = 5f;
+        [Tooltip("Rage perdue par seconde hors combat")]
+        [Min(0f)] public float rageDecayPerSecond = 5f;
+        [Tooltip("Durée de la rage (secondes) : la jauge pleine se vide pendant ce temps")]
+        [Min(0.1f)] public float rageDuration = 10f;
+        [Tooltip("Dégâts × cette valeur pendant la rage (coups et techniques)")]
+        [Min(1f)] public float rageDamageMultiplier = 1.5f;
+        [Tooltip("Soins de ses techniques × cette valeur pendant la rage (Masenko : lui et ses alliés)")]
+        [Min(1f)] public float rageHealMultiplier = 1.5f;
+        [Tooltip("Vitesse pendant la rage : 1,2 = +20 % de marche et de course (200 points de Vitesse), "
+            + "et les critiques, les délais et la vitesse d'attaque de ces mêmes points")]
+        [Min(1f)] public float rageSpeedMultiplier = 1.2f;
+
+        [Header("Passif : Vitesse quand les PV baissent (Trunks)")]
+        [Tooltip("Coché : plus les PV sont bas, plus la Vitesse monte (PlayerLowHealthSpeed)")]
+        public bool hasLowHealthSpeed;
+        [Tooltip("Points de Vitesse gagnés au plus (300 = +30 % de déplacement et d'attaque, +15 points de critique, "
+            + "-30 % de délais) ; s'ajoutent au maximum de la stat")]
+        [Min(0f)] public float lowHealthSpeedPoints = 300f;
+        [Tooltip("Part des PV où le bonus est au maximum (0,1 = 10 % des PV) ; il monte en ligne droite depuis les PV pleins")]
+        [Range(0f, 0.95f)] public float lowHealthSpeedThreshold = 0.1f;
+
+        [Header("Passif : bonus par ennemi autour (Goku : Force, Vegeta : Énergie)")]
+        [Tooltip("Points de Force gagnés par ennemi proche (20 = +10 % de dégâts au corps à corps) ; s'ajoutent au maximum de la stat")]
+        [Min(0f)] public float forcePointsPerEnemy;
+        [Tooltip("Points de Ki gagnés par ennemi proche (20 = +10 % de dégâts des compétences et +20 % de recharge du Ki). "
+            + "Le Ki max ne bouge pas : la jauge sauterait à chaque ennemi qui approche")]
+        [Min(0f)] public float kiPointsPerEnemy;
+        [Tooltip("Nombre d'ennemis comptés au plus")]
+        [Min(1)] public int nearbyEnemiesMax = 5;
+        [Tooltip("Distance où un ennemi compte, en cases (carré autour du perso, diagonales comprises)")]
+        [Min(1)] public int nearbyEnemiesRange = 3;
+
+        [Header("Passif : expérience (Goten, Gotenks)")]
+        [Tooltip("XP gagnée par ennemi mis K.O. × cette valeur (1 = normal, 2 = le double)")]
+        [Min(1f)] public float xpMultiplier = 1f;
+
+        [Header("Passif hérité (fusions : Gogeta, Vegeto)")]
+        [Tooltip("Rempli : ce perso a le passif (effet, icône, texte) du perso qui a lancé la fusion ; "
+            + "sans fusion (choisi au menu F2), celui de cette fiche. Vide = son propre passif")]
+        public CharacterData inheritedPassive;
+
+        // Fiche où lire le passif : celle-ci, ou celle du perso d'origine pour une fusion.
+        // L'origine ne compte que si elle fusionne bien en ce perso (le menu peut afficher une autre fiche)
+        public CharacterData PassiveSource
+        {
+            get
+            {
+                if (inheritedPassive == null) return this;
+                var origin = PlayerState.FusionOrigin;
+                return origin != null && origin.fusionCharacter == this ? origin : inheritedPassive;
+            }
+        }
+
         [Header("Icônes des cases du HUD (vide = case vide)")]
         [Tooltip("Passif : petite case de gauche (l'icône peut dépasser vers le haut)")]
         public Sprite passiveIcon;
@@ -361,7 +425,7 @@ namespace DBZ.Player
         {
             switch (slot)
             {
-                case SkillSlot.Passive: return passiveIcon;
+                case SkillSlot.Passive: return PassiveSource.passiveIcon;
                 case SkillSlot.KiBlast: return kiBlastIcon;
                 case SkillSlot.Transform: return transformIcon;
                 case SkillSlot.Fusion: return fusionIcon;

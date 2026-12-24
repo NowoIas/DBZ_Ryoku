@@ -291,6 +291,8 @@ namespace DBZ.Combat
         // Nombre de cases déjà effacées par la traînée
         private float trail;
         private float damageTimer;
+        // Identifie chaque tic pour la rage de Gohan : tous les tics remplissent la jauge, une fois même sur plusieurs cibles
+        private object damageTick;
         // Apparition de la 1re case : début de l'ouverture, commune à tout le rayon (-1 = pas encore sorti)
         private float openStartTime = -1f;
         // Cases affichées à la dernière image, figées au relâchement pour la fermeture
@@ -866,6 +868,7 @@ namespace DBZ.Combat
             if (damageTimer > 0f)
                 return;
             damageTimer = damageInterval;
+            damageTick = new object();
 
             var health = target.GetComponentInParent<Health>();
             if (health != null)
@@ -890,7 +893,7 @@ namespace DBZ.Combat
                     candy.TryApply(candyDuration);
             }
             else if (!firedByEnemy)
-                PlayerCombat.Hit(health, damage);
+                PlayerCombat.Hit(health, damage, source: damageTick);
             else if (!health.IsDead)
                 KiDrain.Hit(health, damage, kiDrainRatio);
         }
@@ -920,6 +923,7 @@ namespace DBZ.Combat
             if (damageTimer > 0f)
                 return true;
             damageTimer = damageInterval;
+            damageTick = new object();
 
             // Une même cible peut avoir plusieurs colliders : on ne la frappe qu'une fois
             var hitTargets = new System.Collections.Generic.List<Health>();

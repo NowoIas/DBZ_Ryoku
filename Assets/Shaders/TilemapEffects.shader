@@ -151,7 +151,7 @@ Shader "DBZ/Tilemap Effects"
             // _WaterBeamTimes : x = instant du départ, z = 0 place libre / 1 rayon / 2 projectile / 3 explosion, w = 1 si fini ;
             //   y = instant de la fin (rayon), ou instant où le projectile était au point de fin
             // _WaterBeamExtras : x = distance de départ (px), y = distance maximale (px), z = durée (s), w = nombre d'anneaux ;
-            //   projectile : y = 0 → réglages _Wake* du matériau (Ki Blast)
+            //   projectile : y = 0 → réglages _Wake* du matériau (Ki Blast) ; w > 0 → trace brûlée au sol, à partir de w px du départ
             #define WATER_BEAM_COUNT 8
             float4 _WaterBeams[WATER_BEAM_COUNT];
             float4 _WaterBeamTimes[WATER_BEAM_COUNT];
@@ -361,7 +361,9 @@ Shader "DBZ/Tilemap Effects"
                         continue;
                     }
 
-                    if (times.z < 0.5 || times.z > 1.5)
+                    // Projectile qui brûle le sol (Poing du dragon) : même trace que les rayons, à partir de extras.w px de son départ
+                    bool isProjectile = times.z > 1.5;
+                    if (times.z < 0.5 || times.z > 2.5 || (isProjectile && _WaterBeamExtras[i].w <= 0.0))
                         continue;
 
                     float2 a = _WaterBeams[i].xy * 32.0 * ground;
@@ -377,7 +379,10 @@ Shader "DBZ/Tilemap Effects"
                     float alongIn = clamp(along, 0.0, len);
                     float d = length(p - a - dir * alongIn);
 
-                    float speed = _WaterBeamExtras[i].x;
+                    // Projectile : son trajet s'arrête déjà à sa position actuelle, pas d'attente du passage
+                    float speed = isProjectile ? 0.0 : _WaterBeamExtras[i].x;
+                    float lengthPixels = length(_WaterBeams[i].zw - _WaterBeams[i].xy) * 32.0;
+                    float traceStart = isProjectile ? _WaterBeamExtras[i].w * len / max(lengthPixels, 0.001) : 0.0;
                     float localAge = age;
                     if (speed > 0.0)
                         localAge -= alongIn / len * length(_WaterBeams[i].zw - _WaterBeams[i].xy) / speed;
@@ -386,7 +391,7 @@ Shader "DBZ/Tilemap Effects"
                     float sinceEnd = times.w > 0.5 ? _Time.y - times.y : 0.0;
 
                     // Trace : bande sous le rayon, de largeur irrégulière (version d'avant le sillon « B3 », remise le 2026-12-03)
-                    if (along >= 0.0 && along <= len && sinceEnd < _ScorchDuration)
+                    if (along >= traceStart && along <= len && sinceEnd < _ScorchDuration)
                     {
                         float fade = sinceEnd / max(_ScorchDuration, 0.01);
                         float width = _ScorchWidth * lerp(0.6, 1.0, GroundRandom(floor(along / 3.0), times.x));

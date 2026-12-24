@@ -93,6 +93,17 @@ namespace DBZ.Combat
         [Min(0.01f)]
         [SerializeField] private float wakeDuration = 0.6f;
 
+        [Header("Terre : trace brûlée (WaterRipples, shader des tilemaps)")]
+        [Tooltip("La tête du dragon brûle le sol à l'aller, comme les rayons (demande makesWaterRipples : même suivi du trajet)")]
+        [SerializeField] private bool scorchesGround = true;
+        [Tooltip("Début de la trace depuis le centre de la case de Gogeta (pixels) : 16 = au bord de sa case")]
+        [Min(1f)]
+        [SerializeField] private float scorchStartPixels = 16f;
+        [Tooltip("Teinte du bout de la trace, qui refroidit vite (or du dragon)")]
+        [SerializeField] private Color scorchTipColor = new Color(0.97f, 0.76f, 0.1f, 1f);
+        [Tooltip("À gauche / droite : trace descendue sous le poing (pixels) ; -1 = réglage du matériau, comme les rayons (14)")]
+        [SerializeField] private float scorchDropPixels = -1f;
+
         [Header("Affichage")]
         [SerializeField] private string sortingLayerName = "player";
         [Tooltip("Rang des boules dans la tranche de leur niveau (1 = techniques) ; la tête est un rang au-dessus")]
@@ -176,9 +187,10 @@ namespace DBZ.Combat
                     CheckPath();
                     if (distance >= endDistance)
                         distance = endDistance;
-                    // Sillage de l'aller : chaque point du trajet lance sa vague au passage de la tête
+                    // Sillage sur l'eau et trace brûlée sur la terre, à l'aller : chaque point du trajet lance sa vague au passage de la tête
                     if (makesWaterRipples)
-                        WaterRipples.SetProjectile(this, origin, origin + direction * distance, wakeStartPixels, wakeRangePixels, wakeDuration);
+                        WaterRipples.SetProjectile(this, origin, origin + direction * distance, wakeStartPixels, wakeRangePixels, wakeDuration,
+                            scorchesGround ? scorchStartPixels : 0f, scorchTipColor, scorchDropPixels);
                     if (distance >= endDistance)
                     {
                         // Fin de l'aller : le sillage finit de s'écarter, rien au retour (choix util.)
@@ -238,7 +250,7 @@ namespace DBZ.Combat
                 if (health != null && !health.IsDead && !hitTargets.Contains(health))
                 {
                     hitTargets.Add(health);
-                    PlayerCombat.Hit(health, damage);
+                    PlayerCombat.Hit(health, damage, source: this);
                 }
                 if (canDestroyObstacles && hit.TryGetComponent(out DestructibleTilemap destructibles))
                     destructibles.TakeDamage(center, damage);

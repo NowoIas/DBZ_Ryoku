@@ -105,6 +105,10 @@ GameObject:
   - component: {fileID: 6365386621956171336}
   - component: {fileID: 9062982845962667068}
   - component: {fileID: 65204681041612894}
+  - component: {fileID: 8973438623076102234}
+  - component: {fileID: 1321908000797431465}
+  - component: {fileID: 7783540571359336534}
+  - component: {fileID: 2397882520637796067}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -216,20 +220,6 @@ MonoBehaviour:
   chargedTechniquePrefab: {fileID: 239795273294945934, guid: 8586865d0c7b2ec4992bbdd268931ba6, type: 3}
   projectileSpawnOffset: 0.75
   character: {fileID: 11400000, guid: 19fab6bbccdf40b49ba9a105b1cfeff3, type: 2}
-  testCharacters:
-  - {fileID: 11400000, guid: 19fab6bbccdf40b49ba9a105b1cfeff3, type: 2}
-  - {fileID: 11400000, guid: 08c37b72e41db894daba5cc4592fdca3, type: 2}
-  - {fileID: 11400000, guid: 8edd27cfeca14664ca6e2284e968f7b7, type: 2}
-  - {fileID: 11400000, guid: 703af1b25b0dd274882a8569d5808f38, type: 2}
-  - {fileID: 11400000, guid: 9a39d5a74ebf041439923983a33237b0, type: 2}
-  - {fileID: 11400000, guid: c3bf5125a2d3dbb4897c5c058ff24745, type: 2}
-  - {fileID: 11400000, guid: 37e1855be7e4cc14cbe7d1e6efe9d7df, type: 2}
-  - {fileID: 11400000, guid: 27e22086d8ad7384399fdec45f53b178, type: 2}
-  - {fileID: 11400000, guid: f3154729bad72be439360c59c291997e, type: 2}
-  - {fileID: 11400000, guid: f0d1a2e20bcaf9a4b9476fdcd8d1f151, type: 2}
-  - {fileID: 11400000, guid: effcc00ccff5d0b45abbabaac6622a1b, type: 2}
-  - {fileID: 11400000, guid: b62191a1d07e2d14fa4d408852392a7a, type: 2}
-  - {fileID: 11400000, guid: 55e8ae50f6f87fd45b1b3fb30a806d5e, type: 2}
   transformFramesPerSecond: 7
   detransformSpeed: 1.5
   sortingOrderPerLevel: 0000000004000000i
@@ -1326,3 +1316,56 @@ MonoBehaviour:
   - {fileID: 1323207818, guid: 3ba99bff773632a4e9767f723bd96723, type: 3}
   framesPerSecond: 30
   feetOffset: -0.4375
+--- !u!114 &8973438623076102234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db65953ac7eaf434a934109e4b54f1f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.PlayerRage
+--- !u!114 &1321908000797431465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a07a0e7c13a70c4ca1b1163b1441a0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.PlayerRageAura
+  flameMaterial: {fileID: 2100000, guid: 3da89d97d6bab4445997a19cea6467c8, type: 2}
+  flameSizeCells: 3
+  auraMaterial: {fileID: 2100000, guid: bd49ed3f42282474292cbc9c4354fa1e, type: 2}
+  auraSizeCells: 2
+  fadeDuration: 0.2
+--- !u!114 &7783540571359336534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e97ef0208ad5b0c41aabe9efcb20fb36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.PlayerLowHealthSpeed
+--- !u!114 &2397882520637796067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383698867614165709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95a4b679450051d40bebca997443548f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.PlayerNearbyEnemies

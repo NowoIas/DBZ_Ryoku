@@ -30,6 +30,7 @@ MonoBehaviour:
   transformHealthCost: 10
   spinOnE: 0
   spinHitsDiagonals: 0
+  meleeHealRatio: 0
   spinHealthCost: 5
   spinKiCost: 5
   spinHealRatio: 0.5
@@ -91,15 +92,24 @@ MonoBehaviour:
   ghostController: {fileID: 0}
   transformedGhostControllers: []
   ghostKiCost: 20
-  passiveIcon: {fileID: 0}
-  kiBlastIcon: {fileID: 0}
-  transformIcon: {fileID: 0}
+  hasRage: 1
+  rageMax: 100
+  ragePerHitGiven: 5
+  ragePerHitReceived: 10
+  rageDecayDelay: 5
+  rageDecayPerSecond: 5
+  rageDuration: 10
+  rageDamageMultiplier: 1.5
+  rageSpeedMultiplier: 1.2
+  passiveIcon: {fileID: -7206241570929824868, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
+  kiBlastIcon: {fileID: -928598323800384314, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
+  transformIcon: {fileID: -6461229300867877119, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
   transformedTransformIcons: []
   fusionIcon: {fileID: 0}
-  beamIcon: {fileID: 0}
-  chargedIcon: {fileID: 0}
-  extraIcon: {fileID: 0}
-  flyIcon: {fileID: 0}
+  beamIcon: {fileID: 1369040618, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
+  chargedIcon: {fileID: -1547450898, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
+  extraIcon: {fileID: -1365441919, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
+  flyIcon: {fileID: -1683626893, guid: c4ee70d1ea86f3a46aff987532d26742, type: 3}
   selectionHead: {fileID: 21300000, guid: ec04c942d76005c48b26d36fb9344cc9, type: 3}
   formLabels: []
   formPreviewSprites: []

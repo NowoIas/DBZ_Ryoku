@@ -547,6 +547,27 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `TigerBandit2` (violet) | 90 | 9 | bombe 16 dégâts, toutes les 4 s | 4 | 6-10 |
 | `TigerBandit3` (rouge) | 120 | 11 | bombe 20 dégâts, toutes les 3,5 s | 4,5 | 8-12 |
 
+### Bomber / MadBomber / Grenadier
+- Même fonctionnement que le TigerBandit (corps à corps + `BombThrow`) ; une version par couleur dans `Bomber/Vert|Blanc|Orange/` (Sprites / Animation / Prefabs) 🧪.
+- Par version : planche 224×128 (`bomber_`, `madbomber_`, `grenadier_<dir>_<col>`) + `s1.png` 128×128 (`s1_<dir>_<col>`), réglages + découpage du TigerBandit orange ; 12 clips + `<Nom>.overrideController` ; silhouettes identiques, seules les couleurs changent.
+- Bombe : image `TigerBandit/p1.png` partagée (ne pas la déplacer ni la supprimer sans les Bomber).
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Bomber` (vert) | 60 | 7 | bombe 12 dégâts, toutes les 5 s | 4 | 4-8 |
+| `MadBomber` (blanc) | 90 | 9 | bombe 16 dégâts, toutes les 4 s | 4 | 6-10 |
+| `Grenadier` (orange) | 120 | 11 | bombe 20 dégâts, toutes les 3,5 s | 4,5 | 8-12 |
+
+### Criminal / Hooligan / Rapscallion
+- Corps à corps sans rien de spécial ; même silhouette recolorée (crête verte, noire, orange) 🧪.
+- `Criminal/` (Sprites / Animation / Prefabs, les 3 au même niveau) : planches 224×128 = disposition de l'Alligator, ses réglages + découpage (`criminal_`, `hooligan_`, `rapscallion_<dir>_<col>`) ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de l'Alligator.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Criminal` (vert) | 40 | 6 | — | 3,5 | 3-6 |
+| `Hooligan` (noir) | 60 | 8 | — | 4 | 4-7 |
+| `Rapscallion` (orange) | 85 | 10 | — | 4 | 6-10 |
+
 ### Triceratops / TriceratopsKing
 - Corps à corps sans rien de spécial.
 - `Triceratops/Triceratops.png` 224×128 = disposition de l'Alligator (7 col. 32×32 : attente, marche 1-4, coup de tête 5-6 ; droite dessinée), réglages + découpage de l'Alligator (`triceratops_<dir>_<col>`, pivot centré) ; 12 clips + `Triceratops.overrideController` ; prefab `Triceratops/Triceratops` (copie de l'Alligator). ✅
@@ -639,7 +660,7 @@ Deux boss en même temps, une barre de vie chacun (barres empilées, voir `docs/
 
 ## Rangement des déclinaisons
 - Toutes les versions d'un même ennemi dans un seul dossier (Sprites, Animation, Prefabs) ; un sous-dossier par version si les noms de fichiers se répètent (`s1.png`…) ; fichiers communs à la racine (comme Freezer).
-- Exemples : `Destroyer/` = `p1.png` (flammes communes) + `Rouge/`, `Vert/`, `Or/` ; `Eggbot/` = 4 planches au même niveau (noms différents) ; `Ladybug/Rouge|Bleu|Vert/`, `Ninja/Bleu|Rouge/` (+ `p1.png`, `Shuriken` à la racine), `TigerBandit/Orange|Violet|Rouge/` (+ `p1.png`), `Henchman/` et `Wolf/` au même niveau.
+- Exemples : `Destroyer/` = `p1.png` (flammes communes) + `Rouge/`, `Vert/`, `Or/` ; `Eggbot/` = 4 planches au même niveau (noms différents) ; `Ladybug/Rouge|Bleu|Vert/`, `Ninja/Bleu|Rouge/` (+ `p1.png`, `Shuriken` à la racine), `TigerBandit/Orange|Violet|Rouge/` (+ `p1.png`), `Bomber/Vert|Blanc|Orange/`, `Henchman/`, `Wolf/` et `Criminal/` au même niveau.
 - Familles de boss (Cell…, Buu…) laissées séparées.
 - Déplacements faits depuis Unity (liens gardés).
 

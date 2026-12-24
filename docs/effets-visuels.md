@@ -72,6 +72,7 @@ Une tuile est marquée dans son propre fichier (`Tile.color` + `LockColor`) : la
 - Rayons gauche / droite : bande descendue de `_ScorchDrop` 14 px d'écran (× |direction x|) ; haut / bas inchangés ✅
 - Décalage par rayon : `KamehamehaBeam.scorchDropPixels` (−1 = `_ScorchDrop` ; Final Flash / Yakon 20), envoyé dans `_WaterBeamColors.w` (÷ `_Flatten`).
 - Bout teinté discrètement de la couleur du rayon : centre de la bande, `_ScorchTipPixels` 32 px derrière le bout, force `_ScorchTipStrength` 0,35, refroidi en `_ScorchTipCool` 0,35 s ; couleur `KamehamehaBeam.scorchTipColor` : cyan (96,248,248), Final Flash / Yakon (248,208,0), Makankosappo (222,0,140) ⏳
+- Poing du dragon (`DragonFist`) : même trace, sous la tête à l'aller seulement, dans la même place que son sillage d'eau (`SetProjectile(…, scorchStartPixels)` → `_WaterBeamExtras.w` > 0) ; champs `scorchesGround`, `scorchStartPixels` 16, `scorchTipColor` or, `scorchDropPixels` −1 ; demande `makesWaterRipples` ⏳
 - `_AshColor` présent, sans effet (`ash` à 0).
 - Version « sillon » (creusée) sauvegardée dans `.claude/sauvegardes/2026-12-03_sillon_rayons/` : recopier le `.shader` pour y revenir.
 

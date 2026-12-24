@@ -23,9 +23,9 @@ namespace DBZ.World
         // y = instant de la fin (rayon), ou instant où le projectile était au point de fin
         private static readonly Vector4[] times = new Vector4[MaxBeams];
         // x = distance de départ (px), y = distance maximale (px), z = durée (s), w = nombre d'anneaux
-        // (projectile : y = 0 → réglages du matériau ; rayon : x = vitesse d'avancée en cases par seconde)
+        // (projectile : y = 0 → réglages du matériau, w > 0 → trace brûlée à partir de w px ; rayon : x = vitesse d'avancée en cases par seconde)
         private static readonly Vector4[] extras = new Vector4[MaxBeams];
-        // Rayons : couleur du bout du sillon brûlé (xyz) et décalage du sillon vers le bas en pixels (w, < 0 = celui du matériau)
+        // Rayons et projectiles qui brûlent le sol : couleur du bout du sillon brûlé (xyz) et décalage du sillon vers le bas en pixels (w, < 0 = celui du matériau)
         private static readonly Vector4[] colors = new Vector4[MaxBeams];
         // Rayon qui tient chaque place tant qu'il tire (null : place libre, ou vagues en train de s'éteindre)
         private static readonly Object[] owners = new Object[MaxBeams];
@@ -80,9 +80,11 @@ namespace DBZ.World
 
         // Appelé à chaque image par un projectile en vol : son trajet, du départ à sa position actuelle.
         // Sillage propre au tir (grosse boule) : la vague part à startPixels de la ligne du tir (bord de la boule),
-        // s'écarte jusqu'à rangePixels en duration secondes ; rangePixels = 0 : réglages du matériau (Ki Blast)
+        // s'écarte jusqu'à rangePixels en duration secondes ; rangePixels = 0 : réglages du matériau (Ki Blast).
+        // scorchStartPixels > 0 : trace brûlée sur la terre comme sous un rayon, à partir de cette distance du départ
         public static void SetProjectile(Object owner, Vector2 start, Vector2 current,
-            float startPixels = 0f, float rangePixels = 0f, float duration = 0f)
+            float startPixels = 0f, float rangePixels = 0f, float duration = 0f,
+            float scorchStartPixels = 0f, Color scorchTipColor = default, float scorchDropPixels = -1f)
         {
             int slot = SlotOf(owner);
             if (slot < 0)
@@ -93,7 +95,8 @@ namespace DBZ.World
                 owners[slot] = owner;
                 times[slot] = new Vector4(Time.time, Time.time, 2f, 0f);
             }
-            extras[slot] = new Vector4(startPixels, rangePixels, duration, 0f);
+            extras[slot] = new Vector4(startPixels, rangePixels, duration, scorchStartPixels);
+            colors[slot] = new Vector4(scorchTipColor.r, scorchTipColor.g, scorchTipColor.b, scorchDropPixels);
             beams[slot] = new Vector4(start.x, start.y, current.x, current.y);
             times[slot].y = Time.time;
             Upload();

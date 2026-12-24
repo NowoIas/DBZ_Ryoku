@@ -31,6 +31,7 @@ RectTransform:
   - {fileID: 2002334568769572515}
   - {fileID: 1797082067266757274}
   - {fileID: 4353278482885273396}
+  - {fileID: 6637414236773764437}
   - {fileID: 8927219043744208141}
   - {fileID: 609383682847828716}
   - {fileID: 7801662877958122859}
@@ -3979,6 +3980,117 @@ RectTransform:
   m_AnchoredPosition: {x: 152, y: -10}
   m_SizeDelta: {x: 15, y: 18}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &3159917176478059740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6637414236773764437}
+  - component: {fileID: 835841921548286927}
+  - component: {fileID: 3228280928400488271}
+  - component: {fileID: 3723016661922404308}
+  m_Layer: 0
+  m_Name: RageBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6637414236773764437
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3159917176478059740}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2822904821736096821}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 77, y: 11}
+  m_SizeDelta: {x: 66, y: 18}
+  m_Pivot: {x: 0, y: 1}
+--- !u!222 &835841921548286927
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3159917176478059740}
+  m_CullTransparentMesh: 1
+--- !u!114 &3228280928400488271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3159917176478059740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!114 &3723016661922404308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3159917176478059740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 072578fd616fc6a41bfa5a99c17ce84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.UI.RageBar
+  frameTexture: {fileID: 2800000, guid: 2823dd8d8d6bf87428b10ab6ef4890c3, type: 3}
+  enragedFrameTexture: {fileID: 2800000, guid: 5df9a29e741ff40489bff73c73b5c56e, type: 3}
+  flameTexture: {fileID: 2800000, guid: 928967781fc9e6a4f85db31e379a68dc, type: 3}
+  flameFrames: 6
+  inside:
+    x: 3
+    y: 3
+    width: 52
+    height: 3
+  flameAnchor: 3
+  flameMinPixels: 3
+  framesPerSecond: 12.5
+  fillSpeed: 1
+  fireColors:
+  - serializedVersion: 2
+    rgba: 4278848122
+  - serializedVersion: 2
+    rgba: 4279506120
+  - serializedVersion: 2
+    rgba: 4280171263
+  - serializedVersion: 2
+    rgba: 4280191743
+  - serializedVersion: 2
+    rgba: 4282176255
+  - serializedVersion: 2
+    rgba: 4286509302
 --- !u!1 &3213774437247561186
 GameObject:
   m_ObjectHideFlags: 0

@@ -80,5 +80,13 @@ MonoBehaviour:
   kiCost: 30
   cooldown: 1.5
   launchAnimationTime: 0.5
+  makesWaterRipples: 1
+  wakeStartPixels: 12
+  wakeRangePixels: 32
+  wakeDuration: 0.6
+  scorchesGround: 1
+  scorchStartPixels: 16
+  scorchTipColor: {r: 0.97, g: 0.76, b: 0.1, a: 1}
+  scorchDropPixels: -1
   sortingLayerName: player
   sortingOrder: 1

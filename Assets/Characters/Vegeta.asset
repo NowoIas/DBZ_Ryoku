@@ -32,6 +32,7 @@ MonoBehaviour:
   transformHealthCost: 10
   spinOnE: 0
   spinHitsDiagonals: 0
+  meleeHealRatio: 0
   spinHealthCost: 5
   spinKiCost: 5
   spinHealRatio: 0.5
@@ -262,6 +263,25 @@ MonoBehaviour:
   ghostController: {fileID: 0}
   transformedGhostControllers: []
   ghostKiCost: 20
+  hasRage: 0
+  rageMax: 100
+  ragePerHitGiven: 5
+  ragePerHitReceived: 10
+  rageDecayDelay: 5
+  rageDecayPerSecond: 5
+  rageDuration: 10
+  rageDamageMultiplier: 1.5
+  rageHealMultiplier: 1.5
+  rageSpeedMultiplier: 1.2
+  hasLowHealthSpeed: 0
+  lowHealthSpeedPoints: 300
+  lowHealthSpeedThreshold: 0.1
+  forcePointsPerEnemy: 0
+  kiPointsPerEnemy: 20
+  nearbyEnemiesMax: 5
+  nearbyEnemiesRange: 3
+  xpMultiplier: 1
+  inheritedPassive: {fileID: 0}
   passiveIcon: {fileID: -1532366422549608532, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
   kiBlastIcon: {fileID: -1446487656, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
   transformIcon: {fileID: 877315875, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}

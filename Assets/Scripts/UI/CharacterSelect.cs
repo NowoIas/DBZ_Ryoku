@@ -356,9 +356,10 @@ namespace DBZ.UI
             if (data == null) return "";
             if (selectedSkill >= 0)
             {
-                string name = SkillTexts.Get(data.name, SlotKeys[selectedSkill], "nom");
+                var sheet = Skills[selectedSkill] == SkillSlot.Passive ? data.PassiveSource : data;
+                string name = SkillTexts.Get(sheet.name, SlotKeys[selectedSkill], "nom");
                 if (name.Length == 0) name = SlotKeys[selectedSkill];
-                string summary = SkillTexts.Get(data.name, SlotKeys[selectedSkill], "resume");
+                string summary = SkillTexts.Get(sheet.name, SlotKeys[selectedSkill], "resume");
                 return (summary.Length > 0 ? $"{name} : {summary}" : name).ToUpperInvariant();
             }
             if (selectedForm == 0) return "NORMAL : FORME DE BASE";

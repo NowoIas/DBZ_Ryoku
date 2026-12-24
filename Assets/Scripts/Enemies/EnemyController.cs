@@ -215,11 +215,13 @@ namespace DBZ.Enemies
         private void OnEnable()
         {
             Active.Add(this);
+            EnemyCensus.Add(health, spriteRenderer);
         }
 
         private void OnDisable()
         {
             Active.Remove(this);
+            EnemyCensus.Remove(health);
         }
 
         private void Awake()

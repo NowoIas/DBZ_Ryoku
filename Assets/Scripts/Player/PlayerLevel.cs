@@ -23,6 +23,15 @@ namespace DBZ.Player
         public static event Action Changed;
         public static event Action<int> LevelUp;              // nouveau niveau
 
+        // Ennemi mis K.O. par le joueur : XP × passif du perso joué à cet instant (Goten, Gotenks : le double)
+        public static void AddKillXp()
+        {
+            var tagged = GameObject.FindWithTag("Player");
+            var player = tagged != null ? tagged.GetComponent<PlayerController>() : null;
+            float multiplier = player != null && player.character != null ? player.character.PassiveSource.xpMultiplier : 1f;
+            AddXp(Mathf.RoundToInt(XpPerKill * multiplier));
+        }
+
         public static void AddXp(int amount)
         {
             if (amount <= 0 || IsMax) return;

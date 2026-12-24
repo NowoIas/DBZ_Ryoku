@@ -169,8 +169,11 @@ namespace DBZ.Enemies
             controller.IsPaused = false;
         }
 
+        private void OnEnable() => EnemyCensus.Add(health, spriteRenderer);
+
         private void OnDisable()
         {
+            EnemyCensus.Remove(health);
             StopAllCoroutines();
             for (int i = hopping.Count - 1; i >= 0; i--)
                 Land(hopping[i]);

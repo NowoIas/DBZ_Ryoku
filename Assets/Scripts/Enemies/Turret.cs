@@ -65,6 +65,9 @@ namespace DBZ.Enemies
         private float appearStart = -1f;
         private float nextFireTime;
 
+        private void OnEnable() => EnemyCensus.Add(health, spriteRenderer);
+        private void OnDisable() => EnemyCensus.Remove(health);
+
         private void Awake()
         {
             health = GetComponent<Health>();

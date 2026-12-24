@@ -1020,7 +1020,7 @@ public class PlayerController : MonoBehaviour
                 if (targetHealth != null && !targetHealth.IsDead && hitTargets.Add(targetHealth))
                 {
                     float before = targetHealth.Current;
-                    PlayerCombat.Hit(targetHealth, meleeDamage);
+                    PlayerCombat.Hit(targetHealth, meleeDamage, source: hitTargets);
                     dealt += before - targetHealth.Current;
                 }
 
@@ -1672,7 +1672,7 @@ public class PlayerController : MonoBehaviour
                     d.cooldown = Reduced(chargedPrefab.Cooldown);
                     d.damage = chargedPrefab.Damage;
                     d.area = chargedPrefab.AreaText;
-                    if (chargedPrefab.HealAmount > 0f) d.heal = Num(chargedPrefab.HealAmount) + " PV";
+                    if (chargedPrefab.HealAmount > 0f) d.heal = Num(chargedPrefab.HealAmount * PlayerRage.HealMultiplier) + " PV";
                 }
                 else d.exists = false;
                 break;
@@ -1695,6 +1695,25 @@ public class PlayerController : MonoBehaviour
                 break;
             case SkillSlot.Fly:
                 d.extra = $"BLOQUE {Num(flyCombatLockout)} S APRES UN COMBAT";
+                break;
+            case SkillSlot.Passive:
+                data = data.PassiveSource;
+                if (data.hasRage)
+                    d.extra = $"DEGATS +{Num((data.rageDamageMultiplier - 1f) * 100f)} %, SOINS +{Num((data.rageHealMultiplier - 1f) * 100f)} %, VITESSE +{Num((data.rageSpeedMultiplier - 1f) * 100f)} % PENDANT {Num(data.rageDuration)} S";
+                else if (data.hasLowHealthSpeed)
+                    d.extra = $"+{Num(data.lowHealthSpeedPoints * PlayerStats.MoveSpeedPerPoint * 100f)} % A {Num(data.lowHealthSpeedThreshold * 100f)} % DE PV";
+                else if (data.forcePointsPerEnemy > 0f || data.kiPointsPerEnemy > 0f)
+                {
+                    d.area = $"{data.nearbyEnemiesRange} CASES";
+                    d.extra = data.forcePointsPerEnemy > 0f
+                        ? $"+{Num(data.forcePointsPerEnemy * PlayerStats.MeleeDamagePerPoint * 100f)} % DE DEGATS AU CORPS A CORPS"
+                        : $"+{Num(data.kiPointsPerEnemy * PlayerStats.SkillDamagePerPoint * 100f)} % DE DEGATS DES COMPETENCES ET +{Num(data.kiPointsPerEnemy * PlayerStats.KiRegenPerPoint * 100f)} % DE RECHARGE DU KI";
+                    d.extra += $" PAR ENNEMI ({data.nearbyEnemiesMax} AU PLUS)";
+                }
+                else if (data.xpMultiplier > 1f)
+                    d.extra = $"{Num(data.xpMultiplier)} FOIS PLUS D'EXPERIENCE";
+                else if (data.meleeHealRatio > 0f)
+                    d.extra = $"{Num(data.meleeHealRatio * 100f)} % DES DEGATS";
                 break;
             case SkillSlot.Extra:
                 d.exists = false;
@@ -2083,7 +2102,8 @@ public class PlayerController : MonoBehaviour
             if (hitTargets.Add(targetHealth))
             {
                 float before = targetHealth.Current;
-                PlayerCombat.Hit(targetHealth, damage, isCritical, isBasicMelee);
+                // La liste des cibles est neuve à chaque coup : elle l'identifie (rage : un coup compte une fois)
+                PlayerCombat.Hit(targetHealth, damage, isCritical, isBasicMelee, hitTargets);
                 dealt += Mathf.Max(0f, before - targetHealth.Current);
                 // Toute cible frappée, même alliée ou mise K.O. par ce coup (effet d'impact)
                 onAnyHit?.Invoke(targetHealth);

@@ -104,7 +104,21 @@
 - Petite boule : rangée du milieu seulement. Haut / bas tournés, gauche retournée.
 - Limite : passe sur le décor peint des `Decor`.
 
+## Passifs par ennemi autour (`PlayerNearbyEnemies`, prefab `Player`) 🧪
+
+| Perso | Nom | Champ de la fiche | Par ennemi | Au plus (5 ennemis) |
+|---|---|---|---|---|
+| Goku | Zone de Pression | `forcePointsPerEnemy` 20 | dégâts au corps à corps +10 % | +100 points, +50 % |
+| Vegeta | Fierté des saiyans | `kiPointsPerEnemy` 20 | dégâts des compétences +10 %, recharge du Ki +20 % | +100 points, +50 % et +100 % |
+
+- Points en plus du maximum de 300 (`PlayerStats.PassiveForcePoints`, `PassiveKiPoints`) ; le Ki max ne bouge pas (la jauge sauterait).
+- Zone : `nearbyEnemiesRange` 3 cases, en carré, diagonales comprises, tous niveaux de hauteur ; `nearbyEnemiesMax` 5.
+- Compte les ennemis vivants et visibles inscrits à `EnemyCensus` (`EnemyController`, `Blister`, `Turret`) ; ni punching-balls, ni alliés, ni morceaux de Kid Buu. Un ennemi sans `EnemyController` doit s'y inscrire.
+
 ## Piccolo (paie en PV)
+
+- Passif « Régénération Namek » = paiement en PV + vol de vie au corps à corps et à la toupie (E) ; texte dans `competences.yaml`.
+
 
 - `Normal/` : 41 `piccolo_*` (`kamehameha_*` = `s3` img 0, 4 img/s ; `kamehameha_fire_*` = `s3` 1-2, 8 img/s ; `spin_*` = `s2` 6 img 12 img/s) + `piccolo_transform` (`tr1` 4 img) + `Piccolo.overrideController` (`genkidama`, `detransform` non remplacés).
 - `Noweight/` : 41 `piccolo_noweight_*` + `piccolo_noweight_detransform` (`tr0` 4 img 6 img/s) + `PiccoloNoweight.overrideController`.
@@ -134,6 +148,15 @@
 - Masenko (copie de `Genkidama`, même `GenkidamaBall`, mêmes réglages : charge au-dessus, cible, cloche, 3×3, 50 dégâts, 50 Ki ; voir `docs/techniques.md`) : images `masenko` / `masenko_charge`, impact `MasenkoImpact` (copie de `GenkidamaImpact`), pose `s3` ✅.
 - Soins du Masenko : `GenkidamaBall.healAmount` 20 (0 sur Genkidama) → soigne le joueur (layer `Player` via `healLayers`, tag `Player`) + alliés des 9 cases à leur niveau ; ennemis frappés quand même ✅.
 
+### Passif « Colère Intérieure » (rage, `CharacterData.hasRage`, fiches `Gohan`, `GohanAdo`, `GohanUlt`, mêmes réglages) 🧪
+
+- `PlayerRage` (prefab `Player`, jauge statique gardée aux portes) : +5 par coup donné (`ragePerHitGiven`), +10 à **chaque** perte de PV, tics de poison / brûlure / lance-flammes compris (`ragePerHitReceived`, choix util.) ; baisse de 5/s après 5 s sans combat (`rageDecayDelay`, `rageDecayPerSecond`).
+- Un coup, un projectile ou une boule compte une seule fois ; un rayon compte à **chaque tic** (0,25 s, choix util. : jauge pleine en 20 tics ≈ 5 s) ; `PlayerCombat.Hit(…, source: …)` : tout nouveau tir du joueur doit donner sa `source`, sinon il ne remplit pas la jauge.
+- Pleine (`rageMax` 100) : rage automatique pendant 10 s (`rageDuration`), sans recharge pendant ce temps, puis 0 ; dégâts × 1,5 ; soins des techniques × 1,5 (`rageHealMultiplier`, Masenko : 20 → 30 PV) ; `rageSpeedMultiplier` 1,2 = **+200 points de Vitesse** (`PlayerRage.SpeedPoints`, au-delà du maximum de 300) : déplacement et vitesse d'attaque +20 %, critique +10 points de %, délais −20 % (choix util. : toutes les stats de Vitesse).
+- Gardée à la transformation ; 0 à la mort et au changement de perso ; aucun bonus avant le max.
+- Aura : `PlayerRageAura` (matériaux `RageFlame` et `RageAura` de C17 / C18). Barre : voir `docs/ui.md`.
+- Aura au même ordre d'affichage que le perso, triée un rien plus haut que lui (`SortStep`) : devant un perso de la case du dessus, derrière un perso de la case du dessous.
+
 ## Gohan ado
 
 - `Normal/` : 41 `gohanado_*` + `gohanado_transform` + `GohanAdo.overrideController`.
@@ -153,6 +176,12 @@
 - `trunks_kamehameha_fire_*` : image 4 absente → image 0 (jamais joués).
 - `TrunksSSJ` : 49 `trunks_ssj_*` (sprites `SSJ/`, rebranchés le 23/12/2026 ✅) + `trunks_ssj_detransform` (6 img/s) + `trunks_ssj_transform` (transformation SSJ → SSJ2 : `SSJ2/tr1` 8 img 4 img/s, depuis le 23/12/2026 ; l'ancienne `SSJ/tr1` n'existe plus) sur `transform` ✅.
 - `TrunksSSJ2` (palier 2, jauge orange) : 49 `trunks_ssj2_*` (copies des `trunks_ssj_*`, sprites `SSJ2/` de même nom, planches redessinées par l'util. le 22/12/2026) + `trunks_ssj2_detransform` (`SSJ2/tr0` 4 img 6 img/s) + `trunks_ssj2_sword_critical_*` (`SSJ2/s2c` 4 img 12 img/s) ; éclairs or de Vegeta SSJ2 à la transformation et petits éclairs permanents (voir `docs/effets-visuels.md`) ✅ ; `transform` = `trunks_ssj_transform` (jamais joué) ; mêmes techniques ✅.
+
+### Passif « Protecteur du monde en Ruine » (`CharacterData.hasLowHealthSpeed`, fiches `Trunks`, `TrunksArmored`, `TrunksChild`, mêmes réglages) 🧪
+
+- `PlayerLowHealthSpeed` (prefab `Player`) : plus les PV sont bas, plus la Vitesse monte, en ligne droite de 0 (PV pleins) à `lowHealthSpeedPoints` 300 à `lowHealthSpeedThreshold` 10 % des PV ou moins ; calculé à la lecture, toutes formes, 0 à la mort.
+- +300 points = déplacement et vitesse d'attaque +30 %, critique +15 points de %, délais −30 % ; s'ajoutent au maximum de la stat (`PlayerStats.PassiveSpeedPoints` = rage de Gohan + ce passif).
+- Trunks enfant ne l'a pas (choix util.). Affichage STATS / HUD comme la rage : voir `docs/ui.md`.
 
 ### Épée (`swordOnE`, coroutine `Sword`, état `Sword`)
 
@@ -235,11 +264,12 @@
 | Mur | bout calculé au lancement ; impact case d'avant, sans dégâts |
 | Ennemi | cherché chaque image jusqu'à 1 case au-delà de la tête ; mordu sur sa case |
 | Coût / pause | `kiCost` 30 (recharge coupée), `cooldown` 1,5 s |
+| Trace | bande brûlée au sol à l'aller, effacée en 2 s (`scorchesGround`, voir `docs/effets-visuels.md`) ⏳ |
 | Décalages | px par direction (boules, tête), relus chaque image |
 
 ### Fusion
 
-- Gogeta naît de la fusion Goku / Vegeta : voir `docs/fusion.md`.
+- Gogeta naît de la fusion Goku / Vegeta : voir `docs/fusion.md` ; passif du perso d'origine (« Passif hérité »).
 
 ## Gotenks
 
@@ -252,7 +282,7 @@
 ### Volleyball (`projectileOnE`, coroutine `ProjectileOnE`) ✅
 
 - État `SpecialShot` = `s2`, un appui, `projectileOnEKiCost` 15, `projectileOnECooldown` 1.
-- Prefab (copie de `KiBlast`) : `Projectile.rotateWithDirection` (`framesRight` tournées), `up/down/left/rightOffsetPixels`, `lockDuration` 3, `lockSprite`, `lockIcon`.
+- Prefab (copie de `KiBlast`) : `Projectile.rotateWithDirection` (`framesRight` tournées), `up/down/left/rightOffsetPixels`, `lockDuration` 3, `lockSprite`, `lockIcon` ; ballon animé : `lockFrames` (4 images en boucle), `lockFramesPerSecond` 5 ⏳.
 - `volleyball_beam_0…2` toutes les 0,5 case, puis `_2` reste ; 8 cases ; 10 dégâts.
 - Obstacle : impact Ki Blast. Ennemi / cible non alliée : mis en **ballon** (état `Lock` : voir `docs/combat.md`).
 
@@ -272,6 +302,11 @@
 - `GotenSSJ` : 41 `goten_ssj_*` + `goten_ssj_detransform` (`tr0` 6 img/s) ; même `KamehamehaGoten`.
 - `KamehamehaGoten` : copie de `Kamehameha` (mêmes coût / dégâts), décalages propres.
 - Fusion → Gotenks : voir `docs/fusion.md`.
+
+### Passif « Génie Précoce » (`CharacterData.xpMultiplier` 2, fiches `Goten` et `Gotenks`) 🧪
+
+- XP par ennemi mis K.O. × 2 (200 au lieu de 100), toutes formes, bonus gardé pendant la fusion (choix util.) ; les autres persos ont 1. Appliqué par `PlayerLevel.AddKillXp` selon le perso joué au moment du K.O.
+- Niveau commun à tous les persos : l'XP gagnée avec Goten profite aux autres (à revoir à l'équilibrage).
 
 ### Poing étourdissant (`stunPunchOnR`, coroutine `StunPunch`)
 

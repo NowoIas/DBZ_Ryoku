@@ -310,7 +310,7 @@ namespace DBZ.Combat
 
                     var health = hit.GetComponentInParent<Health>();
                     if (health != null && hitTargets.Add(health))
-                        PlayerCombat.Hit(health, damage);
+                        PlayerCombat.Hit(health, damage, source: this);
                     if (health != null)
                         aim = cell + health.BeamAimPixels / 32f;
 

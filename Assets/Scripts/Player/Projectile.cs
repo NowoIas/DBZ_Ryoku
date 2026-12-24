@@ -58,6 +58,11 @@ public class Projectile : MonoBehaviour
     [Min(0f)]
     public float lockDuration = 0f;
     public Sprite lockSprite;
+    [Tooltip("Ballon animé : images en boucle, à la place de Lock Sprite (vide = image fixe)")]
+    public Sprite[] lockFrames;
+    [Tooltip("Vitesse de l'animation du ballon (images par seconde)")]
+    [Min(0f)]
+    public float lockFramesPerSecond = 5f;
     // Icône de l'état, sur la case au-dessus de la cible
     public Sprite lockIcon;
 
@@ -435,7 +440,7 @@ public class Projectile : MonoBehaviour
         }
 
         if (health != null && FiredByPlayer)
-            PlayerCombat.Hit(health, damage);
+            PlayerCombat.Hit(health, damage, source: this);
         else if (health != null)
             KiDrain.Hit(health, damage, kiDrainRatio);
 
@@ -458,7 +463,7 @@ public class Projectile : MonoBehaviour
         // Ennemi ou cible (pas un allié) encore en vie : transformé en ballon, sans impact
         if (lockDuration > 0f && health != null && !health.IsAlly && !health.IsDead)
         {
-            StatusEffects.Of(health).Lock(lockDuration, lockSprite, lockIcon);
+            StatusEffects.Of(health).Lock(lockDuration, lockSprite, lockIcon, lockFrames, lockFramesPerSecond);
             Destroy(gameObject);
             return;
         }
