@@ -5783,41 +5783,49 @@ MonoBehaviour:
     icon: {fileID: 7648335770292645051}
     filter: {fileID: 8991285926229262972}
     alignBottom: 0
+    xWithoutFusion: 74
   - skill: 1
     box: {fileID: 8399070881326894136}
     icon: {fileID: 2385116824747522047}
     filter: {fileID: 6926412176517037030}
     alignBottom: 0
+    xWithoutFusion: 103
   - skill: 2
     box: {fileID: 8145693539570448145}
     icon: {fileID: 5396329783679656099}
     filter: {fileID: 8195448626566203239}
     alignBottom: 0
+    xWithoutFusion: 123
   - skill: 3
     box: {fileID: 4907008792406417316}
     icon: {fileID: 9092966862746869632}
     filter: {fileID: 1075259204552951115}
     alignBottom: 0
+    xWithoutFusion: 132
   - skill: 4
     box: {fileID: 7773761613469470826}
     icon: {fileID: 6796128506831834333}
     filter: {fileID: 8262731817176268837}
     alignBottom: 0
+    xWithoutFusion: 143
   - skill: 5
     box: {fileID: 1674044599621079387}
     icon: {fileID: 7403711374566037473}
     filter: {fileID: 3003828835577175622}
     alignBottom: 0
+    xWithoutFusion: 163
   - skill: 6
     box: {fileID: 8817804740965717650}
     icon: {fileID: 5167568637160759990}
     filter: {fileID: 4364033152447173116}
     alignBottom: 0
+    xWithoutFusion: 193
   - skill: 7
     box: {fileID: 6177815484885013129}
     icon: {fileID: 9030737328438276462}
     filter: {fileID: 606404277662567692}
     alignBottom: 0
+    xWithoutFusion: 212
   digitSprites:
   - {fileID: -9181711667320770290, guid: c64aaa2bb4e04144fa4ac2436306e103, type: 3}
   - {fileID: 7196492948305712065, guid: c64aaa2bb4e04144fa4ac2436306e103, type: 3}
@@ -5833,6 +5841,9 @@ MonoBehaviour:
   player: {fileID: 0}
   unavailableColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   iconFrame: {fileID: 21300000, guid: 4f5c27974f11e4640aacaa7a8c2054c1, type: 3}
+  hudFrame: {fileID: 5608093531876867603}
+  frameWithFusion: {fileID: 21300000, guid: 0ce29af67cbf26d45918ab091753c5f2, type: 3}
+  frameWithoutFusion: {fileID: 21300000, guid: 14177624a0bc22041a01bcd84141745b, type: 3}
   keyFont: {fileID: 11400000, guid: 3a2e69eab9dd9bd42848e44aeedebd63, type: 2}
   keyColor: {r: 1, g: 1, b: 1, a: 1}
   tooltip: {fileID: 4708877042895925513}

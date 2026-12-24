@@ -83,7 +83,7 @@ namespace DBZ.Combat
         [Tooltip("Rayon ennemi : Ki retiré au joueur touché, en part des PV perdus (1 = autant que les PV ; 0 = aucun) : Final Flash de Yakon")]
         [Min(0f)]
         [SerializeField] private float kiDrainRatio = 0f;
-        [Tooltip("Impact toujours dessiné au bout du rayon tant que la touche est tenue, même sans rien toucher (Makankosappo)")]
+        [Tooltip("Impact toujours dessiné au bout du rayon tant que la touche est tenue, même sans rien toucher, puis gardé au relâchement jusqu'à la fin de la traînée (Makankosappo)")]
         [SerializeField] private bool impactAtTip = false;
         [Tooltip("Arrêté par un ennemi, une cible ou un obstacle cassable : le bout du rayon avance de ces pixels dans sa case, "
             + "par-dessus lui, pour qu'il ait l'air touché (affichage seul ; 0 = bout sur la case d'avant, au plus un morceau)")]
@@ -986,7 +986,7 @@ namespace DBZ.Combat
                 // En duel : bout fait de corps, caché par la boule (l'impact dépassait dessous, ex. pointes du Final Flash)
                 else if (i == last && clash != null)
                     sr.sprite = CurrentBody();
-                else if (i == last && (isHitting || (impactAtTip && !IsReleased)))
+                else if (i == last && (isHitting || impactAtTip))
                     sr.sprite = OrBody(impactSprite);
                 else if (i == last && headSprites.Length > 0)
                     sr.sprite = headSprites[(int)(Time.time * animationFramesPerSecond) % headSprites.Length];

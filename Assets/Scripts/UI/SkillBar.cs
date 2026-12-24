@@ -27,12 +27,15 @@ namespace DBZ.UI
             public UIImage filter;
             [Tooltip("Icône calée en bas de la case (peut dépasser vers le haut, ex. passif) au lieu d'être centrée")]
             public bool alignBottom;
+            [Tooltip("Position x de la case sur le cadre sans fusion (4 grandes cases) ; la case Fusion y est cachée")]
+            public float xWithoutFusion;
 
             [System.NonSerialized] public UIImage[] chars;
             [System.NonSerialized] public string shownText;
             [System.NonSerialized] public UIImage keyImage;
             [System.NonSerialized] public string keyLabel;
             [System.NonSerialized] public UIImage frame;
+            [System.NonSerialized] public float xWithFusion;
         }
 
         [SerializeField] private Slot[] slots = new Slot[0];
@@ -46,6 +49,13 @@ namespace DBZ.UI
         [SerializeField] private Color unavailableColor = new Color(0.35f, 0.35f, 0.35f, 1f);
         [Tooltip("Cadre seul (intérieur vide), posé sur une icône grisée de même taille : le dessin s'assombrit, pas le cadre")]
         [SerializeField] private Sprite iconFrame;
+
+        [Tooltip("Cadre du HUD (PlayerBars > Frame), changé selon que le perso a une fusion ou non")]
+        [SerializeField] private UIImage hudFrame;
+        [Tooltip("Cadre à 5 grandes cases (perso avec fusion)")]
+        [SerializeField] private Sprite frameWithFusion;
+        [Tooltip("Cadre à 4 grandes cases (perso sans fusion dans sa fiche)")]
+        [SerializeField] private Sprite frameWithoutFusion;
 
         [Tooltip("Police de la lettre des touches (3×5)")]
         [SerializeField] private PixelFont keyFont;
@@ -72,6 +82,7 @@ namespace DBZ.UI
             {
                 var slot = slots[i];
                 if (slot.box == null) continue;
+                slot.xWithFusion = slot.box.anchoredPosition.x;
                 // Zone de survol invisible sur toute la case
                 var hit = slot.box.GetComponent<UIImage>();
                 if (hit == null)
@@ -187,6 +198,7 @@ namespace DBZ.UI
             if (characterChanged)
             {
                 shownCharacter = player.character;
+                ApplyLayout(shownCharacter == null || shownCharacter.fusionCharacter != null);
                 foreach (var slot in slots)
                     ShowIcon(slot, shownCharacter != null ? shownCharacter.GetSkillIcon(slot.skill) : null);
             }
@@ -226,6 +238,24 @@ namespace DBZ.UI
                     slot.filter.fillAmount = total > 0f ? Mathf.Clamp01(left / total) : 0f;
                 ShowTime(slot, left);
                 if (slot.keyImage != null) slot.keyImage.enabled = slot.keyImage.sprite != null && left <= 0f;   // cachée pendant la pause
+            }
+        }
+
+        // Perso sans fusion : cadre à 4 grandes cases, case Fusion cachée, les autres placées sur ce cadre
+        private void ApplyLayout(bool hasFusion)
+        {
+            if (hudFrame == null || frameWithFusion == null || frameWithoutFusion == null)
+                return;
+            hudFrame.sprite = hasFusion ? frameWithFusion : frameWithoutFusion;
+            foreach (var slot in slots)
+            {
+                if (slot.box == null) continue;
+                if (slot.skill == SkillSlot.Fusion)
+                {
+                    slot.box.gameObject.SetActive(hasFusion);
+                    continue;
+                }
+                slot.box.anchoredPosition = new Vector2(hasFusion ? slot.xWithFusion : slot.xWithoutFusion, slot.box.anchoredPosition.y);
             }
         }
 

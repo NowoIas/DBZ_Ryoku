@@ -78,6 +78,8 @@ namespace DBZ.Player
         public bool spinOnE;
         [Tooltip("Frappe aussi les 4 cases en diagonale (8 cases autour de lui au lieu de 4 ; Vegeto)")]
         public bool spinHitsDiagonals;
+        [Tooltip("Vol de vie des coups au corps à corps (touche Ctrl, critiques compris) : part des dégâts infligés rendue en PV (0,5 = 50 %, 0 = aucun)")]
+        [Min(0f)] public float meleeHealRatio = 0f;
         [Tooltip("PV payés à chaque toupie (personnage qui paie en PV, Piccolo)")]
         [Min(0f)] public float spinHealthCost = 5f;
         [Tooltip("Ki payé à chaque toupie (personnage qui paie en Ki, Vegeto)")]

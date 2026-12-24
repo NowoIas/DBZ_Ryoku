@@ -262,15 +262,17 @@ MonoBehaviour:
   ghostController: {fileID: 0}
   transformedGhostControllers: []
   ghostKiCost: 20
-  passiveIcon: {fileID: 0}
-  kiBlastIcon: {fileID: 0}
-  transformIcon: {fileID: 0}
-  transformedTransformIcons: []
-  fusionIcon: {fileID: 0}
-  beamIcon: {fileID: 0}
-  chargedIcon: {fileID: 0}
-  extraIcon: {fileID: 0}
-  flyIcon: {fileID: 0}
+  passiveIcon: {fileID: -1532366422549608532, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  kiBlastIcon: {fileID: -1446487656, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  transformIcon: {fileID: 877315875, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  transformedTransformIcons:
+  - {fileID: 1075163744, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  - {fileID: 1075163744, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  fusionIcon: {fileID: 574695073, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  beamIcon: {fileID: -1047006529, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  chargedIcon: {fileID: -11917818, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  extraIcon: {fileID: -203567664, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
+  flyIcon: {fileID: -594274563, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
   selectionHead: {fileID: 21300000, guid: 1e59fcc75c914614db11e1135a48978b, type: 3}
   formLabels:
   - SSJ

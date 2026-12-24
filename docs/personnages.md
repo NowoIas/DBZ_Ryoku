@@ -111,6 +111,7 @@
 - Noweight : `transformHealthCost` 10 (refusée si → 0 PV), puis ni coût ni baisse **jusqu'à Espace** ; apparence seule ; `transformAtDetransformSpeed` coché → 9 img/s, ≈ 0,45 s dans les 2 sens ✅.
 - Coûts PV (valeurs choisies par Claude, gardées) : Ki Blast `kiBlastHealthCost` 2, toupie `spinHealthCost` 5, rayon `beamHealthCost` 10 + `beamHealthPerSecond` 5/s.
 - Refus si → 0 PV (`CanSpend` / `TrySpend`, sans clignotement ni chiffre) ; rayon coupé faute de PV ; HUD : jauge de Ki vide.
+- Vol de vie des coups Ctrl (critiques compris) : `CharacterData.meleeHealRatio` 0,5 × dégâts réellement infligés (`MeleeHit`) ; 0 pour les autres persos ; rien sur un allié. ✅
 
 ### Toupie (`spinOnE`, coroutine `Spin`, état `Spin`) ✅
 
@@ -120,7 +121,7 @@
 ### Makankosappo (`chargedBeamPrefab`, copie de `Kamehameha`) ✅
 
 - Pause 1,5 s ; charge `s3` 0,25 s, tir en boucle tant que R est tenue.
-- `piercesTargets` : traverse, frappe tout le trajet toutes les `damageInterval`, casse et continue, seuls les murs l'arrêtent ; `impactAtTip` ; `bodySprites` = traînée.
+- `piercesTargets` : traverse, frappe tout le trajet toutes les `damageInterval`, casse et continue, seuls les murs l'arrêtent ; `impactAtTip` (bout gardé au relâchement, comme le Kamehameha ✅) ; `bodySprites` = traînée.
 - Décalages : droite (−7,1), gauche (7,0), haut (0,−7), bas (0,8). Départ derrière en haut / gauche / droite.
 - `tipBehindTargetDirections` vide (toujours au-dessus des ennemis).
 

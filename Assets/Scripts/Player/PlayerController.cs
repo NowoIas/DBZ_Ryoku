@@ -2065,6 +2065,7 @@ public class PlayerController : MonoBehaviour
         var targets = includeSideCells ? new[] { front, front + side, front - side } : new[] { front };
         var hitTargets = new HashSet<Health>();
         var candidates = new List<Health>();
+        float dealt = 0f;
         foreach (var target in targets)
         {
             foreach (var hit in Physics2D.OverlapCircleAll(target, meleeHitRadius, solidObjectsLayer))
@@ -2081,7 +2082,9 @@ public class PlayerController : MonoBehaviour
             // Une même cible peut avoir plusieurs colliders : on ne la frappe qu'une fois
             if (hitTargets.Add(targetHealth))
             {
+                float before = targetHealth.Current;
                 PlayerCombat.Hit(targetHealth, damage, isCritical, isBasicMelee);
+                dealt += Mathf.Max(0f, before - targetHealth.Current);
                 // Toute cible frappée, même alliée ou mise K.O. par ce coup (effet d'impact)
                 onAnyHit?.Invoke(targetHealth);
                 if (stunDuration > 0f && !targetHealth.IsAlly && !targetHealth.IsDead)
@@ -2090,6 +2093,9 @@ public class PlayerController : MonoBehaviour
                     onHit(targetHealth);
             }
         }
+        // Vol de vie (Piccolo) : coups de la touche Ctrl seulement, selon les dégâts réellement infligés
+        if (isBasicMelee && character != null)
+            health.Heal(dealt * character.meleeHealRatio);
     }
 
     private bool IsInAttackState()
