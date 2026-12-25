@@ -32,6 +32,8 @@ namespace DBZ.Combat
         public bool IsInvulnerable { get; set; }
         // Plancher de PV : un coup ne descend pas en dessous (seuils de stase : un gros coup ne saute pas une phase). 0 = aucun
         public float MinHealth { get; set; }
+        // Dégâts reçus × cette valeur (1 = normal ; forme bouclier du MajinShieldSoldier : moins)
+        public float DamageTakenMultiplier { get; set; } = 1f;
 
         // Paramètres : dégâts reçus, coup critique ou non (pour l'affichage des dégâts)
         public event Action<float, bool> Damaged;
@@ -56,6 +58,7 @@ namespace DBZ.Combat
                 return;
             }
 
+            amount *= DamageTakenMultiplier;
             float before = Current;
             Current = Mathf.Max(Current > MinHealth ? MinHealth : 0f, Current - amount);
             // Dégâts réellement reçus (un coup arrêté au seuil de stase n'affiche que ce qu'il a retiré)

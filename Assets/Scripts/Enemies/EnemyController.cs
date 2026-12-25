@@ -33,6 +33,10 @@ namespace DBZ.Enemies
         [Tooltip("Aucun coup au corps à corps (pas d'images de coup : Ladybug) : coincé contre Goku, il attend son attaque "
             + "spéciale tourné vers lui")]
         [SerializeField] private bool noMelee;
+        [Tooltip("Ranged : Goku au contact → il frappe d'abord et ne recule que pendant la pause entre deux coups (Gunman). "
+            + "Avec No Melee : il tire à bout portant à la place du coup (MajinShieldSoldier). "
+            + "Décoché : il recule toujours, et frappe seulement s'il est coincé")]
+        [SerializeField] private bool strikesBeforeRetreat;
 
         [Header("Déplacement")]
         [Tooltip("Vitesse de marche, en cases par seconde (Goku : 4)")]
@@ -361,10 +365,17 @@ namespace DBZ.Enemies
             // (à distance : il recule d'abord s'il peut)
             if (!SideOnly && sameLevel && distance == 1 && CollisionMap.CanMoveOnLevel(transform.position, towardPlayer, level))
             {
-                if (keepsDistance && TryStepAway(myCell, playerCell))
+                // Frappe au contact : coup prêt = il ne recule pas, sinon il fuirait sans jamais frapper en terrain ouvert
+                bool strikesNow = strikesBeforeRetreat && !noMelee && Time.time >= nextAttackTime;
+                // Même règle sans images de coup : il tire à bout portant (MajinShieldSoldier)
+                bool shootsNow = strikesBeforeRetreat && noMelee && projectilePrefab != null && !HoldsFire
+                    && Time.time >= nextRangedTime;
+                if (keepsDistance && !strikesNow && !shootsNow && TryStepAway(myCell, playerCell))
                     return;
                 Face(towardPlayer);
-                if (!noMelee && Time.time >= nextAttackTime)
+                if (shootsNow)
+                    StartCoroutine(RangedAttack());
+                else if (!noMelee && Time.time >= nextAttackTime)
                     StartCoroutine(MeleeAttack());
                 return;
             }

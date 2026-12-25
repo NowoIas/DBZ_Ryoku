@@ -5,9 +5,11 @@ using UnityEngine;
 
 namespace DBZ.Enemies
 {
-    // Tourelle (invoquée par Dr Gero) : fixe sur sa case, se tourne vers Goku et tire quand il est aligné à portée,
+    // Tourelle (invoquée par Dr Gero, ou posée dans une scène) : fixe sur sa case, se tourne vers Goku et tire quand il est aligné à portée,
     // ligne dégagée, au même niveau. Au tir, le canon joue ses 2 images de tir avec la lueur de départ (muzzleFrames)
     // collée à la bouche, et le projectile part devant. Apparition : images jouées une fois, invulnérable et inactive pendant.
+    // Retracts When Far (LaserTurret, Atomizer) : repliée sur la 1re image d'apparition tant que Goku est hors de Watch Range,
+    // elle se déplie à son arrivée et se replie (apparition à l'envers) quand il en sort ; invulnérable sauf dépliée.
     // Sans Animator : les images sont posées par ce script (ballon de Gotenks : son image gagne, en LateUpdate)
     [RequireComponent(typeof(Health), typeof(SpriteRenderer))]
     public class Turret : MonoBehaviour
@@ -24,6 +26,12 @@ namespace DBZ.Enemies
         [Tooltip("Images de l'apparition, dans l'ordre (vide = active tout de suite)")]
         [SerializeField] private Sprite[] appearFrames;
         [SerializeField] private float appearFramesPerSecond = 6f;
+        [Tooltip("Repliée (1re image d'apparition, invulnérable) tant que Goku est plus loin que Watch Range, en vol ou K.O. " +
+                 "Décoché : apparaît une fois et reste dépliée (tourelles de Dr Gero)")]
+        [SerializeField] private bool retractsWhenFar;
+        [Tooltip("Temps que Goku doit passer hors de la zone avant qu'elle se replie, en secondes (évite d'ouvrir / fermer sans arrêt à la limite)")]
+        [Min(0f)]
+        [SerializeField] private float retractDelay = 1f;
 
         [Header("Lueur de départ du tir (dessinée vers la droite, tournée)")]
         [Tooltip("Une image par image de tir du canon (p1_0, p1_1)")]
@@ -62,8 +70,13 @@ namespace DBZ.Enemies
         // Image affichée dans la liste de la direction (0 = attente)
         private int frame;
         private bool isFiring;
-        private float appearStart = -1f;
         private float nextFireTime;
+
+        private enum Phase { Folded, Opening, Open, Closing }
+        private Phase phase = Phase.Open;
+        private float phaseStart;
+        // Instant où Goku est sorti de la zone (négatif = il y est)
+        private float outsideSince = -1f;
 
         private void OnEnable() => EnemyCensus.Add(health, spriteRenderer);
         private void OnDisable() => EnemyCensus.Remove(health);
@@ -96,34 +109,54 @@ namespace DBZ.Enemies
                 heightLevel.Level = level;
             spriteRenderer.sortingOrder += level * LevelMap.SortingOrdersPerLevel;
 
-            if (appearFrames != null && appearFrames.Length > 0 && appearFramesPerSecond > 0f)
-            {
-                appearStart = Time.time;
-                health.IsInvulnerable = true;
-            }
-            nextFireTime = Time.time + AppearDuration + firstFireDelay;
+            nextFireTime = Time.time + firstFireDelay;
+            if (AppearDuration > 0f)
+                SetPhase(retractsWhenFar ? Phase.Folded : Phase.Opening);
+        }
+
+        private void SetPhase(Phase next)
+        {
+            phase = next;
+            phaseStart = Time.time;
+            outsideSince = -1f;
+            health.IsInvulnerable = next != Phase.Open;
+            if (next == Phase.Opening)
+                nextFireTime = Time.time + AppearDuration + firstFireDelay;
         }
 
         private float AppearDuration => appearFrames != null && appearFramesPerSecond > 0f ? appearFrames.Length / appearFramesPerSecond : 0f;
 
         private void Update()
         {
-            if (appearStart >= 0f)
+            if (phase == Phase.Opening || phase == Phase.Closing)
             {
-                if (Time.time - appearStart < AppearDuration)
+                if (Time.time - phaseStart < AppearDuration)
                     return;
-                appearStart = -1f;
-                health.IsInvulnerable = false;
+                SetPhase(phase == Phase.Opening ? Phase.Open : Phase.Folded);
             }
             if (health.IsDead || isFiring || player == null || StatusEffects.IsLockedOn(gameObject))
-                return;
-            if ((playerHealth != null && playerHealth.IsDead) || player.IsFlying)
                 return;
 
             Vector2Int myCell = CellOf(transform.position);
             Vector2Int delta = CellOf(player.OccupiedCell) - myCell;
             int distance = Mathf.Abs(delta.x) + Mathf.Abs(delta.y);
-            if (distance == 0 || distance > watchRange)
+            bool playerInZone = distance <= watchRange && !player.IsFlying && (playerHealth == null || !playerHealth.IsDead);
+            if (phase == Phase.Folded)
+            {
+                if (playerInZone)
+                    SetPhase(Phase.Opening);
+                return;
+            }
+            if (!playerInZone)
+            {
+                if (outsideSince < 0f)
+                    outsideSince = Time.time;
+                if (retractsWhenFar && AppearDuration > 0f && Time.time - outsideSince >= retractDelay)
+                    SetPhase(Phase.Closing);
+                return;
+            }
+            outsideSince = -1f;
+            if (distance == 0)
                 return;
 
             // Tournée vers Goku (direction principale)
@@ -185,10 +218,11 @@ namespace DBZ.Enemies
         {
             if (health.IsDead)
                 return;
-            if (appearStart >= 0f)
+            if (phase != Phase.Open)
             {
-                int i = Mathf.Min((int)((Time.time - appearStart) * appearFramesPerSecond), appearFrames.Length - 1);
-                spriteRenderer.sprite = appearFrames[i];
+                int last = appearFrames.Length - 1;
+                int i = phase == Phase.Folded ? 0 : Mathf.Min((int)((Time.time - phaseStart) * appearFramesPerSecond), last);
+                spriteRenderer.sprite = appearFrames[phase == Phase.Closing ? last - i : i];
                 return;
             }
             if (StatusEffects.IsLockedOn(gameObject))

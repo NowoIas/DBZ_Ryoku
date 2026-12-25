@@ -19,6 +19,8 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 
 - Chiffre de dégâts = **PV réellement retirés** : un coup fatal affiche les PV qu'il restait (règle commune à tous les `Health`).
 
+- `Health.DamageTakenMultiplier` (1 par défaut) : dégâts reçus × cette valeur ; utilisé par `ShieldForm` (MajinShieldSoldier, Mechanoid, voir `docs/ennemis.md`).
+
 ## `DisappearOnDeath`
 
 - Sans `respawn` : objet détruit au K.O.
@@ -113,6 +115,7 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 ## Étourdissement (`Stun`)
 
 - `Scripts/Combat/Stun.cs` sur le prefab `Player`, `TryStun(durée)` ; déclenché par le taser des Ladybug (0,6 / 0,8 / 1 s, voir `docs/ennemis.md`). 🧪
+- `Scripts/Enemies/MeleeStun.cs` : étourdit à chaque coup au corps à corps qui touche (`stunDuration`) ; Cyborg 0,6 s, HyperCyborg 0,8 s ; rien si Goku est K.O. ou intouchable. ✅
 - Animator gelé ; `PlayerController.IsStunned`.
 - `PlayerController.IsImmobilized` = pierre ou étourdi : lu par la décision et les techniques tenues (appuis gardés, rayon / Genkidama coupés).
 - Étincelles cyan / blanches dessinées par code sur le corps (enfant `StunSparks`, 4 traits redessinés 15 fois / s, ordre +1).

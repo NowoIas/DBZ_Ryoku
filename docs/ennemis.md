@@ -28,6 +28,8 @@
 - `Ranged` : garde Goku à `preferredRange` 3-5 cases ; va vers la place alignée la plus proche avec ligne dégagée (`maxFiringSpotsTried` 3) et y attend son tir tourné vers Goku. 🧪
 - `Ranged`, Goku au contact : recule d'une case, frappe s'il est coincé ; aucune place trouvée : s'approche comme `Melee`. 🧪
 - `noMelee` : coincé, il attend son tir tourné vers Goku, sans coup.
+- `strikesBeforeRetreat` (décoché par défaut) : `Ranged` qui frappe dès que Goku est au contact et ne recule que pendant sa pause entre deux coups (Gunman, Assassin, Sniper). ✅
+- `strikesBeforeRetreat` + `noMelee` : au contact, il tire à bout portant dès que son tir est prêt, sinon il recule (MajinShieldSoldier et variantes) ; sans l'option, rien ne change (Henchman). ✅
 - `meleeReach` (1 par défaut) : portée du coup en cases, alignée, ligne dégagée ; touché si Goku est encore dans la direction regardée à ≤ `meleeReach`.
 - `alwaysChases` : poursuit Goku dès son apparition, sans limite de distance ni abandon.
 - `SideOnly` (propriété en jeu) : places de tir limitées à gauche / droite de Goku, à 1 case, attend sans frapper.
@@ -568,6 +570,37 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Hooligan` (noir) | 60 | 8 | — | 4 | 4-7 |
 | `Rapscallion` (orange) | 85 | 10 | — | 4 | 6-10 |
 
+### Cyborg / HyperCyborg
+- Corps à corps, **le coup étourdit** (`MeleeStun`, voir `docs/combat.md`) ; HyperCyborg = même silhouette recolorée (orange). ✅
+- `Cyborg/` (Sprites / Animation / Prefabs, les 2 au même niveau) : planches 224×128 = disposition de l'Alligator, ses réglages + découpage (`cyborg_`, `hypercyborg_<dir>_<col>`), éclairs dessinés sur la col. 6 ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de l'Alligator + `MeleeStun`.
+- Seul contre Goku : un coup toutes les ≈ 1,15 s, un sur deux étourdit (immunité de 1 s du composant `Stun`).
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Cyborg` (vert / rouge) | 60 | 7 | étourdit 0,6 s | 3,5 | 4-8 |
+| `HyperCyborg` (orange) | 90 | 10 | étourdit 0,8 s | 4 | 6-10 |
+
+### Fighter
+- Corps à corps sans rien de spécial ; 4 versions, même silhouette recolorée. ✅
+- `Fighter/` (Sprites / Animation / Prefabs, les 4 au même niveau) : planches 224×128 = disposition de l'Alligator, ses réglages + découpage (`fighter_`, `fighter1_`, `fighter2_`, `fighter3_<dir>_<col>`) ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de l'Alligator.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Fighter` (cheveux cyan, bleu) | 45 | 6 | — | 4 | 3-6 |
+| `Fighter1` (cheveux verts, rouge) | 65 | 8 | — | 4 | 4-7 |
+| `Fighter2` (cheveux gris, violet) | 90 | 10 | — | 4,5 | 6-10 |
+| `Fighter3` (cheveux orange, vert) | 120 | 12 | — | 4,5 | 8-12 |
+
+### MajinFighter / EliteinFighter / SuperjinFighter
+- Corps à corps sans rien de spécial ; même silhouette recolorée. ✅
+- `MajinFighter/` (Sprites / Animation / Prefabs, les 3 au même niveau) : planches 224×128 = disposition de l'Alligator, ses réglages + découpage (`majinfighter_`, `eliteinfighter_`, `superjinfighter_<dir>_<col>`) ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de l'Alligator.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `MajinFighter` (pantalon noir) | 60 | 8 | — | 4 | 4-7 |
+| `EliteinFighter` (pantalon rouge) | 90 | 10 | — | 4,5 | 6-10 |
+| `SuperjinFighter` (peau mauve, pantalon jaune) | 130 | 13 | — | 4,5 | 8-12 |
+
 ### Triceratops / TriceratopsKing
 - Corps à corps sans rien de spécial.
 - `Triceratops/Triceratops.png` 224×128 = disposition de l'Alligator (7 col. 32×32 : attente, marche 1-4, coup de tête 5-6 ; droite dessinée), réglages + découpage de l'Alligator (`triceratops_<dir>_<col>`, pivot centré) ; 12 clips + `Triceratops.overrideController` ; prefab `Triceratops/Triceratops` (copie de l'Alligator). ✅
@@ -610,6 +643,59 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Henchman` (rouge) | 40 | — | `Rocket` 10 dégâts, 4 cases/s, 3 virages, tir toutes les 3 s au plus | 3 | 3-6 |
 | `Henchman2` (bleu) | 60 | — | `Rocket2` 13 dégâts, 4,5 cases/s, 3 virages, toutes les 2,5 s | 3 | 4-7 |
 | `Henchman3` (vert) | 85 | — | `Rocket3` 16 dégâts, 5 cases/s, 4 virages, toutes les 2 s | 3 | 6-10 |
+
+### Gunman / Assassin / Sniper
+- **À distance** (pistolet) ; Goku au contact : il frappe, puis recule pendant sa pause et tire (`strikesBeforeRetreat`) ; même silhouette recolorée (marron, bleu, gris). ✅
+- `Gunman/Marron|Bleu|Gris/` (Sprites / Animation / Prefabs) : planche 224×128 = disposition de l'Alligator (`gunman_`, `assassin_`, `sniper_<dir>_<col>`) + `s1.png` 96×128 = 3 img 32×32 / dir `s1_<dir>_<col>` (0 visée, 1 tir, 2 fin) ; réglages de l'Alligator, pivot centré.
+- `p1.png` commun (racine `Gunman/`) : 48×8 = balle `p1_0…2` 16×8 **dessinée vers la gauche**, traînée qui s'allonge, pivot centré.
+- Clips : 16 par version (copies du Ninja, tir = `s1` 0 → 2, 0,2 s par image) + `<Nom>.overrideController`.
+- Prefabs (copies du Ninja) : `Ranged`, balle lâchée au début de l'image 1 (`rangedHitTime` 0,34).
+- Balles `Gunman/Bullet`, `Bullet2`, `Bullet3` (copies de `Shuriken`) : 12 cases/s, tout droit, `rotateWithDirection` + `rotationOffsetDegrees` 180, une image tous les 0,5 case, à hauteur du pistolet (`left` / `rightOffsetPixels` (0,2), `downOffsetPixels` (1,0)), sans impact ni trace au sol.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Gunman` (marron) | 40 | 5 | `Bullet` 7 dégâts, aligné à ≤ 6 cases, pause 2,5 s, `preferredRange` 3-5 | 3,5 | 3-6 |
+| `Assassin` (bleu) | 60 | 7 | `Bullet2` 10 dégâts, à ≤ 6 cases, pause 2 s, `preferredRange` 3-5 | 4 | 4-7 |
+| `Sniper` (gris) | 85 | 9 | `Bullet3` 14 dégâts, à ≤ 8 cases, pause 2 s, `preferredRange` 4-6, détection 8 / abandon 12 | 3,5 | 6-10 |
+
+### MajinShieldSoldier / EliteShieldSoldier / SuperShieldSoldier
+- **À distance** : laser au doigt, aucun coup au corps à corps (pas d'images) ; Goku au contact : tir à bout portant s'il est prêt, sinon recul. Les 3 versions ✅.
+- **Forme bouclier** (`ShieldForm`) : à ≤ 50 % des PV (`healthThreshold`), passe sur la planche `s1` et ne reçoit plus que la moitié des dégâts (`damageTaken` 0,5 → `Health.DamageTakenMultiplier`), jusqu'à sa mort ; immédiat, un tir en cours continue ; un très gros coup peut le tuer avant (pas de plancher).
+- `MajinShieldSoldier/Violet|Bleu|Orange/` (Sprites / Animation / Prefabs) : `<Nom>.png` et `s1.png` 256×128, même silhouette recolorée, 8 col. 32×32 (0 attente, 1-4 marche, 5-7 tir), rangées haut, bas, gauche, droite ; `majinshieldsoldier_`, `eliteshieldsoldier_`, `supershieldsoldier_` / `s1_<dir>_<col>` ; réglages de l'Alligator, pivot centré.
+- 12 clips par forme (copies du Gunman, tir 0,2 s par image) + `<Nom>` / `<Nom>Shield.overrideController` ; états de coup, jamais joués, remplis avec le tir.
+- Prefab copié du Gunman ; laser lâché au début de la 2e image de tir (`rangedHitTime` 0,34).
+- Laser `<Nom>Tir` (copie de `TourelleTir`, rouge, `Tourelle/p1.png` partagé) : part du bout du doigt par `left` (-4,-1), `right` (4,-1), `upOffsetPixels` (-5,2) ; de face, doigt invisible → de la main, `downOffsetPixels` (3,4).
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `MajinShieldSoldier` (violet) | 80 (≈ 120 avec le bouclier) | — | laser 10 dégâts, aligné à ≤ 6 cases, pause 2 s, `preferredRange` 3-5 | 3,5 | 6-10 |
+| `EliteShieldSoldier` (bouclier bleu) | 110 (≈ 165) | — | laser 13 dégâts, pause 1,8 s | 3,5 | 8-12 |
+| `SuperShieldSoldier` (orange) | 150 (≈ 225) | — | laser 16 dégâts, pause 1,5 s | 4 | 10-15 |
+
+### Mechanoid / GrandMechanoid / PowerMechanoid
+- Corps à corps ; à ≤ 50 % des PV, se referme en **boule** (`ShieldForm`, voir MajinShieldSoldier) : moitié des dégâts et vitesse × 1,286 jusqu'à sa mort. Les 3 versions ✅.
+- Transformation (`ShieldForm.transformUp / Down / Left / Right`, 3 images, 6 img/s = 0,5 s, vide = changement immédiat) : immobile, attaque en cours coupée, touchable mais déjà protégé ; attend la fin d'un ballon ou d'un étourdissement.
+- Changer de controller remet le sprite du prefab → `ShieldForm` repose la dernière image juste après (sinon l'ancienne forme se voit une image).
+- `Mechanoid/Gris|Rouge|Orange/` (Sprites / Animation / Prefabs) : même silhouette recolorée ; `<Nom>.png` 224×128 = disposition de l'Alligator (`mechanoid_`, `grandmechanoid_`, `powermechanoid_<dir>_<col>`) ; `s1.png` 320×128, 10 col. 32×32 : 0-2 transformation, 3 attente, 4-7 roulement, 8-9 coup (`s1_<dir>_<col>`) ; réglages de l'Alligator, pivot centré.
+- 12 clips par forme (copies de l'Alligator ; roulement 8 img/s, 2 × plus rapide) + `<Nom>` / `<Nom>Ball.overrideController` ; prefab copié de l'Alligator.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Mechanoid` (gris) | 100 (≈ 150 avec la boule) | 10 (les 2 formes) | boule à 50 % des PV | 3,5, boule 4,5 | 6-10 |
+| `GrandMechanoid` (rouge) | 135 (≈ 200) | 12 | idem | 3,5, boule 4,5 | 8-12 |
+| `PowerMechanoid` (orange) | 180 (≈ 270) | 15 | idem | 4, boule 5,1 | 10-15 |
+
+### LaserTurret / Atomizer
+- Tourelles fixes à poser dans une scène : même script (`Turret`), mêmes tirs et même portée de tir que celles de Dr Gero (voir « C19 / Dr Gero ») + **repli** ✅.
+- Repli (`Turret.retractsWhenFar`, décoché pour les tourelles de Gero) : repliée sur `apparition_0` au départ ; Goku à ≤ 6 cases (`watchRange`, 10 pour celles de Gero) → apparition puis tirs ; Goku hors zone, en vol ou K.O. pendant `retractDelay` 1 s → apparition à l'envers.
+- Invulnérable repliée et pendant les deux animations.
+- `LaserTurret/Bleu|Orange/` (Sprites / Prefabs) : planche 96×128, **rangées haut, bas, gauche, droite** (autre ordre que `tourelle.png`), col. 0 attente, 1-2 tir, `laserturret_` / `atomizer_<dir>_<col>` ; `apparition.png` 96×32 `apparition_0…2` ; réglages de la tourelle de Gero.
+- Prefabs copiés de `Tourelle` + `ZeniDrop` ; lasers `LaserTurretTir` / `AtomizerTir` copiés de `TourelleTir` : laser rouge `Tourelle/p1.png` partagé (choix util. ; ne pas le déplacer ni le supprimer sans eux).
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `LaserTurret` (bleue) | 40 | — | laser 8 dégâts, aligné à ≤ 6 cases, pause 2 s | fixe | 3-6 |
+| `Atomizer` (orange) | 70 | — | laser 12 dégâts, à ≤ 6 cases, pause 1,5 s | fixe | 5-9 |
 
 ### Ennemis du ventre de Buu
 - Planches `Sprites/Enemies/Common/Blister|BloodCell|Enzime/`, **une seule rangée, mêmes images dans toutes les directions**, pivot centré : `Blister.png` 96×32 (`blister_0…2` : 0-1 attente, 2 crachat), `BloodCell.png` 128×32 (`bloodcell_0…3`), `Enzime.png` 128×32 (`enzime_0…3`).
