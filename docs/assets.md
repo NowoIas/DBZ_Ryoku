@@ -88,6 +88,17 @@ Rayons dessinés vers la droite et tournés par code, sauf mention « non tourn�
 | `Enemies/Common/Cyborg/Cyborg`, `HyperCyborg` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
 | `Enemies/Common/Fighter/Fighter`, `Fighter1`, `Fighter2`, `Fighter3` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
 | `Enemies/Common/MajinFighter/MajinFighter`, `EliteinFighter`, `SuperjinFighter` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
+| `Enemies/Common/CursedOne/CursedOne`, `Mummy`, `Pharaoh` | 224×128 | 7 col. × 4 dir. 32×32 ; rangées de `CursedOne` : bas, gauche, droite, haut (voir `docs/ennemis.md`) |
+| `Enemies/Common/CursedOne/p1` | 48×8 | bandelette, 3 images 16×8 |
+| `Enemies/Common/Samurai/Samurai`, `Ronin`, `Shogun` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
+| `Enemies/Common/Skeleton/Skeleton`, `Bones`, `Lich` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
+| `Enemies/Common/Thug/Thug`, `Brute`, `Bruiser` | 448×256 | 7 col. × 4 dir. 64×64 ; rangées bas, haut, gauche, droite (miroir ajouté) (voir `docs/ennemis.md`) |
+| `Enemies/Common/Vampire/Vampire`, `Nosferatu`, `Vlad` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
+| `Enemies/Common/Zombie/Zombie`, `Ghoul`, `LivingDead` | 224×128 | disposition de l'Alligator (voir `docs/ennemis.md`) |
+| `Enemies/Common/Worm/tete`, `corps`, `bout` (idem `Worm/SandWorm/`) | 64×16, 32×16, 24×12 | tête : bas, haut, gauche, droite (16×16) ; corps (16×16) et bout (12×12) : droite / gauche, haut / bas |
+| `Enemies/Common/Phantom/Phantom/Phantom`, `Ghost/Ghost`, `Poltergeist/Poltergeist`, chacun avec `apparition` (224×32, 7 images) | 160×128 | 5 col. × 4 dir. 32×32 : mouvement 0-2, coup 3-4 ; rangées de `Phantom` : bas, gauche, droite, haut (voir `docs/ennemis.md`) |
+| `Enemies/Common/Ninja/ShadowWarrior/ShadowWarrior`, `Shinobi/Shinobi`, `NinjaBoss/NinjaBoss`, chacun avec `s1` (lancer, 64×128) | 224×128 | disposition du Ninja (voir `docs/ennemis.md`) |
+| `Enemies/Common/Mercenary/Mercenary`, `Marauder`, `Hessian` | 288×128 | 9 col. × 4 dir. 32×32 (disposition du Henchman) |
 | `Enemies/Common/MajinShieldSoldier/Violet/MajinShieldSoldier`, `Bleu/EliteShieldSoldier`, `Orange/SuperShieldSoldier`, chacun avec `s1` (forme bouclier) | 256×128 | 8 col. 32×32 : attente, marche 1-4, tir 5-7 (voir `docs/ennemis.md`) |
 | `Enemies/Common/Mechanoid/Gris/Mechanoid`, `Rouge/GrandMechanoid`, `Orange/PowerMechanoid`, chacun avec `s1` (boule) | 224×128, 320×128 | disposition de l'Alligator ; `s1` : transformation 0-2, attente 3, roulement 4-7, coup 8-9 (voir `docs/ennemis.md`) |
 | `Enemies/Common/Gunman/Marron/Gunman`, `Bleu/Assassin`, `Gris/Sniper`, chacun avec `s1` ; `Gunman/p1` commun | 224×128, 96×128 ; 48×8 | disposition de l'Alligator, tir en 3 images, balle vers la gauche (voir `docs/ennemis.md`) |

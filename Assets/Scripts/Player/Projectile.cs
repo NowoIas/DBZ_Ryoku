@@ -84,6 +84,12 @@ public class Projectile : MonoBehaviour
     [Min(0f)]
     public float petrifyDuration = 0f;
 
+    [Tooltip("Joueur touché : étourdi pendant ce temps (secondes, 0 = non ; composant Stun du joueur) : bandelette de CursedOne")]
+    [Min(0f)]
+    public float stunDuration = 0f;
+    [Tooltip("Étincelles électriques sur le joueur étourdi (décoché : figé + icône seulement, pour un tir non électrique)")]
+    public bool stunSparks = true;
+
     [Tooltip("Le projectile laisse un sillage en V sur l'eau qu'il survole (WaterRipples, shader des tilemaps)")]
     public bool makesWaterRipples = true;
 
@@ -456,6 +462,10 @@ public class Projectile : MonoBehaviour
 
         if (petrifyDuration > 0f && health != null && !health.IsDead && health.TryGetComponent(out Petrification petrification))
             petrification.TryPetrify(petrifyDuration);
+
+        // Rien si le tir n'a rien fait (Goku K.O. ou intouchable), comme MeleeStun
+        if (stunDuration > 0f && health != null && !health.IsDead && !health.IsInvulnerable && health.TryGetComponent(out Stun stun))
+            stun.TryStun(stunDuration, stunSparks);
 
         if (burnDuration > 0f && health != null && !health.IsAlly && !health.IsDead)
             StatusEffects.Of(health).AddDamageOverTime(StatusEffects.Burn, burnDuration, burnDamage, burnInterval, burnIcon, burnIconFrames);

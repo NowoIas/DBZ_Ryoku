@@ -66,18 +66,19 @@ namespace DBZ.Combat
         }
 
         // Refusé : mort, déjà étourdi, encore protégé
-        public bool TryStun(float duration)
+        // showSparks faux : pas d'étincelles, pour une attaque qui n'est pas électrique (bandelette de CursedOne)
+        public bool TryStun(float duration, bool showSparks = true)
         {
             if (duration <= 0f || health.IsDead || IsStunned || Time.time < immuneUntil)
                 return false;
             // En pierre : déjà figé (et l'Animator est déjà gelé par la pétrification, à ne pas mélanger)
             if (TryGetComponent(out Petrification stone) && stone.IsPetrified)
                 return false;
-            routine = StartCoroutine(StunRoutine(duration));
+            routine = StartCoroutine(StunRoutine(duration, showSparks));
             return true;
         }
 
-        private IEnumerator StunRoutine(float duration)
+        private IEnumerator StunRoutine(float duration, bool showSparks)
         {
             if (animator != null)
             {
@@ -85,13 +86,16 @@ namespace DBZ.Combat
                 animator.speed = 0f;
             }
             StatusEffects.Of(health).Add(StatusName, duration, icon);
-            EnsureSparks();
-            sparks.enabled = true;
+            if (showSparks)
+            {
+                EnsureSparks();
+                sparks.enabled = true;
+            }
 
             float nextDraw = 0f;
             for (float t = 0f; t < duration; t += Time.deltaTime)
             {
-                if (t >= nextDraw)
+                if (showSparks && t >= nextDraw)
                 {
                     DrawSparks();
                     nextDraw = t + 1f / Mathf.Max(1f, sparkRedrawPerSecond);

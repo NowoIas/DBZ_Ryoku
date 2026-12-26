@@ -449,6 +449,16 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `KumaMercenary2` (orange-rouge) | 55 | 7 | saignement 3 / tic | 3,5 | 4-7 |
 | `KumaMercenary3` (bleu-vert) | 80 | 9 | saignement 4 / tic | 3,5 | 6-10 |
 
+### Samurai / Ronin / Shogun
+- Corps à corps (sabre), **coups qui font saigner** comme le Kuma Mercenary (`MeleeBleed` : 3 s, un tic toutes les 0,5 s = 6 tics) ; même silhouette recolorée (rouge, noir, doré). ✅
+- `Samurai/` (Sprites / Animation / Prefabs, même niveau) : planches 224×128 = disposition et réglages du Kuma Mercenary, `samurai_`, `ronin_`, `shogun_<dir>_<col>` ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de `KumaMercenary`.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Samurai` (rouge) | 60 | 7 | saignement 3 / tic | 3,5 | 4-7 |
+| `Ronin` (noir) | 90 | 10 | saignement 4 / tic | 4 | 6-10 |
+| `Shogun` (doré) | 130 | 13 | saignement 5 / tic | 4 | 8-12 |
+
 ### Ladybug
 - À distance, une seule attaque (taser qui étourdit Goku) ; 3 versions dans `Ladybug/Rouge|Bleu|Vert/` (Sprites / Animation / Prefabs).
 - Planches rouges : `Ladybug.png` 80×128 = **cases 16×32** (insecte qui vole en haut de la case, ombre au sol en bas), 5 col. (vol, ailes qui battent), rangées haut / bas / gauche / droite (droite dessinée), `ladybug_<dir>_<col>` ; `s1.png` 64×128 = 4 col. 16×32 (0 charge, 1-3 tir, lueur rose du dard), `s1_<dir>_<col>` ; pivot centré (ombre aux pieds de Goku), Full Rect.
@@ -482,11 +492,16 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 - Clips : 16 par version (`ninja_*` / `ninja2_*`, copies de Taopaipai, tir = `s1` 0 → 1) + `Ninja` / `Ninja2.overrideController`.
 - Projectile `Ninja/Shuriken` (commun, copie d'`EnemyKiBlast`) : `p1_0` / `p1_1` dans les 4 directions, non tournés, alternés tous les ¼ de case (`cellsPerFrame` / `loopCellsPerFrame` 0,25, `loopFrameCount` 2), 12 cases/s, 6 cases, 6 dégâts, sans impact, sans sillage au sol ni lueur (`ProjectileGroundTrail.showsTrail` décoché, `glowSprite` vide), sillage sur l'eau gardé ; `Ninja/Rouge/Shuriken2` = copie, 8 dégâts.
 - Statuts : bleu ✅, rouge ⏳.
+- `Ninja/ShadowWarrior/` (noir), `Shinobi/` (rouge), `NinjaBoss/` (bleu-violet) : variantes aux cheveux attachés, traînée du sabre dessinée sur la col. 6 ; planche `<Nom>.png` + `s1.png`, même disposition, découpage du Ninja rouge (`shadowwarrior_`, `shinobi_`, `ninjaboss_<dir>_<col>`) ; 16 clips + `<Nom>.overrideController` ; `<Nom>Shuriken` = copies de `Shuriken2` (même `p1`). ✅
+- `NinjaBoss` = ennemi classique malgré son nom, sans composant `Boss` (choix util., 26/12/2026).
 
 | Version | PV | Coup | Spécial | Vitesse | Zénis |
 |---|---|---|---|---|---|
 | `Ninja/Bleu/Ninja` | 50 | 6 | `Shuriken` 6 dégâts, aligné à ≤ 6 cases, toutes les 3 s au plus | 4,5 | 4-7 |
 | `Ninja/Rouge/Ninja2` | 75 | 8 | `Shuriken2` 8 dégâts, toutes les 2,5 s | 4,5 | 6-10 |
+| `Ninja/ShadowWarrior/ShadowWarrior` | 100 | 10 | `ShadowWarriorShuriken` 10 dégâts, toutes les 2,3 s | 4,5 | 7-11 |
+| `Ninja/Shinobi/Shinobi` | 130 | 12 | `ShinobiShuriken` 12 dégâts, toutes les 2 s | 4,5 | 8-12 |
+| `Ninja/NinjaBoss/NinjaBoss` | 170 | 15 | `NinjaBossShuriken` 15 dégâts, toutes les 1,8 s | 5 | 10-15 |
 
 ### Tigre
 - Corps à corps sans rien de spécial ; blanc = jaune recoloré en gris (6 couleurs).
@@ -570,6 +585,16 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Hooligan` (noir) | 60 | 8 | — | 4 | 4-7 |
 | `Rapscallion` (orange) | 85 | 10 | — | 4 | 6-10 |
 
+### Skeleton / Bones / Lich
+- Corps à corps (épée), sans effet spécial ; le bouclier est seulement dessiné, il ne bloque rien ; même silhouette recolorée. ✅
+- `Skeleton/` (Sprites / Animation / Prefabs, même niveau) : planches 224×128 = disposition et réglages du Criminal, `skeleton_`, `bones_`, `lich_<dir>_<col>` ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de `Criminal`.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Skeleton` (violet, casque turquoise) | 45 | 6 | — | 3,5 | 3-6 |
+| `Bones` (blanc, casque rouge) | 65 | 8 | — | 3,5 | 4-7 |
+| `Lich` (rouge, casque noir) | 90 | 11 | — | 4 | 6-10 |
+
 ### Cyborg / HyperCyborg
 - Corps à corps, **le coup étourdit** (`MeleeStun`, voir `docs/combat.md`) ; HyperCyborg = même silhouette recolorée (orange). ✅
 - `Cyborg/` (Sprites / Animation / Prefabs, les 2 au même niveau) : planches 224×128 = disposition de l'Alligator, ses réglages + découpage (`cyborg_`, `hypercyborg_<dir>_<col>`), éclairs dessinés sur la col. 6 ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de l'Alligator + `MeleeStun`.
@@ -611,6 +636,56 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Triceratops` | 50 | 7 | — | 3 | 3-6 |
 | `TriceratopsKing` (grand sprite) | 100 | 10 | — | 3 | 6-10 |
 
+### Thug / Brute / Bruiser
+- Corps à corps (clé), sans effet spécial, **grand sprite** 64×64, collision 1 case. ✅
+- `Thug/Thug.png` 448×256 = 7 col. 64×64 (attente, marche 1-4, coup 5-6 ; ombre dessinée), réglages du TriceratopsKing, `thug_<dir>_<col>`, pivot (0.5,0.25), fond (198,176,23).
+- Piège : rangées = **bas, haut, gauche, droite** ; droite = miroir de gauche ajouté à la planche de l'util. (texte du débardeur à l'envers), originale à 3 rangées dans `.claude/sauvegardes/2026-12-26_thug_droite/`.
+- 12 clips + `Thug.overrideController` ; prefab `Thug/Thug` (copie du TriceratopsKing) : 3 explosions grises, `beamAimPixels` (0,14), détection 6 / abandon 10.
+- `Brute` et `Bruiser` : `Thug.png` recoloré d'après 2 bases de face de l'util. (`.claude/sauvegardes/2026-12-26_thug_variantes/`), même découpage, `brute_` / `bruiser_<dir>_<col>`, 12 clips + Override chacun, prefabs copiés de `Thug`, dans le même dossier `Thug/`. ✅
+- Piège pour recolorer `Thug.png` : les colonnes 2 et 4 ont les mêmes couleurs décalées de 7 au plus (chercher la plus proche) ; la boucle de ceinture partage l'orange des cheveux (248,176,40) → laissée orange.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Thug` (grand sprite) | 100 | 11 | — | 3 | 6-10 |
+| `Brute` (débardeur rouge, clé dorée) | 140 | 14 | — | 3 | 8-12 |
+| `Bruiser` (débardeur noir, cheveux bleus) | 180 | 17 | — | 3,5 | 10-15 |
+
+### Vampire / Nosferatu / Vlad
+- Corps à corps (morsure) : **fait saigner** comme le Kuma Mercenary (`MeleeBleed`, 3 s, 6 tics) et **rend des PV au vampire** (`MeleeLifeSteal`, voir `docs/combat.md`) ; même silhouette recolorée. ✅
+- `Vampire/` (Sprites / Animation / Prefabs, même niveau) : planches 224×128 = disposition et réglages du Kuma Mercenary, `vampire_`, `nosferatu_`, `vlad_<dir>_<col>` ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés de `KumaMercenary` + `MeleeLifeSteal`.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Vampire` (peau bleue, cape noire) | 55 | 6 | saignement 2 / tic, +4 PV par morsure | 3,5 | 4-7 |
+| `Nosferatu` (blanc) | 80 | 8 | saignement 3 / tic, +6 PV | 4 | 6-10 |
+| `Vlad` (rouge) | 115 | 11 | saignement 4 / tic, +9 PV | 4 | 8-12 |
+
+### Worm / SandWorm
+- Ver fait de boules, 2 par case : tête + 4 corps + bout = 6 boules = 3 cases. La tête est un ennemi normal au corps à corps ; les boules suivent son chemin, virages compris (`WormBody`). ✅
+- Coup : pas d'image, la tête bondit de 6 px (même dessin, pivot décalé : `tete_<dir>_1`).
+- **Case de la tête** (tête + 1re boule) touchée : dégâts normaux. **Autre case** : 0 dégât, le ver se coupe devant elle et l'arrière devient un nouveau ver (6 → 2 + 4 ou 4 + 2, au plus 3 vers de 2 boules, qui ne se coupent plus).
+- Après une coupure : les deux vers intouchables 0,5 s (`splitProtection`). Tête et corps touchés en même temps : seule la tête compte.
+- PV restants et zénis partagés selon la longueur (3 `ZeniDrop` sur le prefab, un seul actif : `zeniByLength`) ; 100 XP par ver tué (équilibrage plus tard).
+- Le corps bloque Goku et les autres ennemis, pas le ver lui-même ; il ne garde aucun état (saignement, étourdissement).
+- Mort : les boules explosent une par une de la tête au bout (`WormSegment`, `explosionInterval`).
+- `Worm/` : planches `tete`, `corps`, `bout` ; 12 clips `worm_…` + `Worm.overrideController` ; prefab copié de l'Alligator + `WormBody`.
+- `Worm/SandWorm/` : ver des sables, mêmes planches recolorées par script (les 4 gris du corps → ocre), mêmes noms de sprites ; clips `sandworm_…`, prefab copié du Worm. ✅
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Worm` (blanc) | 60 | 6 | se coupe | 3 | 6-9 (ver entier) |
+| `SandWorm` (ocre) | 90 | 9 | se coupe | 3,5 | 9-15 (ver entier) |
+
+### Zombie / Ghoul / LivingDead
+- Corps à corps (coup de griffes) qui **empoisonne** comme le scorpion (`MeleeBleed` en poison, 5 s, 1 tic / s) ; même silhouette recolorée. ✅
+- `Zombie/` (Sprites / Animation / Prefabs, même niveau) : planches 224×128 = disposition de l'Alligator, `zombie_`, `ghoul_`, `livingdead_<dir>_<col>` ; 12 clips + `<Nom>.overrideController` par version ; prefabs copiés du scorpion jaune.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Zombie` (vert, cheveux violets) | 60 | 6 | poison 2 / tic | 2,5 | 4-7 |
+| `Ghoul` (gris, haut rouge) | 85 | 8 | poison 3 / tic | 2,5 | 6-10 |
+| `LivingDead` (bleu, cheveux gris) | 120 | 11 | poison 4 / tic | 3 | 8-12 |
+
 ### Loups
 - Corps à corps sans rien de spécial ; même loup recoloré (5 couleurs) : brun, blanc, gris foncé.
 - Planches 224×128 = disposition de l'Alligator (col. 5-6 coup de gueule ; droite dessinée), tout dans `Wolf/` (noms différents, même niveau) : `Wolf.png`, `Wolf2.png`, `Wolf3.png` (`wolf_<dir>_<col>`, `wolf2_…`, `wolf3_…`, découpage de l'Alligator, pivot centré), 12 clips par version + `Wolf…Wolf3.overrideController`.
@@ -643,6 +718,33 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Henchman` (rouge) | 40 | — | `Rocket` 10 dégâts, 4 cases/s, 3 virages, tir toutes les 3 s au plus | 3 | 3-6 |
 | `Henchman2` (bleu) | 60 | — | `Rocket2` 13 dégâts, 4,5 cases/s, 3 virages, toutes les 2,5 s | 3 | 4-7 |
 | `Henchman3` (vert) | 85 | — | `Rocket3` 16 dégâts, 5 cases/s, 4 virages, toutes les 2 s | 3 | 6-10 |
+
+### Mercenary / Marauder / Hessian
+- **À distance**, même fonctionnement que le Henchman (roquette à tête chercheuse, `Ranged` 3-5 + `noMelee`, vitesse 3) ; même silhouette recolorée (crête rose, orange, verte). ✅
+- `Mercenary/` (Sprites / Animation / Prefabs, même niveau) : planches 288×128 = disposition et réglages du Henchman (5-8 tir au bazooka), `mercenary_`, `marauder_`, `hessian_<dir>_<col>`, fond (52,188,136) = couleur transparente du PNG.
+- Clips : 16 par version, copies du Henchman (même rythme) + `<Nom>.overrideController`.
+- Différence : flamme dès la 2e image de tir (col. 6) → `rangedHitTime` 0,25 (Henchman : 0,5).
+- Roquettes `<Nom>Rocket` (copies de `Rocket`, `Rocket2`, `Rocket3`, même `p1` du Henchman et même fumée), sorties du canon : `downOffsetPixels` (7,0), `upOffsetPixels` (-8,0), `left` / `rightOffsetPixels` (0,4).
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Mercenary` (rose) | 40 | — | `MercenaryRocket` 10 dégâts, 4 cases/s, 3 virages, toutes les 3 s | 3 | 3-6 |
+| `Marauder` (orange) | 60 | — | `MarauderRocket` 13 dégâts, 4,5 cases/s, 3 virages, toutes les 2,5 s | 3 | 4-7 |
+| `Hessian` (vert) | 85 | — | `HessianRocket` 16 dégâts, 5 cases/s, 4 virages, toutes les 2 s | 3 | 6-10 |
+
+### CursedOne / Mummy / Pharaoh
+- **À distance**, lance une bandelette tout droit qui **étourdit** Goku ; aucun coup ; au contact : tir à bout portant s'il est prêt, sinon recul (`strikesBeforeRetreat` + `noMelee`). ✅
+- `CursedOne/` (Sprites / Animation / Prefabs, même niveau) : planches 224×128 = 7 col. 32×32 (0 attente, 1-4 marche, 5 prépare, 6 lance), `cursedone_`, `mummy_`, `pharaoh_<dir>_<col>` ; mêmes silhouettes, réglages du Gunman.
+- Piège : rangées de `CursedOne.png` = **bas, gauche, droite, haut** (`Mummy`, `Pharaoh` : haut, bas, gauche, droite) → découpage propre, ne pas copier l'un sur l'autre.
+- `p1.png` commun : 48×8 = 3 images 16×8 `p1_0…2` (bandelette, dessinée vers la gauche), en boucle, une image tous les 0,5 case.
+- Clips : 16 par version (copies du Gunman, lancer = col. 5-6, 0,25 s par image) + `<Nom>.overrideController` ; bandelette lâchée au début de la col. 6 (`rangedHitTime` 0,5).
+- Prefabs (copies du Gunman) : `Ranged` 3-5, aligné à ≤ 6 cases. Bandelettes `<Nom>Bandage` (copies de `Bullet`) : `stunDuration`, `stunSparks` décoché, sorties de la main (`up` (7,0), `down` (-4,0), `left` / `rightOffsetPixels` (0,2)).
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `CursedOne` (gris) | 45 | — | bandelette 5 dégâts, 7 cases/s, étourdit 0,8 s, toutes les 3 s | 3 | 3-6 |
+| `Mummy` (beige / bleu) | 65 | — | 8 dégâts, 8 cases/s, étourdit 1 s, toutes les 2,7 s | 3 | 4-7 |
+| `Pharaoh` (brun) | 90 | — | 11 dégâts, 9 cases/s, étourdit 1,2 s, toutes les 2,5 s | 3 | 6-10 |
 
 ### Gunman / Assassin / Sniper
 - **À distance** (pistolet) ; Goku au contact : il frappe, puis recule pendant sa pause et tire (`strikesBeforeRetreat`) ; même silhouette recolorée (marron, bleu, gris). ✅
@@ -696,6 +798,20 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 |---|---|---|---|---|---|
 | `LaserTurret` (bleue) | 40 | — | laser 8 dégâts, aligné à ≤ 6 cases, pause 2 s | fixe | 3-6 |
 | `Atomizer` (orange) | 70 | — | laser 12 dégâts, à ≤ 6 cases, pause 1,5 s | fixe | 5-9 |
+
+### Phantom / Ghost / Poltergeist
+- Corps à corps ; **caché** tant que Goku n'est pas repéré : il se promène comme les autres, seuls ses yeux se voient (`apparition_0`). ✅
+- `Scripts/Enemies/PhantomVeil.cs` (à côté de l'`EnemyController`, inchangé) : repérage (≤ 6 cases) → arrêt + apparition (7 images, 10 img/s = 0,7 s) → poursuite ; poursuite finie (> `giveUpRange` 8 cases, vol, K.O.) → arrêt + images à l'envers → promenade cachée vers son point de départ.
+- **Invulnérable** sauf entièrement apparu ; caché, il occupe toujours sa case ; en ballon, l'apparition attend.
+- `Phantom/<Nom>/` (Sprites / Animation / Prefabs) : `<Nom>.png` 160×128 = 5 col. 32×32 (**0-2 mouvement, 3-4 coup**), `phantom_`, `ghost_`, `poltergeist_<dir>_<col>` ; `apparition.png` 224×32 `apparition_0…6`, sans direction ; réglages de l'Alligator, pivot centré.
+- Piège : rangées de `Phantom.png` = **bas, gauche, droite, haut** (`Ghost`, `Poltergeist` : haut, bas, gauche, droite).
+- 12 clips par version (copies de l'Alligator) + `<Nom>.overrideController` ; attente = marche = images 0-1-2-1 (il flotte aussi à l'arrêt) ; prefabs copiés de l'Alligator + `PhantomVeil`.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `Phantom` (rose) | 50 | 6 | caché, apparaît à 6 cases | 3,5 | 4-7 |
+| `Ghost` (blanc) | 75 | 9 | idem | 4 | 5-9 |
+| `Poltergeist` (bleu) | 105 | 11 | idem | 4 | 7-11 |
 
 ### Ennemis du ventre de Buu
 - Planches `Sprites/Enemies/Common/Blister|BloodCell|Enzime/`, **une seule rangée, mêmes images dans toutes les directions**, pivot centré : `Blister.png` 96×32 (`blister_0…2` : 0-1 attente, 2 crachat), `BloodCell.png` 128×32 (`bloodcell_0…3`), `Enzime.png` 128×32 (`enzime_0…3`).

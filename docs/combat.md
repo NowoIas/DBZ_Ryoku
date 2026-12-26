@@ -73,7 +73,7 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 |---|---|---|---|---|
 | `Bleed` (saignement) | épée de Trunks, `MeleeBleed` | 3 s | 0,5 s | `bleed_anim_0…3` (fixe : `bleed_icon`) |
 | `Burn` (brûlure) | Burning Blast (`Projectile.burn*`) | 3 s | 0,5 s | `burn_anim_0…3` (fixe : `burn_icon`) |
-| `Poison` (« poison ») | `MeleeBleed` en mode Poison (scorpions, serpents) | 5 s | 1 s | `poison_anim_0…3` 🧪 |
+| `Poison` (« poison ») | `MeleeBleed` en mode Poison (scorpions, serpents, zombies) | 5 s | 1 s | `poison_anim_0…3` 🧪 |
 
 - Dégâts par tic : réglés par la source (voir `docs/personnages.md`, `docs/ennemis.md`).
 - **Icône animée** : `images` remplies → image 0 à l'arrivée, +1 image à chaque tic, en boucle ; vides = icône fixe ✅
@@ -92,13 +92,17 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 
 - `stone` (pétrification) et `taser` (étourdissement) : icône `stun_icon`, voir plus bas.
 
+## `MeleeLifeSteal` (`Scripts/Enemies/MeleeLifeSteal.cs`)
+- Coup au corps à corps qui touche Goku → l'ennemi regagne `healPerHit` PV (chiffre vert, sans dépasser son maximum) ; Vampire 4, Nosferatu 6, Vlad 9. ✅
+- Rien si le coup est esquivé, ou si Goku est K.O. ou invulnérable ; le saignement ne soigne pas (choix d'équilibrage).
+
 ## `MeleeBleed` (`Scripts/Enemies/MeleeBleed.cs`)
 
 - Composant réutilisable sur un ennemi : à chaque coup au corps à corps qui touche Goku (événement `EnemyController.MeleeHitPlayer(santé)`), pose un état de dégâts répétés. ✅
 - `effect` : Saignement (`StatusEffects.Bleed`, comme l'épée de Trunks) ou Poison (`StatusEffects.Poison`).
 - `bleedDuration` 3 s, `bleedDamage` (par ennemi), `bleedInterval` 0,5 s ; icône `bleed_icon` / animée `bleed_anim_0…3` (poison : `poison_anim`, 5 s, 1 tic / s).
 - Rien si Goku K.O. ou intouchable ; nouveau coup = durée relancée sans cumul.
-- Utilisé par : Kuma Mercenary (saignement), scorpions, serpents (poison) — voir `docs/ennemis.md`.
+- Utilisé par : Kuma Mercenary, Samurai / Ronin / Shogun, Vampire / Nosferatu / Vlad (saignement), scorpions, serpents, Zombie / Ghoul / LivingDead (poison) — voir `docs/ennemis.md`.
 
 ## Pétrification (`Petrification`)
 
@@ -116,6 +120,7 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 
 - `Scripts/Combat/Stun.cs` sur le prefab `Player`, `TryStun(durée)` ; déclenché par le taser des Ladybug (0,6 / 0,8 / 1 s, voir `docs/ennemis.md`). 🧪
 - `Scripts/Enemies/MeleeStun.cs` : étourdit à chaque coup au corps à corps qui touche (`stunDuration`) ; Cyborg 0,6 s, HyperCyborg 0,8 s ; rien si Goku est K.O. ou intouchable. ✅
+- `Projectile.stunDuration` (0 = non) : tir qui étourdit Goku ; `stunSparks` décoché = figé + icône, sans étincelles (bandelettes de CursedOne, 0,8 / 1 / 1,2 s). ✅
 - Animator gelé ; `PlayerController.IsStunned`.
 - `PlayerController.IsImmobilized` = pierre ou étourdi : lu par la décision et les techniques tenues (appuis gardés, rayon / Genkidama coupés).
 - Étincelles cyan / blanches dessinées par code sur le corps (enfant `StunSparks`, 4 traits redessinés 15 fois / s, ordre +1).
