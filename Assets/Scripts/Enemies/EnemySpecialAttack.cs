@@ -32,6 +32,9 @@ namespace DBZ.Enemies
         // Tir horizontal parti de cette rangée au-dessus de l'ennemi (Cell : mains à hauteur de la case du dessus) ; 0 = sa rangée
         public virtual int HorizontalRowOffset => 0;
 
+        // Vrai : le coup au corps à corps peut suivre tout de suite, sans la pause habituelle (pince qui a ramené Goku)
+        public virtual bool ChainsIntoMelee => false;
+
         // Place pas trouvée à temps : il reprend le corps à corps et réessaiera plus tard
         public void Postpone()
         {

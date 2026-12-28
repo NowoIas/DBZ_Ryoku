@@ -732,6 +732,62 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Marauder` (orange) | 60 | — | `MarauderRocket` 13 dégâts, 4,5 cases/s, 3 virages, toutes les 2,5 s | 3 | 4-7 |
 | `Hessian` (vert) | 85 | — | `HessianRocket` 16 dégâts, 5 cases/s, 4 virages, toutes les 2 s | 3 | 6-10 |
 
+### Soldats de Freezer (4)
+- 2 uniquement **à distance**, 2 uniquement au **corps à corps** ; sans nouveau script. 🧪 (4 directions, tir à bout portant, mort) ⏳
+- `FriezaSoldier/` (Sprites / Animation / Prefabs, même niveau) : tireurs 256×128 = disposition du `MajinShieldSoldier` (0 attente, 1-4 marche, 5-7 tir) ; corps à corps 224×128 = disposition du Fighter (5-6 coup) ; `<nom en minuscules>_<dir>_<col>`, transparentes ; droite = gauche en miroir.
+- Tirées de la planche de l'util. (6 soldats) ; découpe, 2 soldats aux cheveux blancs et images de chute (non utilisées, choix util.) dans `docs/local/soldats_freezer/`.
+- Tireurs : prefab copié du `MajinShieldSoldier` sans `ShieldForm` (`noMelee`, Goku au contact : tir puis recul), `<Nom>KiBlast` = copie d'`EnemyKiBlast` ; corps à corps : prefab copié du Fighter ; mort = 1 explosion grise.
+
+| Version | PV | Coup | Tir | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `FriezaScout` (éclaireur, bleu) | 35 | 5 | — | 5 | 2-5 |
+| `FriezaSoldier` (casque) | 40 | — | 6, pause 2 s, ≤ 6 cases | 3,5 | 3-6 |
+| `HeavyFriezaSoldier` (lourd, orange) | 70 | 8 | — | 3 | 4-7 |
+| `FriezaEliteSoldier` (élite, vert) | 90 | — | 9, pause 1,5 s, ≤ 6 cases | 4 | 7-11 |
+
+### Metal Hulk (3 versions)
+- Corps à corps, **les coups font saigner** (`MeleeBleed`, 6 tics en 3 s), **grand sprite** 64×64, collision 1 case ; sans nouveau script. ✅
+- `MetalHulk/` (Sprites / Animation / Prefabs, même niveau) : planches 448×256 = 7 col. 64×64 (0 attente, 1-4 marche, 5-6 coup), rangées haut / bas / gauche / droite, `metalhulk_`, `metalhulk2_`, `metalhulk3_<dir>_<col>`, pivot (0.5,0.25), transparentes.
+- Tirées de la planche `MetalHulk.png` de l'util. (3 versions) : ombre 24×10 ajoutée sous les pieds (lignes 54-63), gris de la traînée du coup remis en blanc (713 px sur la 2e version, 29 sur la 3e).
+- 12 clips + Override par version ; prefabs copiés du Thug + `MeleeBleed` du Samurai : 3 explosions grises, `beamAimPixels` (0,14), détection 6 / abandon 10.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `MetalHulk` (gris) | 100 | 10 | saignement 3 / tic | 3 | 6-10 |
+| `MetalHulk2` (bleu) | 140 | 13 | saignement 4 / tic | 3 | 9-14 |
+| `MetalHulk3` (rouge / or) | 190 | 16 | saignement 5 / tic | 3,5 | 13-19 |
+
+### Bio Mech / Super / Ultra
+- **Corps à corps** + **pince à chaîne qui tire Goku au contact** ; sprites extraits de la ROM de Buu's Fury (voir `docs/local/hors_projet.md`). ✅
+- `BioMech/` (Sprites / Animation / Prefabs, même niveau) : planches 576×256 = 9 col. 64×64 (0 attente, 1-4 marche, 5-6 coup, **7-8 pince** : bras levé, bras tendu), `biomech_`, `superbiomech_`, `ultrabiomech_<dir>_<col>`, pivot (0.5,0.25), transparentes ; ombre 24×10 de l'util. dessinée sous les pieds (lignes 54-63).
+- `p1.png` 160×128 commun = `p1_<dir>_<col>` 32×32, pivot centré : 0 ouverte, 1 fermée (non utilisée), 2 moitié haute, 3 moitié basse, 4 maillon.
+- Prefabs copiés du Destroyer sans `FlameThrower` ; vitesse 3, détection 6 / abandon 10, 3 explosions grises, `beamAimPixels` (0,14).
+- **Pince** `Scripts/Enemies/ClawPull.cs` (`EnemySpecialAttack`, `firstDelay` 0,3 s) : Goku aligné, même niveau, à 2 cases ou plus, ligne dégagée ; bras levé 0,2 s, lancer 16 cases/s, chaîne de maillons tous les 8 px, `handPixels` par direction.
+- Touché : dégâts, moitié haute derrière Goku et basse devant, figé (`Stun` sans étincelles), tiré à 12 cases/s jusqu'à la case devant (`PlayerController.StartPull` ; mur ou case occupée = arrêt avant ; portes non prises), figé encore 0,3 s ; le coup part sans pause (`ChainsIntoMelee`) et touche à coup sûr.
+- Raté : va au bout de sa portée (murs, objets, ennemis) et revient à 20 cases/s. Goku en pierre, bonbon, ou protégé par l'immunité de `Stun` : dégâts seulement.
+- Coupée (mort, ballon) : pince effacée, Goku finit son pas et est libre (`StopPull`, `Stun.EndEarly`) ; Animator rallumé seulement à la fin du ballon.
+
+| Version | PV | Coup | Pince | Vitesse | Zénis |
+|---|---|---|---|---|---|
+| `BioMech` (beige) | 80 | 9 | 4 dégâts, 4 cases, toutes les 6 s | 3 | 5-9 |
+| `SuperBioMech` (gris / bleu) | 120 | 12 | 6 dégâts, 5 cases, toutes les 5 s | 3 | 8-13 |
+| `UltraBioMech` (orange) | 160 | 15 | 8 dégâts, 6 cases, toutes les 4 s | 3 | 12-18 |
+
+### Tank / Tank1 / Tank2
+- **À distance**, même fonctionnement que le Mercenary (`Ranged` 3-5 + `noMelee`, obus à tête chercheuse, fumée) ; grand sprite, collision 1 case ; à sa mort il **lâche 4 ennemis**. ✅
+- `Tank/` (Sprites / Animation / Prefabs, même niveau) : planches 448×256 = découpage du Destroyer (7 col. 64×64 : 0 attente, 1-4 marche, **5-6 tir** : éclair puis débris), `tank_`, `tank1_`, `tank2_<dir>_<col>`, pivot (0.5,0.25), fond (0,255,0) ; `p1.png` 16×16 = obus dessiné vers la gauche, `p1_0`, commun.
+- Clips : 16 par version, copies du Mercenary ; tir = 2 images à 4 img/s, obus lâché à la 2e (`rangedHitTime` 0,5) ; `<Nom>.overrideController`.
+- Prefabs copiés de Mercenary / Marauder / Hessian : `beamAimPixels` (0,14), promenade 1,5, mort = 3 explosions grises (réglages du Destroyer).
+- Obus `<Nom>Shell` (copies de leurs roquettes : même vitesse, mêmes virages) : `upOffsetPixels` (3,20), `downOffsetPixels` (-3,0), `left` / `rightOffsetPixels` (∓8,14).
+- Piège : `Projectile.*OffsetPixels` déplace le vrai obus → sur le côté du tir, rester sous 16 px (sinon il vole dans la case voisine) ; à gauche / droite il sort donc 8 px sous le canon.
+- `Scripts/Enemies/SpawnOnDeath.cs` (réutilisable) : `enemyPrefabs` (un ennemi par ligne), `spawnDistance` 1-2 pas (`SpawnCells`), saut en cloche `hopDuration` 0,4 s / `hopHeightPixels` 14 depuis `startPixels` (0,14), immobiles et invulnérables pendant le saut ; le saut tourne sur la `Health` du nouveau venu.
+
+| Version | PV | Coup | Spécial | Vitesse | Zénis | Lâche |
+|---|---|---|---|---|---|---|
+| `Tank` (gris) | 100 | — | `TankShell` 14 dégâts, 4 cases/s, 3 virages, toutes les 3 s | 2 | 8-12 | Mercenary, Bomber, 2 Criminal |
+| `Tank1` (vert) | 150 | — | `Tank1Shell` 18 dégâts, 4,5 cases/s, 3 virages, toutes les 2,5 s | 2 | 12-16 | Marauder, MadBomber, 2 Hooligan |
+| `Tank2` (orange) | 200 | — | `Tank2Shell` 22 dégâts, 5 cases/s, 4 virages, toutes les 2 s | 2 | 16-22 | Hessian, Grenadier, 2 Rapscallion |
+
 ### CursedOne / Mummy / Pharaoh
 - **À distance**, lance une bandelette tout droit qui **étourdit** Goku ; aucun coup ; au contact : tir à bout portant s'il est prêt, sinon recul (`strikesBeforeRetreat` + `noMelee`). ✅
 - `CursedOne/` (Sprites / Animation / Prefabs, même niveau) : planches 224×128 = 7 col. 32×32 (0 attente, 1-4 marche, 5 prépare, 6 lance), `cursedone_`, `mummy_`, `pharaoh_<dir>_<col>` ; mêmes silhouettes, réglages du Gunman.

@@ -98,6 +98,11 @@ Rayons dessinés vers la droite et tournés par code, sauf mention « non tourn�
 | `Enemies/Common/Worm/tete`, `corps`, `bout` (idem `Worm/SandWorm/`) | 64×16, 32×16, 24×12 | tête : bas, haut, gauche, droite (16×16) ; corps (16×16) et bout (12×12) : droite / gauche, haut / bas |
 | `Enemies/Common/Phantom/Phantom/Phantom`, `Ghost/Ghost`, `Poltergeist/Poltergeist`, chacun avec `apparition` (224×32, 7 images) | 160×128 | 5 col. × 4 dir. 32×32 : mouvement 0-2, coup 3-4 ; rangées de `Phantom` : bas, gauche, droite, haut (voir `docs/ennemis.md`) |
 | `Enemies/Common/Ninja/ShadowWarrior/ShadowWarrior`, `Shinobi/Shinobi`, `NinjaBoss/NinjaBoss`, chacun avec `s1` (lancer, 64×128) | 224×128 | disposition du Ninja (voir `docs/ennemis.md`) |
+| `Enemies/Common/Tank/Tank`, `Tank1`, `Tank2` ; `Tank/p1` commun | 448×256 ; 16×16 | disposition du Destroyer, col. 5-6 = tir ; obus vers la gauche (voir `docs/ennemis.md`) |
+| `Enemies/Common/MetalHulk/MetalHulk`, `MetalHulk2`, `MetalHulk3` | 448×256 | 7 col. × 4 dir. 64×64 (attente, marche 1-4, coup 5-6), ombre ajoutée (voir `docs/ennemis.md`) |
+| `Enemies/Common/FriezaSoldier/FriezaSoldier`, `FriezaEliteSoldier` | 256×128 | 8 col. × 4 dir. 32×32 (attente, marche 1-4, tir 5-7) |
+| `Enemies/Common/FriezaSoldier/FriezaScout`, `HeavyFriezaSoldier` | 224×128 | 7 col. × 4 dir. 32×32 (attente, marche 1-4, coup 5-6) |
+| `Enemies/Common/BioMech/BioMech`, `SuperBioMech`, `UltraBioMech` ; `BioMech/p1` commun | 576×256 ; 160×128 | 9 col. 64×64 (attente, marche 1-4, coup 5-6, pince 7-8) ; pince et chaîne 32×32 (voir `docs/ennemis.md`) |
 | `Enemies/Common/Mercenary/Mercenary`, `Marauder`, `Hessian` | 288×128 | 9 col. × 4 dir. 32×32 (disposition du Henchman) |
 | `Enemies/Common/MajinShieldSoldier/Violet/MajinShieldSoldier`, `Bleu/EliteShieldSoldier`, `Orange/SuperShieldSoldier`, chacun avec `s1` (forme bouclier) | 256×128 | 8 col. 32×32 : attente, marche 1-4, tir 5-7 (voir `docs/ennemis.md`) |
 | `Enemies/Common/Mechanoid/Gris/Mechanoid`, `Rouge/GrandMechanoid`, `Orange/PowerMechanoid`, chacun avec `s1` (boule) | 224×128, 320×128 | disposition de l'Alligator ; `s1` : transformation 0-2, attente 3, roulement 4-7, coup 8-9 (voir `docs/ennemis.md`) |

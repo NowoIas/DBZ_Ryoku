@@ -123,6 +123,7 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 - `Projectile.stunDuration` (0 = non) : tir qui étourdit Goku ; `stunSparks` décoché = figé + icône, sans étincelles (bandelettes de CursedOne, 0,8 / 1 / 1,2 s). ✅
 - Animator gelé ; `PlayerController.IsStunned`.
 - `PlayerController.IsImmobilized` = pierre ou étourdi : lu par la décision et les techniques tenues (appuis gardés, rayon / Genkidama coupés).
+- `PlayerController.StartPull` / `StopPull` / `IsPulled` : Goku tiré de force case par case (pince du Bio Mech) ; `Stun.EndEarly` : étourdissement coupé avant la fin. 🧪
 - Étincelles cyan / blanches dessinées par code sur le corps (enfant `StunSparks`, 4 traits redessinés 15 fois / s, ordre +1).
 - Icône `stun_icon` (état `taser`) ; dégâts reçus normalement ; **immunité 1 s** ensuite ; refusé si pétrifié ; mort : tout rendu.
 

@@ -163,6 +163,16 @@ namespace DBZ.Combat
                 animator.speed = savedAnimatorSpeed;
         }
 
+        // Coupé avant la fin (Bio Mech tué pendant que sa pince tient Goku) : icône retirée, même immunité qu'à la fin normale
+        public void EndEarly()
+        {
+            if (!IsStunned)
+                return;
+            Release();
+            StatusEffects.Of(health).Remove(StatusName);
+            immuneUntil = Time.time + immunityDuration;
+        }
+
         private void OnDied() => Release();
     }
 }

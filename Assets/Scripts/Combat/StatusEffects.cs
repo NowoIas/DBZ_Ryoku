@@ -154,7 +154,8 @@ namespace DBZ.Combat
             PlaceIcons();
         }
 
-        private void Remove(string status)
+        // Public : un état coupé avant sa fin (étourdissement de la pince, Stun.EndEarly)
+        public void Remove(string status)
         {
             if (!statuses.TryGetValue(status, out var entry))
                 return;

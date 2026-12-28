@@ -794,7 +794,8 @@ namespace DBZ.Enemies
             yield return runningSpecial.Run(this);
             isAttacking = false;
             isSpecialAttacking = false;
-            nextAttackTime = Mathf.Max(nextAttackTime, Time.time + attackCooldown);
+            if (!runningSpecial.ChainsIntoMelee)
+                nextAttackTime = Mathf.Max(nextAttackTime, Time.time + attackCooldown);
         }
 
         // Même logique que le joueur : on attend l'entrée dans l'état taggé "Attack", puis sa fin ;

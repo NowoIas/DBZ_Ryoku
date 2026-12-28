@@ -160,6 +160,12 @@ public class PlayerController : MonoBehaviour
             || (ki.CurrentForm == PlayerKi.Form.Transformed && FormHasOwnFusionClip()));
     public Vector3 OccupiedCell => isMoving ? moveTarget : transform.position;
     private bool isMoving;
+    // Traction (pince du Bio Mech, ClawPull) : cases qu'il reste à parcourir de force, sens et vitesse
+    private int pullStepsLeft;
+    private Vector2 pullDirection;
+    private float pullSpeed;
+    // Tiré, dernier pas compris : ni décision, ni porte
+    public bool IsPulled { get; private set; }
     // Case visée par le déplacement en cours
     private Vector3 moveTarget;
     // Distance restante quand le joueur arrive sur une case au milieu d'une image :
@@ -352,6 +358,8 @@ public class PlayerController : MonoBehaviour
     private void PlaceAtArrival(SceneTransition.Arrival arrival)
     {
         isMoving = false;
+        IsPulled = false;
+        pullStepsLeft = 0;
         carriedDistance = 0f;
         // Case précise (retour du ventre de Buu) ; sans scène de départ ni case : il reste à sa place dans la scène (entrée du ventre)
         if (arrival.UsePosition)
@@ -481,13 +489,16 @@ public class PlayerController : MonoBehaviour
         // Le déplacement avance ici, avant la décision : en arrivant sur une case, le joueur peut
         // repartir dans la même image, sans repasser par l'Idle (pas de pause entre deux cases)
         if (isMoving)
-            Advance((isFlying ? flySpeed : (isRunning ? runSpeed : moveSpeed) * PlayerStats.SpeedMultiplier)
+            Advance(IsPulled ? pullSpeed * Time.deltaTime
+                    : (isFlying ? flySpeed : (isRunning ? runSpeed : moveSpeed) * PlayerStats.SpeedMultiplier)
                     * (IsCandy ? candyCurse.SpeedMultiplier : 1f) * Time.deltaTime);
+        if (IsPulled && !isMoving)
+            PullStep();
 
         // Pendant un changement de scène (porte), le joueur ne fait plus rien
         // En pierre : le pas en cours se finit, puis plus rien (les appuis restent mémorisés)
         // Avalé par Majin Buu : plus rien
-        if (!isMoving && !isAttacking && !SceneTransition.IsTransitioning && !IsImmobilized && !(IsCandy && candyCurse.IsEaten))
+        if (!isMoving && !isAttacking && !IsPulled && !SceneTransition.IsTransitioning && !IsImmobilized && !(IsCandy && candyCurse.IsEaten))
         {
             BufferedAction buffered = IsBuffered(bufferedActionTime) ? bufferedAction : BufferedAction.None;
 
@@ -665,6 +676,44 @@ public class PlayerController : MonoBehaviour
         animator.SetBool("isRunning", isRunning);
     }
 
+    // Tire le joueur case par case dans direction, cells cases au plus (il s'arrête avant un mur ou une case occupée).
+    // lineCell : case où il a été attrapé ; un pas en cours qui en sortait y est ramené, pour rester sur la ligne
+    public bool StartPull(Vector3 lineCell, Vector2 direction, int cells, float speed)
+    {
+        if (isDead || isFlying || SceneTransition.IsTransitioning)
+            return false;
+        if (isMoving)
+            moveTarget = new Vector3(Mathf.Floor(lineCell.x) + 0.5f, Mathf.Floor(lineCell.y) + 0.5f, transform.position.z);
+        pullDirection = direction;
+        pullStepsLeft = cells;
+        pullSpeed = speed;
+        IsPulled = true;
+        return true;
+    }
+
+    // Traction coupée : le pas en cours se finit (toujours posé sur une case entière), puis il est libre
+    public void StopPull()
+    {
+        pullStepsLeft = 0;
+        if (!isMoving)
+            IsPulled = false;
+    }
+
+    private void PullStep()
+    {
+        if (pullStepsLeft <= 0 || SceneTransition.IsTransitioning || !CanMove(pullDirection))
+        {
+            pullStepsLeft = 0;
+            IsPulled = false;
+            carriedDistance = 0f;
+            return;
+        }
+        pullStepsLeft--;
+        moveTarget = transform.position + (Vector3)pullDirection;
+        isMoving = true;
+        Advance(carriedDistance);
+    }
+
     // Une direction qui vient d'être appuyée passe en fin de liste (prioritaire) ;
     // une direction relâchée est retirée, ce qui redonne la main à la précédente encore tenue
     private void UpdateHeldDirection(InputAction action, Vector2 direction)
@@ -745,7 +794,9 @@ public class PlayerController : MonoBehaviour
         // Zénis posés sur cette case, à ce niveau : ramassés en arrivant (pas en vol : Goku passe au-dessus)
         ZeniCoin.CollectAt(new Vector3Int(Mathf.FloorToInt(transform.position.x), Mathf.FloorToInt(transform.position.y), level));
         TileSwitch.PlayerArrivedAt(transform.position, true);
-        TakeDoorHere();
+        // Tiré par une pince : il passe devant les portes sans les prendre
+        if (!IsPulled)
+            TakeDoorHere();
     }
 
     // Arrivée sur une porte : on garde l'état du joueur pour la scène suivante, puis on y va
@@ -2051,6 +2102,8 @@ public class PlayerController : MonoBehaviour
             activeDragonFist = null;
         }
         isMoving = false;
+        IsPulled = false;
+        pullStepsLeft = 0;
         isAttacking = true;
         animator.SetBool("isMoving", false);
 
