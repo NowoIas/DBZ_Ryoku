@@ -343,6 +343,8 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 
 - Police du nom : font1 (`PixelFont1`), `NameText` à x 213, y 32, zone 66×17, sur 2 lignes (vérifié dans `HUD.prefab` le 23/12/2026). ✅
 - **Description qui défile** : objet `DescriptionView` (x 213, y 183, 63×45 = 5 lignes de 9 px, `RectMask2D`, image transparente qui reçoit la molette) contenant `DescriptionText` (font1, 63×8 à (0,0)) + `Scripts/UI/DescriptionScroll.cs` : molette = une ligne ; piste 3 px à x 278 + poignée orange glissable (`InventoryScrollThumb`), affichées seulement si le texte dépasse ; retour en haut à chaque nouvel objet ; utilise `PixelText.Text` / `LineCount` / `LineHeight`.
+- **Fiche `ItemData`** (29/12/2026) 🧪 : 3 raretés (Commun 0, Rare 2, Légendaire 4 = valeurs enregistrées ; gris, bleu, orange), types Casque / Plastron / Bottes / Arme / Accessoire, niveau requis (affichage prévu, ne bloque pas), palier, effet + déclencheur + valeurs (pas encore joués), prix d'achat / revente, source.
+- **Images des 323 objets** : `Sprites/Items/<Casques|Armures|Bottes|Accessoires|Armes>/<nom_de_l_objet>.png`, fonds de rareté dans `Sprites/Items/Fonds/` (pas encore affichés) ; script `.claude/sauvegardes/2026-12-29_import_objets/copier_images.py`.
 - 1er objet : `Assets/Items/BouclesPotara.asset` (image `Sprites/Items/potara.png`, fond violet (89,5,167) rendu transparent ; RARE, Accessoire, équipable, **+10 dans les 4 stats** ; valeurs d'essai).
 - Le compteur de zénis du HUD n'existe plus : les zénis s'affichent ici.
 
@@ -353,7 +355,7 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 |---|---|---|
 | 0 | Casque | (15,36) |
 | 1 | Plastron | (15,76) |
-| 2 | Pantalon | (15,116) |
+| 2 | Bottes | (15,116) |
 | 3 | Arme | (163,56) |
 | 4 | Accessoire | (163,96) |
 
@@ -369,7 +371,7 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 | lâcher l'objet d'une case d'équipement hors des cases | déséquiper |
 
 - Code : `EquipmentPanel` (enfant `Equipment` de `WindowPersonnage`, cases 32×32 = zone de clic / de dépôt transparente + icône), `EquipmentSlot`, `InventorySlot` (clic, double-clic, glisser), `ItemDrag` (statique : icône qui suit la souris au pixel, devant les deux fenêtres, ancrée sur le pivot de son canvas ; `FromHotbarSlot` pour la barre de raccourcis).
-- Case vide = **silhouette grise** 22×22 centrée (enfant `Empty`, `EquipmentPanel.emptySprites`) : `menu_equipement_casque` / `_plastron` / `_pantalon` / `_arme` / `_accessoire` (script `.claude/sauvegardes/2026-12-18_menu_equipement/dessins.py`). Silhouettes à revoir plus tard (util.). ✅
+- Case vide = **silhouette grise** 22×22 centrée (enfant `Empty`, `EquipmentPanel.emptySprites`) : `menu_equipement_casque` / `_plastron` / `_bottes` / `_arme` / `_accessoire` (script `.claude/sauvegardes/2026-12-18_menu_equipement/dessins.py`). Silhouettes à revoir plus tard (util.). ✅
 - **Stats des objets** : `Equipment.StatBonus` ; `PlayerStats.GetTotal` = points effectifs du joueur + objets (300 au plus), utilisé par tous les effets ; le coût des points ne compte que les points dépensés ; équiper / retirer relance `PlayerStats.Changed`. ✅
 
 ### Onglet STATS

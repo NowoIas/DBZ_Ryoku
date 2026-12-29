@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: tenue_legere_de_super_shenron
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: "Tenue l\xE9g\xE8re de Super Shenron"
+  rarity: 0
+  equippable: 1
+  kind: 1
+  icon: {fileID: 21300000, guid: ed8d1babcbf325f4d81a2fd083a1187c, type: 3}
+  requiredLevel: 100
+  tier: 10
+  force: 2
+  ki: 0
+  endurance: 8
+  speed: 31
+  effect: 0
+  trigger: 0
+  effectValue: 0
+  effectTickDamage: 0
+  effectDuration: 0
+  buyPrice: 960
+  sellPrice: 336
+  source: "Craft, boutique ou drop d'\xE9lite"
+  description: 

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: lame_temporelle_de_hit
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: Lame Temporelle de Hit
+  rarity: 2
+  equippable: 1
+  kind: 3
+  icon: {fileID: 21300000, guid: 7d819551c59eafc408e8b59e27d40378, type: 3}
+  requiredLevel: 70
+  tier: 7
+  force: 4
+  ki: 6
+  endurance: 12
+  speed: 0
+  effect: 2
+  trigger: 4
+  effectValue: 0
+  effectTickDamage: 15.5755
+  effectDuration: 5
+  buyPrice: 3614
+  sellPrice: 1265
+  source: "Craft, boutique ou drop d'\xE9lite"
+  description: 

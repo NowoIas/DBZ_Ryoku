@@ -733,7 +733,7 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 | `Hessian` (vert) | 85 | — | `HessianRocket` 16 dégâts, 5 cases/s, 4 virages, toutes les 2 s | 3 | 6-10 |
 
 ### Soldats de Freezer (4)
-- 2 uniquement **à distance**, 2 uniquement au **corps à corps** ; sans nouveau script. 🧪 (4 directions, tir à bout portant, mort) ⏳
+- 2 uniquement **à distance**, 2 uniquement au **corps à corps** ; sans nouveau script. ✅
 - `FriezaSoldier/` (Sprites / Animation / Prefabs, même niveau) : tireurs 256×128 = disposition du `MajinShieldSoldier` (0 attente, 1-4 marche, 5-7 tir) ; corps à corps 224×128 = disposition du Fighter (5-6 coup) ; `<nom en minuscules>_<dir>_<col>`, transparentes ; droite = gauche en miroir.
 - Tirées de la planche de l'util. (6 soldats) ; découpe, 2 soldats aux cheveux blancs et images de chute (non utilisées, choix util.) dans `docs/local/soldats_freezer/`.
 - Tireurs : prefab copié du `MajinShieldSoldier` sans `ShieldForm` (`noMelee`, Goku au contact : tir puis recul), `<Nom>KiBlast` = copie d'`EnemyKiBlast` ; corps à corps : prefab copié du Fighter ; mort = 1 explosion grise.

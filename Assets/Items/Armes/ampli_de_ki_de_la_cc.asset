@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: ampli_de_ki_de_la_cc
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: Ampli de Ki de la CC
+  rarity: 2
+  equippable: 1
+  kind: 3
+  icon: {fileID: 21300000, guid: b7af00156d1f8174191f502a57416c91, type: 3}
+  requiredLevel: 60
+  tier: 6
+  force: 5
+  ki: 6
+  endurance: 14
+  speed: 0
+  effect: 0
+  trigger: 0
+  effectValue: 0
+  effectTickDamage: 0
+  effectDuration: 0
+  buyPrice: 2231
+  sellPrice: 781
+  source: "Craft, boutique ou drop d'\xE9lite"
+  description: 

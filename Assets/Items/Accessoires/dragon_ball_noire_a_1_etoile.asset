@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: dragon_ball_noire_a_1_etoile
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: "Dragon Ball Noire \xE0 1 \xC9toile"
+  rarity: 4
+  equippable: 1
+  kind: 4
+  icon: {fileID: 21300000, guid: d4729544376b1794fae7c20fc74f17f3, type: 3}
+  requiredLevel: 60
+  tier: 6
+  force: 1
+  ki: 3
+  endurance: 9
+  speed: 4
+  effect: 0
+  trigger: 0
+  effectValue: 0
+  effectTickDamage: 0
+  effectDuration: 0
+  buyPrice: 3569
+  sellPrice: 1249
+  source: Beerus
+  description: 

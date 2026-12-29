@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: bandeau_du_survivant_de_dodoria
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: Bandeau du survivant de Dodoria
+  rarity: 2
+  equippable: 1
+  kind: 0
+  icon: {fileID: 21300000, guid: a9cb7dcc468c7d54e911c0f43d3c4a1a, type: 3}
+  requiredLevel: 10
+  tier: 1
+  force: 1
+  ki: 0
+  endurance: 0
+  speed: 1
+  effect: 23
+  trigger: 11
+  effectValue: 0.051837
+  effectTickDamage: 0
+  effectDuration: 0
+  buyPrice: 683
+  sellPrice: 239
+  source: "Craft, boutique ou drop d'\xE9lite"
+  description: 

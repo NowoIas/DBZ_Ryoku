@@ -6,7 +6,7 @@ namespace DBZ.Items
     // Objets équipés (cases de la fenêtre PERSONNAGE). Un objet équipé reste aussi dans l'inventaire.
     // Statique : gardé d'une scène à l'autre et à la mort, vidé à chaque lancement du mode Play.
     // Un objet est reconnu par sa fiche : deux exemplaires de la même fiche comptent comme un seul.
-    // Une case par type d'objet (ItemData.Kind : casque, plastron, pantalon, arme, accessoire).
+    // Une case par type d'objet (ItemData.Kind : casque, plastron, bottes, arme, accessoire).
     public static class Equipment
     {
         public const int SlotCount = ItemData.KindCount;

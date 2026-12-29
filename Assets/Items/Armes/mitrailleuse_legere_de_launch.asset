@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: mitrailleuse_legere_de_launch
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: "Mitrailleuse L\xE9g\xE8re de Launch"
+  rarity: 0
+  equippable: 1
+  kind: 3
+  icon: {fileID: 21300000, guid: 6b318b6e8a399cb47a505d42084a49be, type: 3}
+  requiredLevel: 30
+  tier: 3
+  force: 6
+  ki: 2
+  endurance: 0
+  speed: 0
+  effect: 9
+  trigger: 1
+  effectValue: 0.0515712
+  effectTickDamage: 0
+  effectDuration: 0
+  buyPrice: 946
+  sellPrice: 331
+  source: "Craft, boutique ou drop d'\xE9lite"
+  description: 

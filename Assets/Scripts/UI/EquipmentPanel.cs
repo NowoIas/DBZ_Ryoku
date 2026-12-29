@@ -6,7 +6,7 @@ using UIImage = UnityEngine.UI.Image;
 namespace DBZ.UI
 {
     // Cases d'équipement de la fenêtre PERSONNAGE : affiche les objets portés (Equipment).
-    // Une case par type (casque, plastron, pantalon à gauche ; arme, accessoire à droite) ;
+    // Une case par type (casque, plastron, bottes à gauche ; arme, accessoire à droite) ;
     // case vide = silhouette grise du type.
     // Les cadres des cases sont dessinés dans l'image de la fenêtre ; ici, une zone de clic / de dépôt et l'icône.
     public class EquipmentPanel : MonoBehaviour

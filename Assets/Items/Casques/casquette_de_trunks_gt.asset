@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb5cacb178bba84ab2bbdcfb1adbc1f, type: 3}
+  m_Name: casquette_de_trunks_gt
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemData
+  displayName: Casquette de Trunks (GT)
+  rarity: 0
+  equippable: 1
+  kind: 0
+  icon: {fileID: 21300000, guid: c629e0ab4f5d80f4ba7d2b27e420d8f0, type: 3}
+  requiredLevel: 50
+  tier: 5
+  force: 0
+  ki: 1
+  endurance: 6
+  speed: 2
+  effect: 0
+  trigger: 0
+  effectValue: 0
+  effectTickDamage: 0
+  effectDuration: 0
+  buyPrice: 407
+  sellPrice: 142
+  source: "Craft, boutique ou drop d'\xE9lite"
+  description: 

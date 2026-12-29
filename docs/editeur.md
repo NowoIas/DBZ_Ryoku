@@ -53,6 +53,17 @@ Script `Scripts/Editor/AnimatedTileCreator.cs` ; tuiles `RandomStartAnimatedTile
 - Sélectionner les tuiles animées dans `AnimatedPalette` (pinceau) → **Ctrl+Alt+D** → fenêtre de confirmation avec le nombre d'usages dans les scènes **ouvertes** (scènes fermées non vérifiées) → retirées de la palette + assets supprimés. ⏳
 - Essai en attente : `Anim_T0_100/101/114/115` (2×2 de test), à supprimer par l'utilisateur.
 
+## Importer les objets
+Pour reporter dans le jeu un changement fait dans le classeur d'équilibrage :
+1. Enregistrer le classeur dans Excel, et vérifier que le jeu n'est pas en Play.
+2. À la racine du projet : `python3 docs/local/equilibrage/exporter_objets.py` (écrit `Assets/Data/objets.csv`).
+3. Dans Unity : `DBZ > Importer les objets`. Un message donne le nombre d'objets créés, mis à jour et inchangés.
+
+- Une fiche existante est mise à jour sur place ; sa description, écrite à la main, n'est jamais touchée.
+- Toute autre valeur modifiée à la main dans une fiche est remplacée par celle du classeur.
+- Nouvel objet : ajouter son image dans `Assets/Sprites/Items/<Emplacement>/` avec le même nom que la colonne `cle` du fichier.
+- Une seule ligne fausse = rien n'est importé, les erreurs sont listées ; un objet retiré du classeur est signalé, pas supprimé.
+
 ## Case dessinée après découpage
 
 - Sélectionner dans la fenêtre **Project** la planche (`.png`), une de ses images, une de ses tuiles ou sa palette (palette → toutes ses planches, ex. `T8Palette` → `T8a…d`) → **`DBZ > Mettre à jour la palette`** (aussi clic droit > `DBZ`). Script `Scripts/Editor/PaletteUpdater.cs`.
