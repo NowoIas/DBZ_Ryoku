@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DBZ.Combat;
 using DBZ.World;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace DBZ.Enemies
 {
@@ -14,14 +15,14 @@ namespace DBZ.Enemies
     public class KidBuuPiece : MonoBehaviour, IOwnedPart
     {
         [Header("Images (planche kidbuu_morceau)")]
-        [SerializeField] private Sprite[] bigCrawl = new Sprite[0];
-        [SerializeField] private Sprite[] bigIdle = new Sprite[0];
-        [SerializeField] private Sprite[] bigBurst = new Sprite[0];
-        [SerializeField] private Sprite[] bigSlime = new Sprite[0];
-        [SerializeField] private Sprite[] smallCrawl = new Sprite[0];
-        [SerializeField] private Sprite[] smallIdle = new Sprite[0];
-        [SerializeField] private Sprite[] smallBurst = new Sprite[0];
-        [SerializeField] private Sprite[] smallSlime = new Sprite[0];
+        [FormerlySerializedAs("bigCrawl")]
+        [SerializeField] private Sprite[] crawl = new Sprite[0];
+        [FormerlySerializedAs("bigIdle")]
+        [SerializeField] private Sprite[] idle = new Sprite[0];
+        [FormerlySerializedAs("bigBurst")]
+        [SerializeField] private Sprite[] burst = new Sprite[0];
+        [FormerlySerializedAs("bigSlime")]
+        [SerializeField] private Sprite[] slime = new Sprite[0];
         [Tooltip("Vitesse des images de gelée (ramper, trembler), en images par seconde")]
         [SerializeField] private float framesPerSecond = 10f;
         [Tooltip("Temps où le morceau reste affiché (clignotement rouge du coup) avant d'éclater")]
@@ -71,7 +72,6 @@ namespace DBZ.Enemies
         private Health health;
         private HeightLevel height;
         private Collider2D[] colliders;
-        private Sprite[] crawl, idle, burst, slime;
         private int level;
         private Vector2Int cell;
         private bool hasCell;
@@ -93,16 +93,12 @@ namespace DBZ.Enemies
         private void OnDestroy() => ReleaseCell();
 
         // Lancé par Kid Buu : part de from (son centre) et retombe sur landCell
-        public void Launch(KidBuuRegen regen, Vector3 from, Vector2Int landCell, int heightLevel, bool big)
+        public void Launch(KidBuuRegen regen, Vector3 from, Vector2Int landCell, int heightLevel)
         {
             owner = regen;
             level = heightLevel;
             if (height != null)
                 height.Level = level;
-            crawl = big ? bigCrawl : smallCrawl;
-            idle = big ? bigIdle : smallIdle;
-            burst = big ? bigBurst : smallBurst;
-            slime = big ? bigSlime : smallSlime;
             TakeCell(landCell);
             SetColliders(false);
             StartCoroutine(Life(from));

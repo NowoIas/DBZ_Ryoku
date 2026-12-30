@@ -233,6 +233,8 @@ MonoBehaviour:
   combatStyle: 0
   preferredRange: {x: 3, y: 5}
   maxFiringSpotsTried: 3
+  noMelee: 0
+  strikesBeforeRetreat: 0
   moveSpeed: 3
   detectionRange: 6
   giveUpRange: 10
@@ -368,8 +370,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 3
-  maxValue: 5
+  minValue: 17
+  maxValue: 29
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2
@@ -386,6 +388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7597051a46e7b93419025d5af71a7792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.MeleeBleed
+  effect: 0
   bleedDuration: 3
   bleedDamage: 2
   bleedInterval: 0.5

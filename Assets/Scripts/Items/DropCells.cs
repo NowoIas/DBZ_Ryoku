@@ -36,13 +36,16 @@ namespace DBZ.Items
 
         private static bool IsReserved(Vector3Int cell) => reservedFrame == Time.frameCount && reserved.Contains(cell);
 
-        // Des plus proches aux plus lointaines (ordre mélangé à distance égale), puis celles où un objet attend déjà
+        // Des plus proches aux plus lointaines (ordre mélangé à distance égale), puis celles où un objet attend déjà.
+        // En dernier, celles déjà prises pendant cette image : plusieurs K.O. ensemble les prennent toutes,
+        // mieux vaut des pièces qui se chevauchent qu'un butin perdu
         public static List<Vector3Int> Find(Transform owner, bool includeOwnCell, LayerMask solidObjectsLayer)
         {
             Vector3 origin = owner.position;
             var start = new Vector3Int(Mathf.FloorToInt(origin.x), Mathf.FloorToInt(origin.y), HeightLevel.Of(owner));
             var result = new List<Vector3Int>();
             var withItem = new List<Vector3Int>();
+            var taken = new List<Vector3Int>();
             var visited = new List<Vector3Int> { start };
             var frontier = new List<Vector3Int> { start };
 
@@ -56,7 +59,7 @@ namespace DBZ.Items
             }
 
             if (includeOwnCell)
-                AddCell(start, result, withItem);
+                AddCell(start, result, withItem, taken);
 
             for (int distance = 1; distance <= MaxDropDistance; distance++)
             {
@@ -85,19 +88,21 @@ namespace DBZ.Items
                     // Pas sous Goku (il devrait repartir et revenir pour les ramasser), ni sous un objet qui bloque
                     if (flat == playerCell || flat == playerTarget || IsBlocked(owner, cell, solidObjectsLayer))
                         continue;
-                    AddCell(cell, result, withItem);
+                    AddCell(cell, result, withItem, taken);
                 }
                 frontier = next;
             }
             result.AddRange(withItem);
+            result.AddRange(taken);
             return result;
         }
 
-        private static void AddCell(Vector3Int cell, List<Vector3Int> free, List<Vector3Int> withItem)
+        private static void AddCell(Vector3Int cell, List<Vector3Int> free, List<Vector3Int> withItem, List<Vector3Int> taken)
         {
             if (IsReserved(cell))
-                return;
-            (LootItem.IsAt(cell) ? withItem : free).Add(cell);
+                taken.Add(cell);
+            else
+                (LootItem.IsAt(cell) ? withItem : free).Add(cell);
         }
 
         private static bool IsBlocked(Transform owner, Vector3Int cell, LayerMask solidObjectsLayer)

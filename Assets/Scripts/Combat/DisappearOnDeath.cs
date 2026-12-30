@@ -77,6 +77,9 @@ namespace DBZ.Combat
         // Mort mise en scène (animation, explosions, pierre) : l'objet reste jusqu'à la fin
         public bool HasDeathSequence => HasDeathAnimation || HasExplosions || HasStone;
 
+        // Mort définitive : après les reports (IDeathOverride), contrairement à Health.Died
+        public event System.Action DeathConfirmed;
+
         private Health health;
         private SpriteRenderer[] spriteRenderers;
         private Collider2D[] colliders;
@@ -108,6 +111,7 @@ namespace DBZ.Combat
                 if (deathOverride.TryOverrideDeath())
                     return;
             }
+            DeathConfirmed?.Invoke();
             if (respawn)
                 StartCoroutine(Respawn());
             else if (HasDeathSequence)
@@ -120,6 +124,7 @@ namespace DBZ.Combat
         public void ContinueDeath(bool skipAnimation)
         {
             skipDeathAnimation = skipAnimation;
+            DeathConfirmed?.Invoke();
             if (HasDeathSequence)
                 StartCoroutine(DeathSequence());
             else

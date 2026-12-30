@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using DBZ.Social;
+using DBZ.UI;
 using DBZ.World;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -61,6 +61,7 @@ namespace DBZ.Items
         private enum Phase { Flying, Bouncing, Resting }
 
         private ItemData item;
+        private RectInt visible;
         private Vector3Int cellKey;
         private Phase phase;
         private float phaseTime;
@@ -93,7 +94,7 @@ namespace DBZ.Items
             foreach (var loot in items)
             {
                 Inventory.Add(loot.item);
-                ChatLog.AddSystem($"Objet obtenu : {loot.item.displayName}");
+                PickupPopup.ShowItem(loot.item, loot.visible);
                 Destroy(loot.gameObject);
             }
         }
@@ -106,7 +107,7 @@ namespace DBZ.Items
             end = new Vector3(cell.x + 0.5f, cell.y + 0.5f, 0f);
 
             // Les images ont des bords vides différents : on cale la partie dessinée, centrée, juste au-dessus de l'ombre
-            RectInt visible = entry.visible;
+            visible = entry.visible;
             int iconBottom = shadowBottomPixels + iconAboveShadowPixels;
             Vector2 pivot = item.icon.pivot;
             iconRest = new Vector3(pivot.x - visible.x - (visible.width + 1) / 2, iconBottom + pivot.y - visible.y, 0f) / PixelsPerUnit;

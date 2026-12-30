@@ -225,6 +225,14 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 
 - Privé : ouvert par le bouton MESSAGE de l'onglet SOCIAL (`ChatPanel.StartPrivate`, voir section Menu du joueur) ; sans ami choisi : message du jeu « Choisis un ami dans SOCIAL (bouton MESSAGE). ».
 
+### Gains au-dessus de Goku (zénis, objets)
+- `Scripts/UI/PickupPopup.cs`, objet `PickupPopups` plein écran, 1er enfant du prefab `HUD` ; remplace les messages du chat (choix util.). 🧪, à voir en jeu ⏳
+- Appels : `PickupPopup.ShowZenis` (`ZeniCoin`, `BossReward`), `PickupPopup.ShowItem` (`LootItem`, avec la partie dessinée de l'image pour ajuster le cadre).
+- Cadre noir au-dessus de la tête, image à gauche, texte en police du chat : « +47 » doré ou nom de l'objet dans la couleur de sa rareté (retour à la ligne à `maxTextWidth` 130 px : 2 lignes, 3 pour un seul nom sur 323).
+- `backgroundColor` alpha 0,85 = environ 60 % à l'œil — le projet est en espace linéaire, 0,6 paraît bien plus clair.
+- Bordure hors du fond : trait doré 1 px (`borderColor` (232,184,72)) + contour brun 1 px (`outlineColor` (72,40,8)), choix util. ; `spacing` 5 px entre deux fonds. Hauteur gardée (`gapAboveHead` 6 px) même si les chiffres de dégâts passent derrière — choix util. (30/12/2026).
+- Visible `duration` 1,5 s puis effacé en `fadeDuration` 0,3 s ; zénis ramassés à la suite additionnés dans le même cadre ; `maxVisible` 3 cadres, le plus récent en bas ; gardés dans l'écran.
+
 ### Bulle sous le perso
 - `Scripts/UI/SpeechBubble.cs` : une bulle par personnage, remplacée par le message suivant ; objet `SpeechBubbles` plein écran, 1er enfant du `HUD` (derrière le reste).
 - Image `Sprites/UI/Chat/chat_bulle.png` : 9-slice 26×26 (coins 12 px, bords et centre de 2 px répétés, `Image.Type.Tiled`) tirée de `Assets/Sprites/dialogue_box.png` (box util. 164×68, gardée telle quelle) : cadre doré, rayures vertes sans les boules de cristal ; script `.claude/sauvegardes/2026-12-19_chat_canaux/bulle.py`.

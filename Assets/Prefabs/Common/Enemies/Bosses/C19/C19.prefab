@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 3868072733155044678}
   - component: {fileID: 5495133106545493690}
+  - component: {fileID: 6091084860884788493}
   m_Layer: 0
   m_Name: C19
   m_TagString: Untagged
@@ -217,6 +218,7 @@ MonoBehaviour:
   maxHealth: 100
   startHealthRatio: 1
   isAlly: 0
+  beamAimPixels: {x: 0, y: 0}
 --- !u!114 &4870545573480909169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +234,8 @@ MonoBehaviour:
   combatStyle: 0
   preferredRange: {x: 3, y: 5}
   maxFiringSpotsTried: 3
+  noMelee: 0
+  strikesBeforeRetreat: 0
   moveSpeed: 4
   detectionRange: 10
   giveUpRange: 12
@@ -245,6 +249,8 @@ MonoBehaviour:
   repathInterval: 0.5
   avoidDuration: 2
   meleeDamage: 5
+  meleeReach: 1
+  kiDrainRatio: 0
   meleeHitTime: 0.5
   attackCooldown: 0.6
   projectilePrefab: {fileID: 0}
@@ -275,6 +281,8 @@ MonoBehaviour:
   showHeal: 1
   damageDigitSprites: []
   showBlocked: 1
+  kiLossDigitSprites: []
+  kiLossRaisePixels: 9
   offset: {x: 0, y: 0.5}
   horizontalJitter: 4
 --- !u!114 &5629814108043289454
@@ -297,10 +305,31 @@ MonoBehaviour:
   - {fileID: 6370333046419774003, guid: 921f20f60eeed4a4982da4d652f3bd7d, type: 3}
   deathFramesPerSecond: 6
   lyingDuration: 0.5
+  stoneMaterial: {fileID: 0}
+  stoneDuration: 0.6
+  stoneHoldDuration: 0.5
+  stoneShatter:
+    shardFrames: []
+    rockFrames: []
+    stoneMaterial: {fileID: 0}
+    shardCount: 6
+    shardFramesPerSecond: 12
+    shardSpread: 0.15
+    rockCount: 3
+    rockDistance: {x: 8, y: 18}
+    rockJumpPixels: 10
+    rockFlightDuration: 0.35
+    rockLandedDuration: 0.4
+    rockFadeDuration: 0.3
+  stoneShatterBodyPixels:
+    x: -14
+    y: -12
+    width: 28
+    height: 44
+  stoneShatterFeetPixels: 13
   explosionPrefab: {fileID: 5786865280097352709, guid: f856a307604846e4ba43f6ea23bc41b5, type: 3}
   explosionCount: 3
   explosionInterval: 0.1
-  explosionDuration: 0.33333334
   explosionCenterPixels: {x: 0, y: 0}
   explosionSpreadPixels: {x: 8, y: 8}
   explosionMinGapPixels: 6
@@ -361,3 +390,16 @@ MonoBehaviour:
   healRatio: 1
   flashColor: {r: 0.6, g: 0.9, b: 1, a: 1}
   flashDuration: 0.15
+--- !u!114 &6091084860884788493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b367b47c41ca746b7360aa9e98dd9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
+  zenis: 361

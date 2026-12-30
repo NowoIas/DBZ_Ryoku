@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 3569
-  sellPrice: 1249
+  buyPrice: 1574
+  sellPrice: 394
   source: Beerus
   description: 

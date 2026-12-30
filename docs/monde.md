@@ -227,7 +227,7 @@ Scripts `Door.cs`, `SceneTransition.cs`, `PlayerState.cs` ; éditeur `DoorEditor
 ## Zénis (`Scripts/Items/`, namespace `DBZ.Items`)
 
 ### `ZeniDrop`
-- Au K.O. : somme `minValue`–`maxValue` (7-10) en pièces de 1 / 2 / 5 / 10 au hasard.
+- Au K.O. : somme `minValue`–`maxValue` (réglée par prefab selon niveau et profil : 10 à 116 pour les ennemis classiques, sauf Cell Jr, Mini Yakon et `Enzime`, gardés bas 🧪) en pièces de 1 / 2 / 5 / 10 au hasard.
 - Cases atteignables à 1 puis 2 pas (`DropCells`, `CanMoveOnLevel`), mélangées, sans Goku ni objet bloquant ; `dropOnOwnCell` (décoché si l'objet réapparaît sur place).
 - ≤ 2 pièces par case si la place suffit, sinon 3 ; surplus perdu. Positions (px) : 1 pièce = (0,6) ; 2 = (±7,6) ; 3 = (±8,−1) + (0,17).
 
@@ -242,15 +242,25 @@ Scripts `Door.cs`, `SceneTransition.cs`, `PlayerState.cs` ; éditeur `DoorEditor
 - `Total`, `Add`, `Changed` ; gardé entre scènes et à la mort ; remis à 0 au Play.
 - Affichage des zénis : onglet Inventaire du menu, voir `docs/ui.md`.
 
+### `BossReward` (boss, `Scripts/Enemies/Bosses/`) 🧪
+- Champ `zenis` du prefab, versé dans `ZeniWallet` à la mort + cadre « +975 » au-dessus de Goku (voir `docs/ui.md` « Gains au-dessus de Goku ») ; aucune pièce au sol.
+- Branché sur `DisappearOnDeath.DeathConfirmed` (mort définitive), pas sur `Health.Died` : Kid Buu ne paie pas quand il se reforme.
+- Montant = 8 × niveau^0,3 × 40 (classeur v13) : Raditz 548, Freezer 657, Dr Gero et C19 361 chacun, C17 et C18 381 chacun, Cell imparfait 798, semi-parfait 830, parfait 870, Dabura 897, Majin Buu 922, Super Buu 953, Kid Buu 975 ; Yakon, mini-boss : moitié d'un boss de niveau 30 = 444.
+- Pas encore de demi-somme quand on rebat un boss : le jeu ne retient pas les boss vaincus.
+
 ## Butin des ennemis (`Scripts/Items/`) ✅ (rendu)
-- Règle du classeur : seules les **élites** lâchent des objets (communs et rares de leur palier) ; légendaires par boss précis (10 %), quête ou magasin spécial, pas encore branchés.
+- Règle du classeur : seules les **élites** lâchent des objets (communs et rares de leur palier) ; légendaires par boss précis (10 %, `BossLoot`), quête ou magasin spécial (pas encore branchés).
 - `ItemDrop` (sur l'ennemi) : au K.O., tire dans `LootTable` selon `tier` = niveau de l'ennemi ÷ 10 arrondi ; 1 objet au plus. `isTest` = un objet à chaque K.O., une rareté sur trois, tous paliers.
-- `LootTable` (`Assets/Data/LootTable.asset`) : `commonChance` 11 %, `rareChance` 1,2 % (trouvés par `docs/local/equilibrage/taux_de_butin.py`) ; 305 objets d'élite + 17 légendaires, listes refaites par `DBZ > Importer les objets` (chances gardées).
+- `LootTable` (`Assets/Data/LootTable.asset`) : `commonChance` 11 %, `rareChance` 0,8 % (1,2 % trouvé par `docs/local/equilibrage/taux_de_butin.py`, baissé pour que les rares viennent surtout du craft) ; 305 objets d'élite + 17 légendaires, listes refaites par `DBZ > Importer les objets` (chances gardées).
 - `LootItem` (prefab `Items/Loot`) : cloche 20 px en 0,45 s + rebond, l'ombre reste au sol ; 60 s au sol, clignote les 5 dernières ; `SortingGroup` background/11 (niveau n > 0 : player/(n × 4)).
 - Ombre `butin_ombre` = celle des zénis, étirée (2/3 de la largeur de l'objet, 6 à 18 px) ; lueur `butin_lueur` (3 images en aller-retour, 4 img/s) teintée par `ItemData.RarityColor`.
-- Ramassé en arrivant sur la case (`LootItem.CollectAt`, appelé par `PlayerController.ArriveOnCell`) → `Inventory.Add` + message « Objet obtenu : … » dans le chat.
-- `DropCells` : cases libres communes aux zénis et aux objets ; l'objet et les pièces d'un même K.O. ne partagent jamais une case, et un objet déjà posé est évité tant qu'il y a de la place.
-- Branché : `TrainingDummy` seul (`isTest` coché).
+- Ramassé en arrivant sur la case (`LootItem.CollectAt`, appelé par `PlayerController.ArriveOnCell`) → `Inventory.Add` + cadre au-dessus de Goku avec l'image et le nom (voir `docs/ui.md`).
+- `DropCells` : cases libres communes aux zénis et aux objets ; l'objet et les pièces d'un même K.O. ne partagent une case que s'il n'en reste plus de libre, et un objet déjà posé est évité tant qu'il y a de la place.
+- Branché : `TrainingDummy` (`isTest` coché) et les 31 élites (sans `isTest`) 🧪 : palier 1 `Wolf3`, `FriezaEliteSoldier`, `TigerBandit2` ; 2 `Thug`, `Taopaipai`, `TriceratopsKing` ; 3 `MetalHulk3`, `Bruiser`, `T_Rex`, `T_Rex2` ; 4 `T_Rex3`, `EliteinFighter`, `EliteShieldSoldier`, `Tiger2` ; 5 `MetalHulk`, `Pterodactyl2` ; 6 `Brute`, `Pharaoh`, `Poltergeist`, `Nosferatu`, `DestroyerOr` ; 7 `NinjaBoss`, `ShadowWarrior`, `Shogun`, `MetalHulk2`, `SuperjinFighter`, `SuperShieldSoldier` ; 8 `PowerMechanoid`, `Worm` ; 9 `SandWorm`, `Fighter3`.
+- Vers : chance entière quelle que soit la longueur (choix util.) ; chaque morceau d'un ver coupé tire donc son propre objet.
+- Plus de case libre (élite riche, plusieurs K.O. au même instant) : `DropCells.Find` rend en dernier les cases déjà prises pendant l'image → objet et pièces tombent quand même, en se chevauchant 🧪.
+- `BossLoot` (`Scripts/Enemies/Bosses/`) 🧪 : objet précis lâché au sol à la mort définitive (`DisappearOnDeath.DeathConfirmed`), `chance` par victoire ; un composant par objet. Kid Buu : Dragon Ball à 4 Étoiles (Gohan), 10 %, niveau requis 70 gardé (choix util.) ; rien quand il se reforme.
+- Légendaires des autres boss (Beerus, Jiren, Zamasu fusionné, Moro, Granolah, Gas, Cell Max, Whis) : à brancher de même quand ces boss existeront.
 
 ## Pistes
 

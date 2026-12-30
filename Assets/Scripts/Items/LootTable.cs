@@ -45,6 +45,14 @@ namespace DBZ.Items
             return null;
         }
 
+        // Objet précis (légendaire d'un boss), avec sa partie dessinée ; null s'il n'est pas dans la table
+        public Entry Find(ItemData item)
+        {
+            if (item == null)
+                return null;
+            return legendaryItems.Find(entry => entry.item == item) ?? eliteItems.Find(entry => entry.item == item);
+        }
+
         // Essai (punching-ball) : toujours un objet, une rareté sur trois, tous paliers
         public Entry RollTest()
         {

@@ -192,7 +192,6 @@ MonoBehaviour:
   startHealthRatio: 1
   isAlly: 0
   beamAimPixels: {x: 0, y: 0}
-  reportFullDamage: 1
 --- !u!114 &2188561481299047626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,58 +217,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ab882bd81062fb44b22ae9694201b90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.KidBuuPiece
-  bigCrawl:
+  crawl:
   - {fileID: 847569960, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 1936261630, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 310840789, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 1109814050, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: -271929685, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: -2081774079, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  bigIdle:
+  idle:
   - {fileID: 765157251, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 1163435929, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 1629945965, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 1649584971, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 309256042, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 412470729, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  bigBurst:
+  burst:
   - {fileID: 321703553, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 718081600, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: -1393725863, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 514469351, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 886640006, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: -1527922203, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  bigSlime:
+  slime:
   - {fileID: -715227360, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: -293406379, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: -1302652334, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   - {fileID: 1285347173, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  smallCrawl:
-  - {fileID: -1845305021, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 471158634, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 772348957, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -216774418, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -12417209, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -1579629847, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  smallIdle:
-  - {fileID: 1877069527, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 310187276, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -717276351, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 866590484, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 1202254381, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 180944451, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  smallBurst:
-  - {fileID: -1120687832, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -2108909287, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: 1698569151, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -358452547, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -2019524460, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -625256434, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  smallSlime:
-  - {fileID: -1310634103, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -1218081542, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -734930221, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
-  - {fileID: -988357934, guid: eacf772191028fa4b9959d56f7f005df, type: 3}
   framesPerSecond: 10
   hitPauseBeforeBurst: 0.1
   burstFramesPerSecond: 15

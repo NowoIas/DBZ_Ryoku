@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DBZ.UI;
 using DBZ.World;
 using UnityEngine;
 
@@ -111,6 +112,7 @@ namespace DBZ.Items
                 coins[i].Release();
             }
             ZeniWallet.Add(total);
+            PickupPopup.ShowZenis(total);
         }
 
         private void Setup(int value, Vector3Int key, Vector3? from)

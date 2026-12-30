@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 7673175416442754017}
   - component: {fileID: 4438170437652421138}
   - component: {fileID: 1178499602335923384}
+  - component: {fileID: 1618691185257417846}
   m_Layer: 0
   m_Name: SuperBuu
   m_TagString: Untagged
@@ -236,6 +237,8 @@ MonoBehaviour:
   combatStyle: 1
   preferredRange: {x: 3, y: 5}
   maxFiringSpotsTried: 3
+  noMelee: 0
+  strikesBeforeRetreat: 0
   moveSpeed: 3
   detectionRange: 10
   giveUpRange: 12
@@ -537,3 +540,16 @@ MonoBehaviour:
   interruptibleSpecials:
   - {fileID: 2727867156428501285}
   framesPerSecond: 6
+--- !u!114 &1618691185257417846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b367b47c41ca746b7360aa9e98dd9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
+  zenis: 953

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LootTable
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.LootTable
   commonChance: 0.11
-  rareChance: 0.012
+  rareChance: 0.008
   eliteItems:
   - item: {fileID: 11400000, guid: cb831ff7a7b58934aa29516780b1ec8e, type: 2}
     visible:

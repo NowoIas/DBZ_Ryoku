@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 41.4797
   effectDuration: 3
-  buyPrice: 13824
-  sellPrice: 4838
+  buyPrice: 5503
+  sellPrice: 1376
   source: "Magasin sp\xE9cial"
   description: 

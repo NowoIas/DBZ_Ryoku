@@ -1,324 +1,324 @@
 cle;dossier;nom;type;rarete;palier;niveau;force;ki;endurance;vitesse;achat;revente;source;effet;declencheur;valeur;degats_tick;duree
-dogi_de_l_ecole_de_la_tortue_kame;Armures;Dogi de l'École de la Tortue (Kame);Plastron;Commun;1;10;2;0;1;0;304;106;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-uniforme_du_commando_ginyu;Armures;Uniforme du Commando Ginyu;Plastron;Commun;1;10;0;2;1;0;304;106;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_technologique_du_dr_gero;Armures;Armure Technologique du Dr. Gero;Plastron;Commun;2;20;0;0;5;0;429;150;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_saiyan_classique_raditz_nappa;Armures;Armure Saiyan Classique (Raditz/Nappa);Plastron;Commun;2;20;0;0;2;6;429;150;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cape_lourde_de_piccolo;Armures;Cape lourde de Piccolo;Plastron;Commun;2;20;1;3;1;0;644;225;Craft, boutique ou drop d'élite;AuraDeSangFroid;PvSous30;0.4224;0;0
-dogi_du_demon_piccolo_debut;Armures;Dogi du Démon (Piccolo - Début);Plastron;Commun;3;30;1;0;7;0;526;184;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_de_l_armee_de_freezer_elite;Armures;Armure de l'Armée de Freezer (Elite);Plastron;Commun;3;30;5;0;3;0;526;184;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-tenue_de_l_ecole_mutaito;Armures;Tenue de l'École Mutaito;Plastron;Rare;3;30;1;0;3;11;1315;460;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-tenue_du_grand_saiyaman;Armures;Tenue du Grand Saiyaman;Plastron;Commun;4;40;1;0;3;12;607;212;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-tenue_de_dabra;Armures;Tenue de Dabra;Plastron;Commun;4;40;1;0;9;0;607;212;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cape_petrifiante_de_dabra;Armures;Cape Pétrifiante de Dabra;Plastron;Rare;4;40;7;0;3;0;2277;797;Craft, boutique ou drop d'élite;Glace;QuandJeSuisTouche;0.0156009;0;2
-tenue_d_aventuriere_de_pan_gt;Armures;Tenue d'Aventurière de Pan (GT);Plastron;Commun;5;50;1;10;4;0;679;238;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_de_soldat_tuffle;Armures;Armure de Soldat Tuffle;Plastron;Commun;5;50;1;0;4;15;679;238;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-veste_en_cuir_de_trunks_du_futur;Armures;Veste en cuir de Trunks du Futur;Plastron;Rare;5;50;8;0;4;0;2546;891;Craft, boutique ou drop d'élite;AuraDeSangFroid;PvSous30;0.78;0;0
-combinaison_de_la_patrouille_galactique;Armures;Combinaison de la Patrouille Galactique;Plastron;Commun;6;60;1;12;5;0;744;260;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_de_rage_shenron;Armures;Armure de Rage Shenron;Plastron;Commun;6;60;11;0;5;0;744;260;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-plastron_en_katchin_forge;Armures;Plastron en Katchin Forgé;Plastron;Rare;6;60;1;0;14;0;2789;976;Craft, boutique ou drop d'élite;Epines;QuandJeSuisTouche;0.029736;0;0
-armure_bio_organique_de_king_shuga;Armures;Armure bio-organique de King Shuga;Plastron;Commun;7;70;10;0;5;0;1205;422;Craft, boutique ou drop d'élite;Poison;QuandJeSuisTouche;0;6.45238;8
-cape_d_assassin_de_hit;Armures;Cape d'Assassin de Hit;Plastron;Commun;7;70;1;0;17;0;803;281;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_royale_du_roi_vegeta;Armures;Armure Royale du Roi Vegeta;Plastron;Rare;7;70;1;13;6;0;3012;1054;Craft, boutique ou drop d'élite;Epines;QuandJeSuisTouche;0.032627;0;0
-dogi_du_roi_kai_kaio;Armures;Dogi du Roi Kai (Kaio);Plastron;Commun;8;80;1;13;5;0;1288;451;Craft, boutique ou drop d'élite;BouclierDeKi;QuandJeSuisTouche;0.024768;0;0
-armure_yardrat;Armures;Armure Yardrat;Plastron;Rare;8;80;2;0;8;31;2147;751;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_de_sadala_univers_6;Armures;Armure de Sadala (Univers 6);Plastron;Rare;8;80;18;0;8;0;2147;751;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cape_de_moro;Armures;Cape de Moro;Plastron;Rare;9;90;15;0;7;0;3415;1195;Craft, boutique ou drop d'élite;Brulure;QuandJeSuisTouche;0;15.1608;3
-uniforme_du_pride_troopers_jiren;Armures;Uniforme du Pride Troopers (Jiren);Plastron;Rare;9;90;2;0;27;0;2277;797;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-robe_sacree_de_kaioshin;Armures;Robe Sacrée de Kaioshin;Plastron;Rare;9;90;2;17;7;0;3415;1195;Craft, boutique ou drop d'élite;BouclierDeKi;QuandJeSuisTouche;0.03348;0;0
-dogi_divin_de_goku_symbole_whis;Armures;Dogi Divin de Goku (Symbole Whis);Plastron;Legendaire;9;90;3;0;11;41;7286;2550;Jiren;Aucun;Aucun;0;0;0
-armure_divine_de_whis_vegeta;Armures;Armure Divine de Whis (Vegeta);Plastron;Legendaire;10;100;3;0;12;46;7680;2688;Granolah;Aucun;Aucun;0;0;0
-armure_de_shenron;Armures;Armure de Shenron;Plastron;Legendaire;10;100;3;0;36;0;7680;2688;Magasin spécial;Aucun;Aucun;0;0;0
-combinaison_d_absorption_de_c_20;Armures;Combinaison d'Absorption de C-20;Plastron;Commun;4;40;0;4;2;0;911;319;Craft, boutique ou drop d'élite;VolDeKi;QuandJeSuisTouche;0.0104391;0;0
-baton_de_kame_sennin;Armes;Bâton de Kamé Sennin;Arme;Commun;1;10;0;1;0;4;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-gant_a_pointes_de_yamcha;Armes;Gant à Pointes de Yamcha;Arme;Commun;1;10;2;1;0;0;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-sabre_de_yajirobe;Armes;Sabre de Yajirobe;Arme;Commun;1;10;1;1;1;0;546;191;Craft, boutique ou drop d'élite;Saignement;CorpsACorps;0;1.07305;5
-nyoibo_baton_magique;Armes;Nyoibo (Bâton Magique);Arme;Commun;2;20;1;7;0;0;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-hache_du_roi_taureau_gyumao;Armes;Hache du Roi Taureau (Gyumao);Arme;Commun;2;20;1;2;0;7;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-matraque_electrique_du_ruban_rouge;Armes;Matraque Électrique du Ruban Rouge;Arme;Commun;2;20;5;2;0;0;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-poing_d_acier_du_robot_pirate;Armes;Poing d'Acier du Robot Pirate;Arme;Commun;2;20;1;2;4;0;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-mitrailleuse_legere_de_launch;Armes;Mitrailleuse Légère de Launch;Arme;Commun;3;30;6;2;0;0;946;331;Craft, boutique ou drop d'élite;Echo;AttaqueDeBase;0.0515712;0;0
-doigt_cybernetique_de_tao_pai_pai;Armes;Doigt Cybernétique de Tao Paï Paï;Arme;Commun;3;30;2;2;6;0;631;221;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-fusil_a_plasma_de_jaco;Armes;Fusil à Plasma de Jaco;Arme;Commun;3;30;8;2;0;0;631;221;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-eventail_magique_bashosen;Armes;Eventail Magique (Bashosen);Arme;Rare;3;30;2;12;0;0;1577;552;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-pistolet_de_mr_satan;Armes;Pistolet de Mr. Satan;Arme;Commun;4;40;10;3;0;0;729;255;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-canon_de_bras_de_c_16;Armes;Canon de Bras de C-16;Arme;Commun;4;40;10;3;0;0;729;255;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-trident_de_shen_le_dragon;Armes;Trident de Shên (Le Dragon);Arme;Commun;4;40;2;13;0;0;729;255;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-sceptre_de_babidi;Armes;Sceptre de Babidi;Arme;Rare;4;40;3;4;9;0;1821;637;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-canon_brulant_du_vaisseau_tuffle;Armes;Canon Brûlant du Vaisseau Tuffle;Arme;Commun;5;50;2;13;0;0;1222;428;Craft, boutique ou drop d'élite;Brulure;CorpsACorps;0;5.23197;3
-projecteur_de_flash_de_taiyoken;Armes;Projecteur de Flash de Taiyoken;Arme;Commun;5;50;3;16;0;0;815;285;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-gaz_toxique_de_la_planete_pampa;Armes;Gaz Toxique de la Planète Pampa;Arme;Commun;5;50;2;3;0;15;1222;428;Craft, boutique ou drop d'élite;Poison;CorpsACorps;0;4.86992;8
-epee_de_tapion;Armes;Épée de Tapion;Arme;Rare;1;10;2;1;0;0;1366;478;Craft, boutique ou drop d'élite;Saignement;CorpsACorps;0;1.67665;5
-gant_de_gravite_lourdes;Armes;Gant de Gravité Lourdes;Arme;Commun;6;60;4;19;0;0;892;312;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-ampli_de_ki_de_la_cc;Armes;Ampli de Ki de la CC;Arme;Rare;6;60;5;6;14;0;2231;781;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-baton_flute_de_tapion;Armes;Bâton Flûte de Tapion;Arme;Rare;6;60;19;6;0;0;2231;781;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-epee_de_trunks_z_sword_brisee;Armes;Épée de Trunks (Z-Sword Brisée);Arme;Rare;6;60;3;5;0;21;3346;1171;Craft, boutique ou drop d'élite;Saignement;CorpsACorps;0;12.2893;5
-poing_de_katchin;Armes;Poing de Katchin;Arme;Rare;7;70;6;28;0;0;2410;844;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-lame_de_frost;Armes;Lame de Frost;Arme;Rare;7;70;22;7;0;0;2410;844;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-griffe_de_shenron;Armes;Griffe de Shenron;Arme;Legendaire;10;100;9;12;28;0;9216;3226;Magasin spécial;Aucun;Aucun;0;0;0
-lame_de_ki_de_goku_black;Armes;Lame de Ki de Goku Black;Arme;Rare;8;80;6;32;0;0;2576;902;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-energie_divine_de_zamasu;Armes;Énergie Divine de Zamasu;Arme;Rare;8;80;6;8;0;37;2576;902;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-griffe_des_demons_de_l_enfer;Armes;Griffe des Démons de l'Enfer;Arme;Rare;8;80;6;8;19;0;2576;902;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-epee_de_ki_de_vegetto;Armes;Épée de Ki de Vegetto;Arme;Legendaire;8;80;20;6;0;0;12365;4328;Zamasu fusionné;Brulure;Critique;0;29.5142;3
-lame_temporelle_de_hit;Armes;Lame Temporelle de Hit;Arme;Rare;7;70;4;6;12;0;3614;1265;Craft, boutique ou drop d'élite;Saignement;Critique;0;15.5755;5
-fusil_laser_de_rilldo;Armes;Fusil Laser de Rilldo;Arme;Rare;9;90;7;36;0;0;2732;956;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-mains_d_absorption_de_c_19;Armes;Mains d'Absorption de C-19;Arme;Commun;3;30;1;5;0;0;946;331;Craft, boutique ou drop d'élite;VolDeKi;CorpsACorps;0.0115968;0;0
-parasite_tuffle_de_baby;Armes;Parasite Tuffle de Baby;Arme;Rare;5;50;8;2;0;0;3055;1069;Craft, boutique ou drop d'élite;VolDeKi;CorpsACorps;0.0180519;0;0
-z_sword_epee_du_z;Armes;Z-Sword (Épée du Z);Arme;Legendaire;5;50;12;4;0;0;9775;3421;Récompense de fin de quête (arc Buu);Saignement;CorpsACorps;0;15.7461;5
-epee_de_janemba;Armes;Épée de Janemba;Arme;Rare;6;60;14;5;0;0;3346;1171;Craft, boutique ou drop d'élite;Brulure;CorpsACorps;0;10.7188;3
-epee_de_shenron;Armes;Épée de Shenron;Arme;Legendaire;10;100;6;31;0;0;13824;4838;Magasin spécial;Brulure;ADistance;0;41.4797;3
-sceptre_des_anges_whis_vados;Armes;Sceptre des Anges (Whis/Vados);Arme;Legendaire;10;100;6;8;0;36;13824;4838;Whis;Glace;Critique;0.0437399;0;2
-fluide_de_destruction_hakai;Armes;Fluide de destruction (Hakai);Arme;Legendaire;10;100;6;31;0;0;13824;4838;Moro;Poison;Critique;0;35.0393;8
-medaille_du_tournoi;Accessoires;Médaille du Tournoi;Accessoire;Commun;1;10;0;0;0;0;273;96;Craft, boutique ou drop d'élite;ChasseurDeZenis;EnnemiVaincu;0.16;0;0
-poignets_lestes_de_goku;Accessoires;Poignets lestés de Goku;Accessoire;Commun;1;10;1;0;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dragon_ball_de_namek;Accessoires;Dragon Ball de Namek;Accessoire;Commun;1;10;0;2;0;0;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dragon_radar_terrestre;Accessoires;Dragon Radar Terrestre;Accessoire;Commun;2;20;0;1;2;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-reacteur_a_energie_infinie;Accessoires;Réacteur à Énergie Infinie;Accessoire;Commun;2;20;0;3;0;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-amulette_magique_sceau;Accessoires;Amulette Magique (Sceau);Accessoire;Commun;2;20;2;1;0;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-capsule_medicale_de_la_capsule_corp;Accessoires;Capsule Médicale de la Capsule Corp;Accessoire;Commun;3;30;0;2;0;1;158;55;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-sablier_du_palais_de_kami;Accessoires;Sablier du Palais de Kami;Accessoire;Commun;3;30;0;1;0;6;473;166;Craft, boutique ou drop d'élite;Rafale;Critique;0.0043248;0;0
-minerai_brut_de_katchin;Accessoires;Minerai Brut de Katchin;Accessoire;Commun;3;30;0;1;3;2;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-memo_des_secrets_de_yardrat;Accessoires;Mémo des Secrets de Yardrat;Accessoire;Commun;4;40;1;6;0;2;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-livre_de_tactiques_du_roi_kai;Accessoires;Livre de Tactiques du Roi Kai;Accessoire;Commun;4;40;0;5;0;2;546;191;Craft, boutique ou drop d'élite;Mentor;GainExperience;0.08;0;0
-poudre_d_etoile_de_kaio;Accessoires;Poudre d'Étoile de Kaio;Accessoire;Rare;4;40;1;1;5;2;911;319;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dragon_radar_galactique;Accessoires;Dragon Radar Galactique;Accessoire;Rare;5;50;1;2;6;3;1018;356;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-orbe_de_magie_de_babidi;Accessoires;Orbe de Magie de Babidi;Accessoire;Rare;5;50;1;9;0;3;1018;356;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-autocuiseur_du_mafuba;Accessoires;Autocuiseur du Mafuba;Accessoire;Commun;5;50;4;1;0;2;611;214;Craft, boutique ou drop d'élite;Glace;EnnemisAdjacents;0.00640048;0;2
-boite_a_musique_de_tapion;Accessoires;Boîte à Musique de Tapion;Accessoire;Rare;6;60;8;2;0;4;1115;390;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-coeur_absorbeur_de_super_c17;Accessoires;Coeur Absorbeur de Super C17;Accessoire;Rare;6;60;0;6;0;2;1673;586;Craft, boutique ou drop d'élite;VolDeKi;ADistance;0.0100593;0;0
-insigne_de_la_patrouille_du_temps;Accessoires;Insigne de la Patrouille du Temps;Accessoire;Commun;6;60;1;2;0;14;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-oeuf_de_tokitoki;Accessoires;Oeuf de Tokitoki;Accessoire;Rare;6;60;1;3;0;17;1115;390;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dragon_ball_noire_a_1_etoile;Accessoires;Dragon Ball Noire à 1 Étoile;Accessoire;Legendaire;6;60;1;3;9;4;3569;1249;Beerus;Aucun;Aucun;0;0;0
-eventail_magique_universel;Accessoires;Eventail Magique Universel;Accessoire;Rare;7;70;1;14;0;4;1205;422;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-flute_des_heros_conquerants;Accessoires;Flûte des Héros Conquérants;Accessoire;Rare;7;70;9;3;0;4;1205;422;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-sceau_royal_de_beerus;Accessoires;Sceau Royal de Beerus;Accessoire;Rare;7;70;1;14;0;4;1205;422;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dragon_ball_a_4_etoiles_gohan;Accessoires;Dragon Ball à 4 Étoiles (Gohan);Accessoire;Legendaire;7;70;1;2;7;3;5783;2024;Kid Buu;DernierRempart;CoupMortel;1;0;0
-boucle_d_oreille_de_zamasu;Accessoires;Boucle d'oreille de Zamasu;Accessoire;Rare;8;80;1;15;0;5;1288;451;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-anneau_du_temps_goku_black;Accessoires;Anneau du Temps (Goku Black);Accessoire;Rare;8;80;1;3;0;17;1932;676;Craft, boutique ou drop d'élite;Glace;Critique;0.0125148;0;2
-fiole_de_l_eau_ultra_sacree;Accessoires;Fiole de l'Eau Ultra Sacrée;Accessoire;Rare;8;80;8;2;0;4;1932;676;Craft, boutique ou drop d'élite;InstinctDeSurvie;PotionBue;0.3;0;0
-plume_du_grand_pretre;Accessoires;Plume du Grand Prêtre;Accessoire;Rare;9;90;1;17;0;6;1366;478;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-elixir_de_super_saiyan;Accessoires;Élixir de Super Saiyan;Accessoire;Legendaire;9;90;14;4;0;7;4372;1530;Cell Max;Aucun;Aucun;0;0;0
-bouton_de_zeno;Accessoires;Bouton de Zeno;Accessoire;Legendaire;10;100;2;23;0;7;4608;1613;Cell Max;Aucun;Aucun;0;0;0
-scouter_de_zarbon;Casques;Scouter de Zarbon;Casque;Commun;1;10;0;0;1;2;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-chapeau_du_dr_gero;Casques;Chapeau du Dr. Gero;Casque;Commun;2;20;0;0;3;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-turban_lourd_de_piccolo;Casques;Turban lourd de Piccolo;Casque;Commun;3;30;0;0;4;1;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-detecteur_classique_scouter_vert;Casques;Détecteur Classique (Scouter Vert);Casque;Commun;4;40;0;1;1;9;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-detecteur_revolutionnaire_scouter_rouge;Casques;Détecteur Révolutionnaire (Scouter Rouge);Casque;Rare;5;50;0;1;2;10;1527;534;Craft, boutique ou drop d'élite;Rafale;Critique;0.00689;0;0
-cornes_de_janemba;Casques;Cornes de Janemba;Casque;Rare;6;60;0;1;2;17;1115;390;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-masque_du_guerrier_impie;Casques;Masque du Guerrier Impie;Casque;Rare;7;70;0;2;11;3;1205;422;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-couronne_des_kaioshin;Casques;Couronne des Kaioshin;Casque;Rare;8;80;0;13;3;4;1288;451;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-coiffe_d_ange_whis_vados;Casques;Coiffe d'Ange (Whis/Vados);Casque;Rare;9;90;0;15;4;4;1366;478;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-coiffe_du_grand_pretre;Casques;Coiffe du Grand Prêtre;Casque;Legendaire;10;100;0;2;5;33;4608;1613;Granolah;Aucun;Aucun;0;0;0
-tete_de_shenron;Casques;Tête de Shenron;Casque;Legendaire;10;100;0;2;19;6;4608;1613;Magasin spécial;Aucun;Aucun;0;0;0
-masque_de_magetta;Casques;Masque de Magetta;Casque;Rare;7;70;0;6;1;2;1807;632;Craft, boutique ou drop d'élite;VolDeKi;CorpsACorps;0.0109539;0;0
-chaussons_de_l_ecole_de_la_tortue;Bottes;Chaussons de l'École de la Tortue;Bottes;Commun;1;10;1;0;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_c_17;Bottes;Bottes de C-17;Bottes;Commun;2;20;0;0;1;5;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_saiyan_classiques;Bottes;Bottes Saiyan Classiques;Bottes;Commun;3;30;3;0;0;3;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-sandales_de_tenshinhan;Bottes;Sandales de Tenshinhan;Bottes;Commun;4;40;0;0;5;3;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_trunks_du_futur;Bottes;Bottes de Trunks du Futur;Bottes;Rare;5;50;0;0;1;17;1018;356;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_yardrat;Bottes;Bottes Yardrat;Bottes;Rare;6;60;0;0;2;20;1115;390;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_cabba_univers_6;Bottes;Bottes de Cabba (Univers 6);Bottes;Rare;7;70;0;0;2;23;1205;422;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_sadala_univers_6;Bottes;Bottes de Sadala (Univers 6);Bottes;Rare;8;80;9;0;2;9;1288;451;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_du_pride_troopers;Bottes;Bottes du Pride Troopers;Bottes;Rare;9;90;10;0;2;10;1366;478;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_divines_de_whis;Bottes;Bottes Divines de Whis;Bottes;Legendaire;10;100;0;18;3;13;4608;1613;Gas;Aucun;Aucun;0;0;0
-bottes_de_shenron;Bottes;Bottes de Shenron;Bottes;Legendaire;10;100;0;0;17;13;4608;1613;Magasin spécial;Aucun;Aucun;0;0;0
-visiere_du_capitaine_ginyu;Casques;Visière du Capitaine Ginyu;Casque;Rare;1;10;0;0;2;0;455;159;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dogi_d_entrainement_du_mont_paozu;Armures;Dogi d'Entraînement du Mont Paozu;Plastron;Commun;1;10;0;0;3;0;304;106;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_du_commando_ginyu;Bottes;Bottes du Commando Ginyu;Bottes;Rare;1;10;0;0;0;3;683;239;Craft, boutique ou drop d'élite;Echo;AttaqueDeBase;0.046768;0;0
-pochette_de_haricots_senzu;Accessoires;Pochette de Haricots Senzu;Accessoire;Commun;1;10;0;0;1;0;273;96;Craft, boutique ou drop d'élite;InstinctDeSurvie;PotionBue;0.24;0;0
-baton_d_entrainement_de_kaio_du_nord;Armes;Bâton d'Entraînement de Kaio du Nord;Arme;Commun;1;10;0;3;0;0;546;191;Craft, boutique ou drop d'élite;Mentor;GainExperience;0.08;0;0
-scouter_brise_de_raditz;Casques;Scouter Brisé de Raditz;Casque;Commun;2;20;2;0;1;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-combinaison_de_c_18;Armures;Combinaison de C-18;Plastron;Rare;2;20;5;0;2;0;1073;376;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_raditz;Bottes;Bottes de Raditz;Bottes;Commun;2;20;2;0;0;2;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-capsule_hoi_poi_de_bulma;Accessoires;Capsule Hoï-Poï de Bulma;Accessoire;Rare;2;20;0;0;0;0;966;338;Craft, boutique ou drop d'élite;ChasseurDeZenis;EnnemiVaincu;0.2;0;0
-sabre_laser_de_l_armee_de_freezer;Armes;Sabre Laser de l'Armée de Freezer;Arme;Commun;2;20;5;2;0;0;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_d_entrainement_de_krilin;Casques;Bandeau d'Entraînement de Krilin;Casque;Commun;3;30;0;0;1;7;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-tenue_de_la_salle_de_l_esprit_et_du_temps;Armures;Tenue de la Salle de l'Esprit et du Temps;Plastron;Commun;3;30;1;6;2;0;526;184;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_c_16;Bottes;Bottes de C-16;Bottes;Rare;3;30;0;0;1;10;789;276;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-eau_sacree_de_korin;Accessoires;Eau Sacrée de Korin;Accessoire;Commun;3;30;3;1;0;2;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-lame_d_energie_de_cell_junior;Armes;Lame d'Énergie de Cell Junior;Arme;Rare;3;30;2;3;0;14;1577;552;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-chapeau_de_babidi;Casques;Chapeau de Babidi;Casque;Rare;4;40;0;7;1;2;911;319;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dogi_de_l_ecole_des_grues_tsuru;Armures;Dogi de l'École des Grues (Tsuru);Plastron;Commun;4;40;1;8;3;0;607;212;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_kibito;Bottes;Bottes de Kibito;Bottes;Commun;4;40;0;0;1;10;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-idole_de_majin_buu_chocolat;Accessoires;Idole de Majin Buu (Chocolat);Accessoire;Rare;4;40;5;2;0;2;911;319;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-fouet_de_spopovich;Armes;Fouet de Spopovich;Arme;Commun;4;40;2;3;0;15;729;255;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-casquette_de_trunks_gt;Casques;Casquette de Trunks (GT);Casque;Commun;5;50;0;1;6;2;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_de_baby_vegeta;Armures;Armure de Baby Vegeta;Plastron;Rare;5;50;1;0;15;0;1697;594;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_l_expedition_gt;Bottes;Bottes de l'Expédition GT;Bottes;Commun;5;50;0;0;6;4;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-generateur_d_ondes_blutz;Accessoires;Générateur d'Ondes Blutz;Accessoire;Commun;5;50;1;2;0;11;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-katana_de_shusugoro_gt;Armes;Katana de Shusugoro (GT);Arme;Rare;5;50;4;5;12;0;2036;713;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-couronne_de_syn_shenron;Casques;Couronne de Syn Shenron;Casque;Rare;6;60;0;10;2;3;1115;390;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cuirasse_d_ecailles_de_haze_shenron;Armures;Cuirasse d'Écailles de Haze Shenron;Plastron;Commun;6;60;1;0;5;19;744;260;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_tapion;Bottes;Bottes de Tapion;Bottes;Rare;6;60;0;0;8;7;1115;390;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-ecaille_glacee_d_eis_shenron;Accessoires;Écaille Glacée d'Eis Shenron;Accessoire;Commun;6;60;1;9;0;3;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-griffe_de_nova_shenron;Armes;Griffe de Nova Shenron;Arme;Commun;6;60;4;19;0;0;892;312;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_hit;Casques;Bandeau de Hit;Casque;Commun;7;70;0;1;2;16;482;169;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_d_or_de_freezer;Armures;Armure d'Or de Freezer;Plastron;Rare;7;70;2;0;7;27;2008;703;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_hit;Bottes;Bottes de Hit;Bottes;Commun;7;70;0;9;1;6;482;169;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-medaillon_de_champa;Accessoires;Médaillon de Champa;Accessoire;Rare;7;70;1;3;0;20;1205;422;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-pistolet_anti_ki_de_frost;Armes;Pistolet Anti-Ki de Frost;Arme;Commun;7;70;4;6;0;26;964;337;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-casque_de_pilote_de_pan;Casques;Casque de Pilote de Pan;Casque;Commun;8;80;0;1;10;3;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-blindage_de_la_mega_forteresse_xj_5;Armures;Blindage de la Méga-Forteresse XJ-5;Plastron;Commun;8;80;2;0;19;0;859;301;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_goku_black;Bottes;Bottes de Goku Black;Bottes;Rare;8;80;0;0;2;27;1288;451;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-radar_de_dragon_ball_noire;Accessoires;Radar de Dragon Ball Noire;Accessoire;Commun;8;80;1;3;7;4;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-lance_de_ki_de_zamasu;Armes;Lance de Ki de Zamasu;Arme;Rare;8;80;25;8;0;0;2576;902;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_toppo;Casques;Bandeau de Toppo;Casque;Rare;9;90;0;1;3;19;2049;717;Craft, boutique ou drop d'élite;EsquiveFantome;QuandJeSuisVise;0.01767;0;0
-armure_du_general_rilldo;Armures;Armure du Général Rilldo;Plastron;Commun;9;90;2;0;8;27;911;319;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_dyspo;Bottes;Bottes de Dyspo;Bottes;Commun;9;90;0;0;2;24;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cristal_de_magie_de_moro;Accessoires;Cristal de Magie de Moro;Accessoire;Rare;9;90;1;4;0;26;1366;478;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-poing_de_jiren;Armes;Poing de Jiren;Arme;Commun;9;90;5;6;0;26;1639;574;Craft, boutique ou drop d'élite;Execution;CibleSous20;0.159216;0;0
-bandeau_de_granolah;Casques;Bandeau de Granolah;Casque;Commun;10;100;0;13;3;4;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_de_toppo_dieu_de_la_destruction;Armures;Armure de Toppo (Dieu de la Destruction);Plastron;Rare;10;100;22;0;11;0;2400;840;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_gas;Bottes;Bottes de Gas;Bottes;Commun;10;100;0;0;2;21;864;302;Craft, boutique ou drop d'élite;EsquiveFantome;QuandJeSuisVise;0.0152;0;0
-essence_de_super_dragon_ball;Accessoires;Essence de Super Dragon Ball;Accessoire;Commun;10;100;2;3;0;23;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-sphere_de_destruction_de_toppo;Armes;Sphère de Destruction de Toppo;Arme;Rare;10;100;23;8;0;0;4320;1512;Craft, boutique ou drop d'élite;Execution;CibleSous20;0.214;0;0
-carapace_de_black_freezer;Armures;Carapace de Black Freezer;Plastron;Rare;7;70;1;0;16;0;3012;1054;Craft, boutique ou drop d'élite;Epines;QuandJeSuisTouche;0.032627;0;0
-nuage_magique_kinto_un;Accessoires;Nuage Magique Kinto'un;Accessoire;Rare;4;40;0;1;0;9;1366;478;Craft, boutique ou drop d'élite;EsquiveFantome;QuandJeSuisVise;0.01102;0;0
-plastron_eclair_de_kame_sennin;Armures;Plastron Éclair de Kame Sennin;Plastron;Rare;1;10;1;0;1;1;1138;398;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.056832;0;0
-couronne_de_concentration_de_krilin;Casques;Couronne de concentration de Krilin;Casque;Rare;1;10;0;1;0;1;683;239;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.027528;0;0
-bottes_de_rage_de_yamcha;Bottes;Bottes de rage de Yamcha;Bottes;Rare;1;10;0;1;0;1;683;239;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.055056;0;0
-fiole_de_soin_de_tenshinhan;Accessoires;Fiole de soin de Tenshinhan;Accessoire;Rare;1;10;0;1;0;1;683;239;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.185;0;0
-marteau_de_choc_de_chaozu;Armes;Marteau de choc de Chaozu;Arme;Rare;1;10;0;1;1;2;1366;478;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.22422;0;0
-carapace_regenerante_de_nail;Armures;Carapace régénérante de Nail;Plastron;Rare;1;10;1;0;1;0;1138;398;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.222;0;0
-bandeau_du_survivant_de_dodoria;Casques;Bandeau du survivant de Dodoria;Casque;Rare;1;10;1;0;0;1;683;239;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.051837;0;0
-tenue_legere_de_guldo;Armures;Tenue légère de Guldo;Plastron;Commun;1;10;0;0;1;3;304;106;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_recoome;Casques;Bandeau de combat de Recoome;Casque;Commun;1;10;1;0;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-diademe_de_ki_de_jeice;Casques;Diadème de Ki de Jeice;Casque;Commun;1;10;0;1;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_burter;Bottes;Bottes de Ki de Burter;Bottes;Commun;1;10;0;1;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_du_village_de_namek;Bottes;Bottes lourdes du Village de Namek;Bottes;Commun;1;10;0;0;1;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_de_moori;Bottes;Jambières de Moori;Bottes;Commun;1;10;1;0;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_de_force_de_cargot;Accessoires;Bracelet de force de Cargot;Accessoire;Commun;1;10;1;0;0;1;182;64;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_eclair_du_general_blue;Casques;Bandeau Éclair du Général Blue;Casque;Rare;2;20;1;0;1;2;966;338;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.067584;0;0
-sandales_de_meditation_du_sergent_metallic;Bottes;Sandales de méditation du Sergent Metallic;Bottes;Rare;2;20;0;1;1;3;966;338;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.032736;0;0
-pendentif_de_colere_de_king_cold;Accessoires;Pendentif de colère de King Cold;Accessoire;Rare;2;20;1;2;0;1;966;338;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.065472;0;0
-baton_de_soin_de_kiwi;Armes;Bâton de soin de Kiwi;Arme;Rare;2;20;1;4;2;0;1932;676;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.22;0;0
-plastron_de_choc_de_cui;Armures;Plastron de choc de Cui;Plastron;Rare;2;20;0;0;3;3;1610;564;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.26664;0;0
-turban_regenerant_de_c_19;Casques;Turban régénérant de C-19;Casque;Rare;2;20;1;0;1;1;966;338;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.264;0;0
-bottes_du_survivant_du_ruban_rouge;Bottes;Bottes du survivant du Ruban Rouge;Bottes;Rare;2;20;1;0;1;3;966;338;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.061644;0;0
-cuirasse_de_combat_de_bulma;Armures;Cuirasse de combat de Bulma;Plastron;Commun;2;20;3;0;2;0;429;150;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-diademe_de_ki_de_trunks_du_futur;Casques;Diadème de Ki de Trunks du Futur;Casque;Commun;2;20;0;3;0;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-visiere_d_eclaireur_du_seigneur_de_guerre;Casques;Visière d'éclaireur du Seigneur de guerre;Casque;Commun;2;20;0;0;1;4;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_hercule_city;Bottes;Bottes de Ki de Hercule City;Bottes;Commun;2;20;0;2;0;2;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_du_cirque_musuka;Bottes;Bottes lourdes du Cirque Musuka;Bottes;Commun;2;20;0;0;2;2;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_de_force_des_montagnes_du_nord;Accessoires;Bracelet de force des Montagnes du Nord;Accessoire;Commun;2;20;2;1;0;1;258;90;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_eclair_de_c_16;Bottes;Bottes Éclair de C-16;Bottes;Rare;3;30;1;0;1;5;1183;414;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.078336;0;0
-chapelet_de_ki_de_cell;Accessoires;Chapelet de Ki de Cell;Accessoire;Rare;3;30;0;3;0;4;1183;414;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.037944;0;0
-hache_de_rage_de_mr_popo;Armes;Hache de rage de Mr. Popo;Arme;Rare;3;30;4;6;0;0;2366;828;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.075888;0;0
-tunique_de_soin_de_kami_sama;Armures;Tunique de soin de Kami-sama;Plastron;Rare;3;30;1;3;4;0;1972;690;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.255;0;0
-heaume_de_choc_de_la_capsule_corp;Casques;Heaume de choc de la Capsule Corp;Casque;Rare;3;30;0;0;2;4;1183;414;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.30906;0;0
-bottes_regenerantes_de_la_forteresse_de_vodka;Bottes;Bottes régénérantes de la Forteresse de Vodka;Bottes;Rare;3;30;1;0;2;3;1183;414;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.306;0;0
-talisman_du_survivant_du_continent_sud;Accessoires;Talisman du survivant du Continent Sud;Accessoire;Rare;3;30;2;1;0;4;1183;414;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.071451;0;0
-cuirasse_de_combat_des_triceratops;Armures;Cuirasse de combat des Tricératops;Plastron;Commun;3;30;5;0;3;0;526;184;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_du_cell_game;Casques;Bandeau de combat du Cell Game;Casque;Commun;3;30;3;0;1;1;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-diademe_de_ki_de_dende;Casques;Diadème de Ki de Dende;Casque;Commun;3;30;0;4;1;1;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_karin;Casques;Bandeau de combat de Karin;Casque;Commun;3;30;3;0;1;1;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_gohan;Bottes;Bottes de Ki de Gohan;Bottes;Commun;3;30;0;4;0;3;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_de_vegeta;Bottes;Bottes lourdes de Végéta;Bottes;Commun;3;30;0;0;3;3;315;110;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_eclair_de_yakon;Accessoires;Bracelet Éclair de Yakon;Accessoire;Rare;4;40;2;1;0;6;1366;478;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.089088;0;0
-sceptre_de_concentration_de_yamu;Armes;Sceptre de concentration de Yamu;Arme;Rare;4;40;2;8;0;7;2732;956;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.043152;0;0
-armure_de_rage_de_pui_pui;Armures;Armure de rage de Pui Pui;Plastron;Rare;4;40;4;4;3;0;2277;797;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.086304;0;0
-couronne_de_soin_de_dabura;Casques;Couronne de soin de Dabura;Casque;Rare;4;40;0;3;3;1;1366;478;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.29;0;0
-bottes_de_choc_de_babidi;Bottes;Bottes de choc de Babidi;Bottes;Rare;4;40;0;0;2;7;1366;478;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.35148;0;0
-oeuf_regenerant_de_kibito;Accessoires;Oeuf régénérant de Kibito;Accessoire;Rare;4;40;2;1;2;2;1366;478;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.348;0;0
-lame_du_survivant_de_kaioshin;Armes;Lame du survivant de Kaioshin;Arme;Rare;4;40;6;3;0;7;2732;956;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.081258;0;0
-bandeau_de_combat_de_gotenks;Casques;Bandeau de combat de Gotenks;Casque;Commun;4;40;4;1;1;1;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-casque_renforce_de_majin_vegeta;Casques;Casque renforcé de Majin Vegeta;Casque;Commun;4;40;0;1;5;1;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_gingertown;Casques;Bandeau de combat de Gingertown;Casque;Commun;4;40;4;1;1;1;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_des_iles_tropicales;Bottes;Jambières des Îles tropicales;Bottes;Commun;4;40;4;0;1;3;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_du_grand_saiyaman;Bottes;Bottes de Ki du Grand Saiyaman;Bottes;Commun;4;40;0;5;1;3;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_de_videl;Bottes;Jambières de Videl;Bottes;Commun;4;40;4;0;1;3;364;127;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-poing_eclair_de_kid_buu;Armes;Poing Éclair de Kid Buu;Arme;Rare;5;50;7;4;0;9;3055;1069;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.09984;0;0
-robe_de_meditation_d_oob;Armures;Robe de méditation d'Oob;Plastron;Rare;5;50;1;5;4;7;2546;891;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.04836;0;0
-masque_de_rage_de_baby;Casques;Masque de rage de Baby;Casque;Rare;5;50;2;4;1;2;1527;534;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.09672;0;0
-bottes_de_soin_des_tuffle;Bottes;Bottes de soin des Tuffle;Bottes;Rare;5;50;0;3;3;4;1527;534;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.325;0;0
-gong_de_choc_de_pan;Accessoires;Gong de choc de Pan;Accessoire;Rare;5;50;1;1;2;7;1527;534;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.3939;0;0
-griffe_regenerante_de_giru;Armes;Griffe régénérante de Giru;Arme;Rare;5;50;7;4;4;0;3055;1069;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.39;0;0
-cape_du_survivant_de_don_kee;Armures;Cape du survivant de Don Kee;Plastron;Rare;5;50;5;0;4;7;2546;891;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.091065;0;0
-bandeau_de_combat_de_ledgic;Casques;Bandeau de combat de Ledgic;Casque;Commun;5;50;5;1;1;2;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-diademe_de_ki_de_super_c_17;Casques;Diadème de Ki de Super C-17;Casque;Commun;5;50;0;7;1;2;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_la_lune;Casques;Bandeau de combat de la Lune;Casque;Commun;5;50;5;1;1;2;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_des_hauts_plateaux_enneiges;Bottes;Jambières des Hauts plateaux enneigés;Bottes;Commun;5;50;5;0;1;4;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_la_foret_du_sud_ouest;Bottes;Bottes de Ki de la Forêt du Sud-Ouest;Bottes;Commun;5;50;0;6;1;4;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_du_lapin_carotte;Bottes;Jambières du Lapin-Carotte;Bottes;Commun;5;50;5;0;1;4;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_de_force_de_l_oozaru_dore;Accessoires;Bracelet de force de l'Oozaru doré;Accessoire;Commun;5;50;5;2;0;2;407;142;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-plastron_eclair_de_san_shenron;Armures;Plastron Éclair de San Shenron;Plastron;Rare;6;60;5;0;5;9;2789;976;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.110592;0;0
-couronne_de_concentration_de_suu_shenron;Casques;Couronne de concentration de Suu Shenron;Casque;Rare;6;60;0;4;2;7;1673;586;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.053568;0;0
-bottes_de_rage_d_omega_shenron;Bottes;Bottes de rage d'Omega Shenron;Bottes;Rare;6;60;3;3;1;5;1673;586;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.107136;0;0
-fiole_de_soin_de_haze_shenron;Accessoires;Fiole de soin de Haze Shenron;Accessoire;Rare;6;60;1;5;2;3;1673;586;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.36;0;0
-marteau_de_choc_de_nova_shenron;Armes;Marteau de choc de Nova Shenron;Arme;Rare;6;60;4;5;5;10;3346;1171;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.43632;0;0
-carapace_regenerante_de_rage_shenron;Armures;Carapace régénérante de Rage Shenron;Plastron;Rare;6;60;6;0;9;0;2789;976;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.432;0;0
-bandeau_du_survivant_de_janemba;Casques;Bandeau du survivant de Janemba;Casque;Rare;6;60;2;1;2;7;1673;586;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.100872;0;0
-bandeau_de_combat_de_hildegarn;Casques;Bandeau de combat de Hildegarn;Casque;Commun;6;60;6;1;2;2;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-casque_renforce_de_pikkon;Casques;Casque renforcé de Pikkon;Casque;Commun;6;60;0;1;8;2;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_du_vaisseau_de_babidi;Bottes;Jambières du Vaisseau de Babidi;Bottes;Commun;6;60;6;0;1;5;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_du_desert_diablo;Bottes;Bottes de Ki du Désert Diablo;Bottes;Commun;6;60;0;7;1;5;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_du_repaire_des_voleurs;Bottes;Jambières du Repaire des voleurs;Bottes;Commun;6;60;6;0;1;5;446;156;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_eclair_de_beerus;Casques;Bandeau Éclair de Beerus;Casque;Rare;7;70;3;1;2;9;1807;632;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.121344;0;0
-sandales_de_meditation_de_whis;Bottes;Sandales de méditation de Whis;Bottes;Rare;7;70;0;4;1;12;1807;632;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.058776;0;0
-pendentif_de_colere_de_champa;Accessoires;Pendentif de colère de Champa;Accessoire;Rare;7;70;4;6;0;3;1807;632;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.117552;0;0
-baton_de_soin_de_vados;Armes;Bâton de soin de Vados;Arme;Rare;7;70;4;13;6;0;3614;1265;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.395;0;0
-plastron_de_choc_de_cabba;Armures;Plastron de choc de Cabba;Plastron;Rare;7;70;1;0;11;10;3012;1054;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.47874;0;0
-turban_regenerant_de_frost;Casques;Turban régénérant de Frost;Casque;Rare;7;70;3;1;5;3;1807;632;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.474;0;0
-bottes_du_survivant_de_botamo;Bottes;Bottes du survivant de Botamo;Bottes;Rare;7;70;3;0;1;12;1807;632;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.110679;0;0
-gantelet_de_combat_de_magetta;Armes;Gantelet de combat de Magetta;Arme;Commun;7;70;17;6;0;0;964;337;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_golden_freezer;Casques;Bandeau de combat de Golden Freezer;Casque;Commun;7;70;6;1;2;3;482;169;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_de_black_freezer;Bottes;Jambières de Black Freezer;Bottes;Commun;7;70;7;0;1;6;482;169;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_du_chateau_de_pilaf;Bottes;Bottes lourdes du Château de Pilaf;Bottes;Commun;7;70;0;0;8;6;482;169;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-talisman_de_vie_de_la_pyramide_kyodai;Accessoires;Talisman de vie de la Pyramide Kyodai;Accessoire;Commun;7;70;1;2;7;3;482;169;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_eclair_de_zamasu;Bottes;Bottes Éclair de Zamasu;Bottes;Rare;8;80;4;0;1;13;1932;676;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.132096;0;0
-chapelet_de_ki_de_goku_black;Accessoires;Chapelet de Ki de Goku Black;Accessoire;Rare;8;80;1;7;0;10;1932;676;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.063984;0;0
-hache_de_rage_de_gowasu;Armes;Hache de rage de Gowasu;Arme;Rare;8;80;12;15;0;0;3864;1352;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.127968;0;0
-tunique_de_soin_de_mai;Armures;Tunique de soin de Mai;Plastron;Rare;8;80;2;7;12;0;3220;1127;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.43;0;0
-heaume_de_choc_de_l_enfer;Casques;Heaume de choc de l'Enfer;Casque;Rare;8;80;0;1;6;10;1932;676;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.52116;0;0
-bottes_regenerantes_de_la_mega_forteresse_xj_5;Bottes;Bottes régénérantes de la Méga-Forteresse XJ-5;Bottes;Rare;8;80;4;0;5;6;1932;676;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.516;0;0
-talisman_du_survivant_des_etendues_sauvages;Accessoires;Talisman du survivant des Étendues sauvages;Accessoire;Rare;8;80;4;2;0;11;1932;676;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.120486;0;0
-gantelet_de_combat_des_terres_steriles;Armes;Gantelet de combat des Terres stériles;Arme;Commun;8;80;20;6;0;0;1030;361;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cuirasse_de_combat_du_futur_detruit;Armures;Cuirasse de combat du Futur détruit;Plastron;Commun;8;80;14;0;7;0;859;301;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_l_anneau_du_temps;Casques;Bandeau de combat de l'Anneau du Temps;Casque;Commun;8;80;8;1;2;3;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-visiere_d_eclaireur_de_fu;Casques;Visière d'éclaireur de Fu;Casque;Commun;8;80;0;1;2;18;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_des_kaioshin_du_futur;Casques;Bandeau de combat des Kaioshin du Futur;Casque;Commun;8;80;8;1;2;3;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_la_resistance;Bottes;Bottes de Ki de la Résistance;Bottes;Commun;8;80;0;10;1;7;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_du_mafuba;Bottes;Bottes lourdes du Mafuba;Bottes;Commun;8;80;0;0;9;7;515;180;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_eclair_de_jiren;Accessoires;Bracelet Éclair de Jiren;Accessoire;Rare;9;90;5;3;0;12;2049;717;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.142848;0;0
-sceptre_de_concentration_de_toppo;Armes;Sceptre de concentration de Toppo;Arme;Rare;9;90;5;17;0;16;4098;1434;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.069192;0;0
-armure_de_rage_de_kahseral;Armures;Armure de rage de Kahseral;Plastron;Rare;9;90;8;9;7;0;3415;1195;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.138384;0;0
-couronne_de_soin_de_ribrianne;Casques;Couronne de soin de Ribrianne;Casque;Rare;9;90;0;6;7;3;2049;717;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.465;0;0
-bottes_de_choc_de_basil;Bottes;Bottes de choc de Basil;Bottes;Rare;9;90;0;0;5;15;2049;717;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.56358;0;0
-oeuf_regenerant_de_lavender;Accessoires;Oeuf régénérant de Lavender;Accessoire;Rare;9;90;5;3;4;4;2049;717;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.558;0;0
-lame_du_survivant_de_bergamo;Armes;Lame du survivant de Bergamo;Arme;Rare;9;90;13;7;0;15;4098;1434;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.130293;0;0
-gantelet_de_combat_de_l_univers_3;Armes;Gantelet de combat de l'Univers 3;Arme;Commun;9;90;23;7;0;0;1093;383;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-masse_de_moro;Armes;Masse de Moro;Arme;Commun;9;90;6;7;17;0;1093;383;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-cuirasse_de_combat_de_seven_three;Armures;Cuirasse de combat de Seven-Three;Plastron;Commun;9;90;16;0;7;0;911;319;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_du_dr_myuu;Casques;Bandeau de combat du Dr Myuu;Casque;Commun;9;90;8;2;3;3;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-casque_renforce_de_la_planete_m_2;Casques;Casque renforcé de la Planète M-2;Casque;Commun;9;90;0;2;11;3;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_la_planete_luud;Casques;Bandeau de combat de la Planète Luud;Casque;Commun;9;90;8;2;3;3;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_l_interieur_de_buu;Bottes;Bottes de Ki de l'Intérieur de Buu;Bottes;Commun;9;90;0;11;1;8;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_de_jiren;Bottes;Bottes lourdes de Jiren;Bottes;Commun;9;90;0;0;10;8;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_de_toppo;Bottes;Jambières de Toppo;Bottes;Commun;9;90;8;0;2;8;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_de_force_de_kahseral;Accessoires;Bracelet de force de Kahseral;Accessoire;Commun;9;90;10;3;0;4;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-talisman_de_vie_de_ribrianne;Accessoires;Talisman de vie de Ribrianne;Accessoire;Commun;9;90;1;3;9;4;546;191;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-poing_eclair_de_granolah;Armes;Poing Éclair de Granolah;Arme;Rare;10;100;15;7;0;17;4320;1512;Craft, boutique ou drop d'élite;FrappeEclair;Critique;0.1536;0;0
-robe_de_meditation_de_gas;Armures;Robe de méditation de Gas;Plastron;Rare;10;100;2;9;8;14;3600;1260;Craft, boutique ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.0744;0;0
-masque_de_rage_d_elec;Casques;Masque de rage d'Elec;Casque;Rare;10;100;4;7;3;4;2160;756;Craft, boutique ou drop d'élite;RageContenue;JaugeDeColere;0.1488;0;0
-bottes_de_soin_des_heeters;Bottes;Bottes de soin des Heeters;Bottes;Rare;10;100;0;6;6;8;2160;756;Craft, boutique ou drop d'élite;SoinsRenforces;Soin;0.5;0;0
-gong_de_choc_de_cell_max;Accessoires;Gong de choc de Cell Max;Accessoire;Rare;10;100;1;3;5;13;2160;756;Craft, boutique ou drop d'élite;OndeDeChoc;Etourdissement;0.606;0;0
-griffe_regenerante_du_dr_hedo;Armes;Griffe régénérante du Dr Hedo;Arme;Rare;10;100;15;7;9;0;4320;1512;Craft, boutique ou drop d'élite;PeauDeNamek;VolDeVie;0.6;0;0
-cape_du_survivant_de_gamma_1;Armures;Cape du survivant de Gamma 1;Plastron;Rare;10;100;9;0;8;14;3600;1260;Craft, boutique ou drop d'élite;InstinctDuSurvivant;PvSous40;0.1401;0;0
-canon_a_ki_de_gamma_2;Armes;Canon à Ki de Gamma 2;Arme;Commun;10;100;6;32;0;0;1152;403;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-masse_du_grand_kaio;Armes;Masse du Grand Kaio;Arme;Commun;10;100;6;8;19;0;1152;403;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-dague_du_grand_pretre;Armes;Dague du Grand Prêtre;Arme;Commun;10;100;6;8;0;37;1152;403;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-robe_de_ki_de_zeno;Armures;Robe de Ki de Zeno;Plastron;Commun;10;100;2;20;8;0;960;336;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-armure_lourde_du_tournoi_du_pouvoir;Armures;Armure lourde du Tournoi du Pouvoir;Plastron;Commun;10;100;2;0;24;0;960;336;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-tenue_legere_de_super_shenron;Armures;Tenue légère de Super Shenron;Plastron;Commun;10;100;2;0;8;31;960;336;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_de_la_planete_de_beerus;Casques;Bandeau de combat de la Planète de Beerus;Casque;Commun;10;100;9;2;3;4;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-casque_renforce_de_granolah;Casques;Casque renforcé de Granolah;Casque;Commun;10;100;0;2;12;4;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-visiere_d_eclaireur_de_gas;Casques;Visière d'éclaireur de Gas;Casque;Commun;10;100;0;2;3;22;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bandeau_de_combat_d_elec;Casques;Bandeau de combat d'Elec;Casque;Commun;10;100;9;2;3;4;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_des_heeters;Bottes;Jambières des Heeters;Bottes;Commun;10;100;9;0;2;9;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_de_ki_de_cell_max;Bottes;Bottes de Ki de Cell Max;Bottes;Commun;10;100;0;12;2;8;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bottes_lourdes_du_dr_hedo;Bottes;Bottes lourdes du Dr Hedo;Bottes;Commun;10;100;0;0;11;9;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-jambieres_de_gamma_1;Bottes;Jambières de Gamma 1;Bottes;Commun;10;100;9;0;2;9;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_de_force_de_gamma_2;Accessoires;Bracelet de force de Gamma 2;Accessoire;Commun;10;100;11;3;0;5;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-amulette_de_ki_du_grand_kaio;Accessoires;Amulette de Ki du Grand Kaio;Accessoire;Commun;10;100;1;15;0;5;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-talisman_de_vie_du_grand_pretre;Accessoires;Talisman de vie du Grand Prêtre;Accessoire;Commun;10;100;1;3;10;5;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
-bracelet_de_force_de_zeno;Accessoires;Bracelet de force de Zeno;Accessoire;Commun;10;100;11;3;0;5;576;202;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+dogi_de_l_ecole_de_la_tortue_kame;Armures;Dogi de l'École de la Tortue (Kame);Plastron;Commun;1;10;2;0;1;0;192;48;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+uniforme_du_commando_ginyu;Armures;Uniforme du Commando Ginyu;Plastron;Commun;1;10;0;2;1;0;192;48;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_technologique_du_dr_gero;Armures;Armure Technologique du Dr. Gero;Plastron;Commun;2;20;0;0;5;0;236;59;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_saiyan_classique_raditz_nappa;Armures;Armure Saiyan Classique (Raditz/Nappa);Plastron;Commun;2;20;0;0;2;6;236;59;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+cape_lourde_de_piccolo;Armures;Cape lourde de Piccolo;Plastron;Commun;2;20;1;3;1;0;354;89;Craft, boutique ou drop d'élite;AuraDeSangFroid;PvSous30;0.4224;0;0
+dogi_du_demon_piccolo_debut;Armures;Dogi du Démon (Piccolo - Début);Plastron;Commun;3;30;1;0;7;0;266;67;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_de_l_armee_de_freezer_elite;Armures;Armure de l'Armée de Freezer (Elite);Plastron;Commun;3;30;5;0;3;0;266;67;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+tenue_de_l_ecole_mutaito;Armures;Tenue de l'École Mutaito;Plastron;Rare;3;30;1;0;3;11;666;167;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+tenue_du_grand_saiyaman;Armures;Tenue du Grand Saiyaman;Plastron;Commun;4;40;1;0;3;12;290;73;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+tenue_de_dabra;Armures;Tenue de Dabra;Plastron;Commun;4;40;1;0;9;0;290;73;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+cape_petrifiante_de_dabra;Armures;Cape Pétrifiante de Dabra;Plastron;Rare;4;40;7;0;3;0;1089;272;Craft ou drop d'élite;Glace;QuandJeSuisTouche;0.0156009;0;2
+tenue_d_aventuriere_de_pan_gt;Armures;Tenue d'Aventurière de Pan (GT);Plastron;Commun;5;50;1;10;4;0;310;78;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_de_soldat_tuffle;Armures;Armure de Soldat Tuffle;Plastron;Commun;5;50;1;0;4;15;310;78;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+veste_en_cuir_de_trunks_du_futur;Armures;Veste en cuir de Trunks du Futur;Plastron;Rare;5;50;8;0;4;0;1164;291;Craft ou drop d'élite;AuraDeSangFroid;PvSous30;0.78;0;0
+combinaison_de_la_patrouille_galactique;Armures;Combinaison de la Patrouille Galactique;Plastron;Commun;6;60;1;12;5;0;328;82;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_de_rage_shenron;Armures;Armure de Rage Shenron;Plastron;Commun;6;60;11;0;5;0;328;82;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+plastron_en_katchin_forge;Armures;Plastron en Katchin Forgé;Plastron;Rare;6;60;1;0;14;0;1230;308;Craft ou drop d'élite;Epines;QuandJeSuisTouche;0.029736;0;0
+armure_bio_organique_de_king_shuga;Armures;Armure bio-organique de King Shuga;Plastron;Commun;7;70;10;0;5;0;515;129;Craft, boutique ou drop d'élite;Poison;QuandJeSuisTouche;0;6.45238;8
+cape_d_assassin_de_hit;Armures;Cape d'Assassin de Hit;Plastron;Commun;7;70;1;0;17;0;343;86;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_royale_du_roi_vegeta;Armures;Armure Royale du Roi Vegeta;Plastron;Rare;7;70;1;13;6;0;1288;322;Craft ou drop d'élite;Epines;QuandJeSuisTouche;0.032627;0;0
+dogi_du_roi_kai_kaio;Armures;Dogi du Roi Kai (Kaio);Plastron;Commun;8;80;1;13;5;0;536;134;Craft, boutique ou drop d'élite;BouclierDeKi;QuandJeSuisTouche;0.024768;0;0
+armure_yardrat;Armures;Armure Yardrat;Plastron;Rare;8;80;2;0;8;31;894;224;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+armure_de_sadala_univers_6;Armures;Armure de Sadala (Univers 6);Plastron;Rare;8;80;18;0;8;0;894;224;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+cape_de_moro;Armures;Cape de Moro;Plastron;Rare;9;90;15;0;7;0;1389;347;Craft ou drop d'élite;Brulure;QuandJeSuisTouche;0;15.1608;3
+uniforme_du_pride_troopers_jiren;Armures;Uniforme du Pride Troopers (Jiren);Plastron;Rare;9;90;2;0;27;0;926;232;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+robe_sacree_de_kaioshin;Armures;Robe Sacrée de Kaioshin;Plastron;Rare;9;90;2;17;7;0;1389;347;Craft ou drop d'élite;BouclierDeKi;QuandJeSuisTouche;0.03348;0;0
+dogi_divin_de_goku_symbole_whis;Armures;Dogi Divin de Goku (Symbole Whis);Plastron;Legendaire;9;90;3;0;11;41;2962;741;Jiren;Aucun;Aucun;0;0;0
+armure_divine_de_whis_vegeta;Armures;Armure Divine de Whis (Vegeta);Plastron;Legendaire;10;100;3;0;12;46;3057;764;Granolah;Aucun;Aucun;0;0;0
+armure_de_shenron;Armures;Armure de Shenron;Plastron;Legendaire;10;100;3;0;36;0;3057;764;Magasin spécial;Aucun;Aucun;0;0;0
+combinaison_d_absorption_de_c_20;Armures;Combinaison d'Absorption de C-20;Plastron;Commun;4;40;0;4;2;0;435;109;Craft, boutique ou drop d'élite;VolDeKi;QuandJeSuisTouche;0.0104391;0;0
+baton_de_kame_sennin;Armes;Bâton de Kamé Sennin;Arme;Commun;1;10;0;1;0;4;230;58;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+gant_a_pointes_de_yamcha;Armes;Gant à Pointes de Yamcha;Arme;Commun;1;10;2;1;0;0;230;58;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+sabre_de_yajirobe;Armes;Sabre de Yajirobe;Arme;Commun;1;10;1;1;1;0;345;86;Craft, boutique ou drop d'élite;Saignement;CorpsACorps;0;1.07305;5
+nyoibo_baton_magique;Armes;Nyoibo (Bâton Magique);Arme;Commun;2;20;1;7;0;0;283;71;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+hache_du_roi_taureau_gyumao;Armes;Hache du Roi Taureau (Gyumao);Arme;Commun;2;20;1;2;0;7;283;71;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+matraque_electrique_du_ruban_rouge;Armes;Matraque Électrique du Ruban Rouge;Arme;Commun;2;20;5;2;0;0;283;71;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+poing_d_acier_du_robot_pirate;Armes;Poing d'Acier du Robot Pirate;Arme;Commun;2;20;1;2;4;0;283;71;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+mitrailleuse_legere_de_launch;Armes;Mitrailleuse Légère de Launch;Arme;Commun;3;30;6;2;0;0;479;120;Craft, boutique ou drop d'élite;Echo;AttaqueDeBase;0.0515712;0;0
+doigt_cybernetique_de_tao_pai_pai;Armes;Doigt Cybernétique de Tao Paï Paï;Arme;Commun;3;30;2;2;6;0;320;80;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+fusil_a_plasma_de_jaco;Armes;Fusil à Plasma de Jaco;Arme;Commun;3;30;8;2;0;0;320;80;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+eventail_magique_bashosen;Armes;Eventail Magique (Bashosen);Arme;Rare;3;30;2;12;0;0;799;200;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+pistolet_de_mr_satan;Armes;Pistolet de Mr. Satan;Arme;Commun;4;40;10;3;0;0;348;87;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+canon_de_bras_de_c_16;Armes;Canon de Bras de C-16;Arme;Commun;4;40;10;3;0;0;348;87;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+trident_de_shen_le_dragon;Armes;Trident de Shên (Le Dragon);Arme;Commun;4;40;2;13;0;0;348;87;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+sceptre_de_babidi;Armes;Sceptre de Babidi;Arme;Rare;4;40;3;4;9;0;871;218;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+canon_brulant_du_vaisseau_tuffle;Armes;Canon Brûlant du Vaisseau Tuffle;Arme;Commun;5;50;2;13;0;0;559;140;Craft, boutique ou drop d'élite;Brulure;CorpsACorps;0;5.23197;3
+projecteur_de_flash_de_taiyoken;Armes;Projecteur de Flash de Taiyoken;Arme;Commun;5;50;3;16;0;0;373;93;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+gaz_toxique_de_la_planete_pampa;Armes;Gaz Toxique de la Planète Pampa;Arme;Commun;5;50;2;3;0;15;559;140;Craft, boutique ou drop d'élite;Poison;CorpsACorps;0;4.86992;8
+epee_de_tapion;Armes;Épée de Tapion;Arme;Rare;1;10;2;1;0;0;862;216;Craft ou drop d'élite;Saignement;CorpsACorps;0;1.67665;5
+gant_de_gravite_lourdes;Armes;Gant de Gravité Lourdes;Arme;Commun;6;60;4;19;0;0;393;98;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+ampli_de_ki_de_la_cc;Armes;Ampli de Ki de la CC;Arme;Rare;6;60;5;6;14;0;984;246;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+baton_flute_de_tapion;Armes;Bâton Flûte de Tapion;Arme;Rare;6;60;19;6;0;0;984;246;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+epee_de_trunks_z_sword_brisee;Armes;Épée de Trunks (Z-Sword Brisée);Arme;Rare;6;60;3;5;0;21;1475;369;Craft ou drop d'élite;Saignement;CorpsACorps;0;12.2893;5
+poing_de_katchin;Armes;Poing de Katchin;Arme;Rare;7;70;6;28;0;0;1030;258;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+lame_de_frost;Armes;Lame de Frost;Arme;Rare;7;70;22;7;0;0;1030;258;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+griffe_de_shenron;Armes;Griffe de Shenron;Arme;Legendaire;10;100;9;12;28;0;3669;917;Magasin spécial;Aucun;Aucun;0;0;0
+lame_de_ki_de_goku_black;Armes;Lame de Ki de Goku Black;Arme;Rare;8;80;6;32;0;0;1072;268;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+energie_divine_de_zamasu;Armes;Énergie Divine de Zamasu;Arme;Rare;8;80;6;8;0;37;1072;268;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+griffe_des_demons_de_l_enfer;Armes;Griffe des Démons de l'Enfer;Arme;Rare;8;80;6;8;19;0;1072;268;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+epee_de_ki_de_vegetto;Armes;Épée de Ki de Vegetto;Arme;Legendaire;8;80;20;6;0;0;5147;1287;Zamasu fusionné;Brulure;Critique;0;29.5142;3
+lame_temporelle_de_hit;Armes;Lame Temporelle de Hit;Arme;Rare;7;70;4;6;12;0;1545;386;Craft ou drop d'élite;Saignement;Critique;0;15.5755;5
+fusil_laser_de_rilldo;Armes;Fusil Laser de Rilldo;Arme;Rare;9;90;7;36;0;0;1111;278;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+mains_d_absorption_de_c_19;Armes;Mains d'Absorption de C-19;Arme;Commun;3;30;1;5;0;0;479;120;Craft, boutique ou drop d'élite;VolDeKi;CorpsACorps;0.0115968;0;0
+parasite_tuffle_de_baby;Armes;Parasite Tuffle de Baby;Arme;Rare;5;50;8;2;0;0;1397;349;Craft ou drop d'élite;VolDeKi;CorpsACorps;0.0180519;0;0
+z_sword_epee_du_z;Armes;Z-Sword (Épée du Z);Arme;Legendaire;5;50;12;4;0;0;4470;1118;Récompense de fin de quête (arc Buu);Saignement;CorpsACorps;0;15.7461;5
+epee_de_janemba;Armes;Épée de Janemba;Arme;Rare;6;60;14;5;0;0;1475;369;Craft ou drop d'élite;Brulure;CorpsACorps;0;10.7188;3
+epee_de_shenron;Armes;Épée de Shenron;Arme;Legendaire;10;100;6;31;0;0;5503;1376;Magasin spécial;Brulure;ADistance;0;41.4797;3
+sceptre_des_anges_whis_vados;Armes;Sceptre des Anges (Whis/Vados);Arme;Legendaire;10;100;6;8;0;36;5503;1376;Whis;Glace;Critique;0.0437399;0;2
+fluide_de_destruction_hakai;Armes;Fluide de destruction (Hakai);Arme;Legendaire;10;100;6;31;0;0;5503;1376;Moro;Poison;Critique;0;35.0393;8
+medaille_du_tournoi;Accessoires;Médaille du Tournoi;Accessoire;Commun;1;10;0;0;0;0;172;43;Craft, boutique ou drop d'élite;ChasseurDeZenis;EnnemiVaincu;0.16;0;0
+poignets_lestes_de_goku;Accessoires;Poignets lestés de Goku;Accessoire;Commun;1;10;1;0;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+dragon_ball_de_namek;Accessoires;Dragon Ball de Namek;Accessoire;Commun;1;10;0;2;0;0;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+dragon_radar_terrestre;Accessoires;Dragon Radar Terrestre;Accessoire;Commun;2;20;0;1;2;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+reacteur_a_energie_infinie;Accessoires;Réacteur à Énergie Infinie;Accessoire;Commun;2;20;0;3;0;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+amulette_magique_sceau;Accessoires;Amulette Magique (Sceau);Accessoire;Commun;2;20;2;1;0;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+capsule_medicale_de_la_capsule_corp;Accessoires;Capsule Médicale de la Capsule Corp;Accessoire;Commun;3;30;0;2;0;1;80;20;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+sablier_du_palais_de_kami;Accessoires;Sablier du Palais de Kami;Accessoire;Commun;3;30;0;1;0;6;240;60;Craft, boutique ou drop d'élite;Rafale;Critique;0.0043248;0;0
+minerai_brut_de_katchin;Accessoires;Minerai Brut de Katchin;Accessoire;Commun;3;30;0;1;3;2;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+memo_des_secrets_de_yardrat;Accessoires;Mémo des Secrets de Yardrat;Accessoire;Commun;4;40;1;6;0;2;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+livre_de_tactiques_du_roi_kai;Accessoires;Livre de Tactiques du Roi Kai;Accessoire;Commun;4;40;0;5;0;2;261;65;Craft, boutique ou drop d'élite;Mentor;GainExperience;0.08;0;0
+poudre_d_etoile_de_kaio;Accessoires;Poudre d'Étoile de Kaio;Accessoire;Rare;4;40;1;1;5;2;435;109;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+dragon_radar_galactique;Accessoires;Dragon Radar Galactique;Accessoire;Rare;5;50;1;2;6;3;466;117;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+orbe_de_magie_de_babidi;Accessoires;Orbe de Magie de Babidi;Accessoire;Rare;5;50;1;9;0;3;466;117;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+autocuiseur_du_mafuba;Accessoires;Autocuiseur du Mafuba;Accessoire;Commun;5;50;4;1;0;2;279;70;Craft, boutique ou drop d'élite;Glace;EnnemisAdjacents;0.00640048;0;2
+boite_a_musique_de_tapion;Accessoires;Boîte à Musique de Tapion;Accessoire;Rare;6;60;8;2;0;4;492;123;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+coeur_absorbeur_de_super_c17;Accessoires;Coeur Absorbeur de Super C17;Accessoire;Rare;6;60;0;6;0;2;738;185;Craft ou drop d'élite;VolDeKi;ADistance;0.0100593;0;0
+insigne_de_la_patrouille_du_temps;Accessoires;Insigne de la Patrouille du Temps;Accessoire;Commun;6;60;1;2;0;14;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+oeuf_de_tokitoki;Accessoires;Oeuf de Tokitoki;Accessoire;Rare;6;60;1;3;0;17;492;123;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+dragon_ball_noire_a_1_etoile;Accessoires;Dragon Ball Noire à 1 Étoile;Accessoire;Legendaire;6;60;1;3;9;4;1574;394;Beerus;Aucun;Aucun;0;0;0
+eventail_magique_universel;Accessoires;Eventail Magique Universel;Accessoire;Rare;7;70;1;14;0;4;515;129;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+flute_des_heros_conquerants;Accessoires;Flûte des Héros Conquérants;Accessoire;Rare;7;70;9;3;0;4;515;129;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+sceau_royal_de_beerus;Accessoires;Sceau Royal de Beerus;Accessoire;Rare;7;70;1;14;0;4;515;129;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+dragon_ball_a_4_etoiles_gohan;Accessoires;Dragon Ball à 4 Étoiles (Gohan);Accessoire;Legendaire;7;70;1;2;7;3;2472;618;Kid Buu;DernierRempart;CoupMortel;1;0;0
+boucle_d_oreille_de_zamasu;Accessoires;Boucle d'oreille de Zamasu;Accessoire;Rare;8;80;1;15;0;5;536;134;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+anneau_du_temps_goku_black;Accessoires;Anneau du Temps (Goku Black);Accessoire;Rare;8;80;1;3;0;17;804;201;Craft ou drop d'élite;Glace;Critique;0.0125148;0;2
+fiole_de_l_eau_ultra_sacree;Accessoires;Fiole de l'Eau Ultra Sacrée;Accessoire;Rare;8;80;8;2;0;4;804;201;Craft ou drop d'élite;InstinctDeSurvie;PotionBue;0.3;0;0
+plume_du_grand_pretre;Accessoires;Plume du Grand Prêtre;Accessoire;Rare;9;90;1;17;0;6;555;139;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+elixir_de_super_saiyan;Accessoires;Élixir de Super Saiyan;Accessoire;Legendaire;10;100;16;5;0;7;1834;459;Cell Max;Aucun;Aucun;0;0;0
+bouton_de_zeno;Accessoires;Bouton de Zeno;Accessoire;Legendaire;10;100;2;23;0;7;1834;459;Cell Max;Aucun;Aucun;0;0;0
+scouter_de_zarbon;Casques;Scouter de Zarbon;Casque;Commun;1;10;0;0;1;2;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+chapeau_du_dr_gero;Casques;Chapeau du Dr. Gero;Casque;Commun;2;20;0;0;3;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+turban_lourd_de_piccolo;Casques;Turban lourd de Piccolo;Casque;Commun;3;30;0;0;4;1;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+detecteur_classique_scouter_vert;Casques;Détecteur Classique (Scouter Vert);Casque;Commun;4;40;0;1;1;9;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+detecteur_revolutionnaire_scouter_rouge;Casques;Détecteur Révolutionnaire (Scouter Rouge);Casque;Rare;5;50;0;1;2;10;698;175;Craft ou drop d'élite;Rafale;Critique;0.00689;0;0
+cornes_de_janemba;Casques;Cornes de Janemba;Casque;Rare;6;60;0;1;2;17;492;123;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+masque_du_guerrier_impie;Casques;Masque du Guerrier Impie;Casque;Rare;7;70;0;2;11;3;515;129;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+couronne_des_kaioshin;Casques;Couronne des Kaioshin;Casque;Rare;8;80;0;13;3;4;536;134;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+coiffe_d_ange_whis_vados;Casques;Coiffe d'Ange (Whis/Vados);Casque;Rare;9;90;0;15;4;4;555;139;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+coiffe_du_grand_pretre;Casques;Coiffe du Grand Prêtre;Casque;Legendaire;10;100;0;2;5;33;1834;459;Granolah;Aucun;Aucun;0;0;0
+tete_de_shenron;Casques;Tête de Shenron;Casque;Legendaire;10;100;0;2;19;6;1834;459;Magasin spécial;Aucun;Aucun;0;0;0
+masque_de_magetta;Casques;Masque de Magetta;Casque;Rare;7;70;0;6;1;2;773;193;Craft ou drop d'élite;VolDeKi;CorpsACorps;0.0109539;0;0
+chaussons_de_l_ecole_de_la_tortue;Bottes;Chaussons de l'École de la Tortue;Bottes;Commun;1;10;1;0;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_c_17;Bottes;Bottes de C-17;Bottes;Commun;2;20;0;0;1;5;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_saiyan_classiques;Bottes;Bottes Saiyan Classiques;Bottes;Commun;3;30;3;0;0;3;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+sandales_de_tenshinhan;Bottes;Sandales de Tenshinhan;Bottes;Commun;4;40;0;0;5;3;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_trunks_du_futur;Bottes;Bottes de Trunks du Futur;Bottes;Rare;5;50;0;0;1;17;466;117;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_yardrat;Bottes;Bottes Yardrat;Bottes;Rare;6;60;0;0;2;20;492;123;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_cabba_univers_6;Bottes;Bottes de Cabba (Univers 6);Bottes;Rare;7;70;0;0;2;23;515;129;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_sadala_univers_6;Bottes;Bottes de Sadala (Univers 6);Bottes;Rare;8;80;9;0;2;9;536;134;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_du_pride_troopers;Bottes;Bottes du Pride Troopers;Bottes;Rare;9;90;10;0;2;10;555;139;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_divines_de_whis;Bottes;Bottes Divines de Whis;Bottes;Legendaire;10;100;0;18;3;13;1834;459;Gas;Aucun;Aucun;0;0;0
+bottes_de_shenron;Bottes;Bottes de Shenron;Bottes;Legendaire;10;100;0;0;17;13;1834;459;Magasin spécial;Aucun;Aucun;0;0;0
+visiere_du_capitaine_ginyu;Casques;Visière du Capitaine Ginyu;Casque;Rare;1;10;0;0;2;0;287;72;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+dogi_d_entrainement_du_mont_paozu;Armures;Dogi d'Entraînement du Mont Paozu;Plastron;Commun;1;10;0;0;3;0;192;48;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_du_commando_ginyu;Bottes;Bottes du Commando Ginyu;Bottes;Rare;1;10;0;0;0;3;431;108;Craft ou drop d'élite;Echo;AttaqueDeBase;0.046768;0;0
+pochette_de_haricots_senzu;Accessoires;Pochette de Haricots Senzu;Accessoire;Commun;1;10;0;0;1;0;172;43;Craft, boutique ou drop d'élite;InstinctDeSurvie;PotionBue;0.24;0;0
+baton_d_entrainement_de_kaio_du_nord;Armes;Bâton d'Entraînement de Kaio du Nord;Arme;Commun;1;10;0;3;0;0;345;86;Craft, boutique ou drop d'élite;Mentor;GainExperience;0.08;0;0
+scouter_brise_de_raditz;Casques;Scouter Brisé de Raditz;Casque;Commun;2;20;2;0;1;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+combinaison_de_c_18;Armures;Combinaison de C-18;Plastron;Rare;2;20;5;0;2;0;590;148;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_raditz;Bottes;Bottes de Raditz;Bottes;Commun;2;20;2;0;0;2;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+capsule_hoi_poi_de_bulma;Accessoires;Capsule Hoï-Poï de Bulma;Accessoire;Rare;2;20;0;0;0;0;531;133;Craft ou drop d'élite;ChasseurDeZenis;EnnemiVaincu;0.2;0;0
+sabre_laser_de_l_armee_de_freezer;Armes;Sabre Laser de l'Armée de Freezer;Arme;Commun;2;20;5;2;0;0;283;71;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_d_entrainement_de_krilin;Casques;Bandeau d'Entraînement de Krilin;Casque;Commun;3;30;0;0;1;7;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+tenue_de_la_salle_de_l_esprit_et_du_temps;Armures;Tenue de la Salle de l'Esprit et du Temps;Plastron;Commun;3;30;1;6;2;0;266;67;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_c_16;Bottes;Bottes de C-16;Bottes;Rare;3;30;0;0;1;10;399;100;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+eau_sacree_de_korin;Accessoires;Eau Sacrée de Korin;Accessoire;Commun;3;30;3;1;0;2;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+lame_d_energie_de_cell_junior;Armes;Lame d'Énergie de Cell Junior;Arme;Rare;3;30;2;3;0;14;799;200;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+chapeau_de_babidi;Casques;Chapeau de Babidi;Casque;Rare;4;40;0;7;1;2;435;109;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+dogi_de_l_ecole_des_grues_tsuru;Armures;Dogi de l'École des Grues (Tsuru);Plastron;Commun;4;40;1;8;3;0;290;73;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_kibito;Bottes;Bottes de Kibito;Bottes;Commun;4;40;0;0;1;10;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+idole_de_majin_buu_chocolat;Accessoires;Idole de Majin Buu (Chocolat);Accessoire;Rare;4;40;5;2;0;2;435;109;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+fouet_de_spopovich;Armes;Fouet de Spopovich;Arme;Commun;4;40;2;3;0;15;348;87;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+casquette_de_trunks_gt;Casques;Casquette de Trunks (GT);Casque;Commun;5;50;0;1;6;2;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_de_baby_vegeta;Armures;Armure de Baby Vegeta;Plastron;Rare;5;50;1;0;15;0;776;194;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_l_expedition_gt;Bottes;Bottes de l'Expédition GT;Bottes;Commun;5;50;0;0;6;4;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+generateur_d_ondes_blutz;Accessoires;Générateur d'Ondes Blutz;Accessoire;Commun;5;50;1;2;0;11;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+katana_de_shusugoro_gt;Armes;Katana de Shusugoro (GT);Arme;Rare;5;50;4;5;12;0;931;233;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+couronne_de_syn_shenron;Casques;Couronne de Syn Shenron;Casque;Rare;6;60;0;10;2;3;492;123;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+cuirasse_d_ecailles_de_haze_shenron;Armures;Cuirasse d'Écailles de Haze Shenron;Plastron;Commun;6;60;1;0;5;19;328;82;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_tapion;Bottes;Bottes de Tapion;Bottes;Rare;6;60;0;0;8;7;492;123;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+ecaille_glacee_d_eis_shenron;Accessoires;Écaille Glacée d'Eis Shenron;Accessoire;Commun;6;60;1;9;0;3;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+griffe_de_nova_shenron;Armes;Griffe de Nova Shenron;Arme;Commun;6;60;4;19;0;0;393;98;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_hit;Casques;Bandeau de Hit;Casque;Commun;7;70;0;1;2;16;206;52;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_d_or_de_freezer;Armures;Armure d'Or de Freezer;Plastron;Rare;7;70;2;0;7;27;859;215;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_hit;Bottes;Bottes de Hit;Bottes;Commun;7;70;0;9;1;6;206;52;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+medaillon_de_champa;Accessoires;Médaillon de Champa;Accessoire;Rare;7;70;1;3;0;20;515;129;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+pistolet_anti_ki_de_frost;Armes;Pistolet Anti-Ki de Frost;Arme;Commun;7;70;4;6;0;26;412;103;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+casque_de_pilote_de_pan;Casques;Casque de Pilote de Pan;Casque;Commun;8;80;0;1;10;3;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+blindage_de_la_mega_forteresse_xj_5;Armures;Blindage de la Méga-Forteresse XJ-5;Plastron;Commun;8;80;2;0;19;0;357;89;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_goku_black;Bottes;Bottes de Goku Black;Bottes;Rare;8;80;0;0;2;27;536;134;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+radar_de_dragon_ball_noire;Accessoires;Radar de Dragon Ball Noire;Accessoire;Commun;8;80;1;3;7;4;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+lance_de_ki_de_zamasu;Armes;Lance de Ki de Zamasu;Arme;Rare;8;80;25;8;0;0;1072;268;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_toppo;Casques;Bandeau de Toppo;Casque;Rare;9;90;0;1;3;19;833;208;Craft ou drop d'élite;EsquiveFantome;QuandJeSuisVise;0.01767;0;0
+armure_du_general_rilldo;Armures;Armure du Général Rilldo;Plastron;Commun;9;90;2;0;8;27;370;93;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_dyspo;Bottes;Bottes de Dyspo;Bottes;Commun;9;90;0;0;2;24;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+cristal_de_magie_de_moro;Accessoires;Cristal de Magie de Moro;Accessoire;Rare;9;90;1;4;0;26;555;139;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+poing_de_jiren;Armes;Poing de Jiren;Arme;Commun;9;90;5;6;0;26;667;167;Craft, boutique ou drop d'élite;Execution;CibleSous20;0.159216;0;0
+bandeau_de_granolah;Casques;Bandeau de Granolah;Casque;Commun;10;100;0;13;3;4;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_de_toppo_dieu_de_la_destruction;Armures;Armure de Toppo (Dieu de la Destruction);Plastron;Rare;10;100;22;0;11;0;955;239;Craft ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_gas;Bottes;Bottes de Gas;Bottes;Commun;10;100;0;0;2;21;344;86;Craft, boutique ou drop d'élite;EsquiveFantome;QuandJeSuisVise;0.0152;0;0
+essence_de_super_dragon_ball;Accessoires;Essence de Super Dragon Ball;Accessoire;Commun;10;100;2;3;0;23;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+sphere_de_destruction_de_toppo;Armes;Sphère de Destruction de Toppo;Arme;Rare;10;100;23;8;0;0;1720;430;Craft ou drop d'élite;Execution;CibleSous20;0.214;0;0
+carapace_de_black_freezer;Armures;Carapace de Black Freezer;Plastron;Rare;7;70;1;0;16;0;1288;322;Craft ou drop d'élite;Epines;QuandJeSuisTouche;0.032627;0;0
+nuage_magique_kinto_un;Accessoires;Nuage Magique Kinto'un;Accessoire;Rare;4;40;0;1;0;9;653;163;Craft ou drop d'élite;EsquiveFantome;QuandJeSuisVise;0.01102;0;0
+plastron_eclair_de_kame_sennin;Armures;Plastron Éclair de Kame Sennin;Plastron;Rare;1;10;1;0;1;1;718;180;Craft ou drop d'élite;FrappeEclair;Critique;0.056832;0;0
+couronne_de_concentration_de_krilin;Casques;Couronne de concentration de Krilin;Casque;Rare;1;10;0;1;0;1;431;108;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.027528;0;0
+bottes_de_rage_de_yamcha;Bottes;Bottes de rage de Yamcha;Bottes;Rare;1;10;0;1;0;1;431;108;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.055056;0;0
+fiole_de_soin_de_tenshinhan;Accessoires;Fiole de soin de Tenshinhan;Accessoire;Rare;1;10;0;1;0;1;431;108;Craft ou drop d'élite;SoinsRenforces;Soin;0.185;0;0
+marteau_de_choc_de_chaozu;Armes;Marteau de choc de Chaozu;Arme;Rare;1;10;0;1;1;2;862;216;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.22422;0;0
+carapace_regenerante_de_nail;Armures;Carapace régénérante de Nail;Plastron;Rare;1;10;1;0;1;0;718;180;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.222;0;0
+bandeau_du_survivant_de_dodoria;Casques;Bandeau du survivant de Dodoria;Casque;Rare;1;10;1;0;0;1;431;108;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.051837;0;0
+tenue_legere_de_guldo;Armures;Tenue légère de Guldo;Plastron;Commun;1;10;0;0;1;3;192;48;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_recoome;Casques;Bandeau de combat de Recoome;Casque;Commun;1;10;1;0;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+diademe_de_ki_de_jeice;Casques;Diadème de Ki de Jeice;Casque;Commun;1;10;0;1;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_burter;Bottes;Bottes de Ki de Burter;Bottes;Commun;1;10;0;1;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_du_village_de_namek;Bottes;Bottes lourdes du Village de Namek;Bottes;Commun;1;10;0;0;1;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_de_moori;Bottes;Jambières de Moori;Bottes;Commun;1;10;1;0;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_de_force_de_cargot;Accessoires;Bracelet de force de Cargot;Accessoire;Commun;1;10;1;0;0;1;115;29;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_eclair_du_general_blue;Casques;Bandeau Éclair du Général Blue;Casque;Rare;2;20;1;0;1;2;531;133;Craft ou drop d'élite;FrappeEclair;Critique;0.067584;0;0
+sandales_de_meditation_du_sergent_metallic;Bottes;Sandales de méditation du Sergent Metallic;Bottes;Rare;2;20;0;1;1;3;531;133;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.032736;0;0
+pendentif_de_colere_de_king_cold;Accessoires;Pendentif de colère de King Cold;Accessoire;Rare;2;20;1;2;0;1;531;133;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.065472;0;0
+baton_de_soin_de_kiwi;Armes;Bâton de soin de Kiwi;Arme;Rare;2;20;1;4;2;0;1061;265;Craft ou drop d'élite;SoinsRenforces;Soin;0.22;0;0
+plastron_de_choc_de_cui;Armures;Plastron de choc de Cui;Plastron;Rare;2;20;0;0;3;3;884;221;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.26664;0;0
+turban_regenerant_de_c_19;Casques;Turban régénérant de C-19;Casque;Rare;2;20;1;0;1;1;531;133;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.264;0;0
+bottes_du_survivant_du_ruban_rouge;Bottes;Bottes du survivant du Ruban Rouge;Bottes;Rare;2;20;1;0;1;3;531;133;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.061644;0;0
+cuirasse_de_combat_de_bulma;Armures;Cuirasse de combat de Bulma;Plastron;Commun;2;20;3;0;2;0;236;59;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+diademe_de_ki_de_trunks_du_futur;Casques;Diadème de Ki de Trunks du Futur;Casque;Commun;2;20;0;3;0;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+visiere_d_eclaireur_du_seigneur_de_guerre;Casques;Visière d'éclaireur du Seigneur de guerre;Casque;Commun;2;20;0;0;1;4;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_hercule_city;Bottes;Bottes de Ki de Hercule City;Bottes;Commun;2;20;0;2;0;2;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_du_cirque_musuka;Bottes;Bottes lourdes du Cirque Musuka;Bottes;Commun;2;20;0;0;2;2;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_de_force_des_montagnes_du_nord;Accessoires;Bracelet de force des Montagnes du Nord;Accessoire;Commun;2;20;2;1;0;1;141;35;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_eclair_de_c_16;Bottes;Bottes Éclair de C-16;Bottes;Rare;3;30;1;0;1;5;599;150;Craft ou drop d'élite;FrappeEclair;Critique;0.078336;0;0
+chapelet_de_ki_de_cell;Accessoires;Chapelet de Ki de Cell;Accessoire;Rare;3;30;0;3;0;4;599;150;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.037944;0;0
+hache_de_rage_de_mr_popo;Armes;Hache de rage de Mr. Popo;Arme;Rare;3;30;4;6;0;0;1198;300;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.075888;0;0
+tunique_de_soin_de_kami_sama;Armures;Tunique de soin de Kami-sama;Plastron;Rare;3;30;1;3;4;0;999;250;Craft ou drop d'élite;SoinsRenforces;Soin;0.255;0;0
+heaume_de_choc_de_la_capsule_corp;Casques;Heaume de choc de la Capsule Corp;Casque;Rare;3;30;0;0;2;4;599;150;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.30906;0;0
+bottes_regenerantes_de_la_forteresse_de_vodka;Bottes;Bottes régénérantes de la Forteresse de Vodka;Bottes;Rare;3;30;1;0;2;3;599;150;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.306;0;0
+talisman_du_survivant_du_continent_sud;Accessoires;Talisman du survivant du Continent Sud;Accessoire;Rare;3;30;2;1;0;4;599;150;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.071451;0;0
+cuirasse_de_combat_des_triceratops;Armures;Cuirasse de combat des Tricératops;Plastron;Commun;3;30;5;0;3;0;266;67;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_du_cell_game;Casques;Bandeau de combat du Cell Game;Casque;Commun;3;30;3;0;1;1;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+diademe_de_ki_de_dende;Casques;Diadème de Ki de Dende;Casque;Commun;3;30;0;4;1;1;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_karin;Casques;Bandeau de combat de Karin;Casque;Commun;3;30;3;0;1;1;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_gohan;Bottes;Bottes de Ki de Gohan;Bottes;Commun;3;30;0;4;0;3;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_de_vegeta;Bottes;Bottes lourdes de Végéta;Bottes;Commun;3;30;0;0;3;3;160;40;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_eclair_de_yakon;Accessoires;Bracelet Éclair de Yakon;Accessoire;Rare;4;40;2;1;0;6;653;163;Craft ou drop d'élite;FrappeEclair;Critique;0.089088;0;0
+sceptre_de_concentration_de_yamu;Armes;Sceptre de concentration de Yamu;Arme;Rare;4;40;2;8;0;7;1306;327;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.043152;0;0
+armure_de_rage_de_pui_pui;Armures;Armure de rage de Pui Pui;Plastron;Rare;4;40;4;4;3;0;1089;272;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.086304;0;0
+couronne_de_soin_de_dabura;Casques;Couronne de soin de Dabura;Casque;Rare;4;40;0;3;3;1;653;163;Craft ou drop d'élite;SoinsRenforces;Soin;0.29;0;0
+bottes_de_choc_de_babidi;Bottes;Bottes de choc de Babidi;Bottes;Rare;4;40;0;0;2;7;653;163;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.35148;0;0
+oeuf_regenerant_de_kibito;Accessoires;Oeuf régénérant de Kibito;Accessoire;Rare;4;40;2;1;2;2;653;163;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.348;0;0
+lame_du_survivant_de_kaioshin;Armes;Lame du survivant de Kaioshin;Arme;Rare;4;40;6;3;0;7;1306;327;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.081258;0;0
+bandeau_de_combat_de_gotenks;Casques;Bandeau de combat de Gotenks;Casque;Commun;4;40;4;1;1;1;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+casque_renforce_de_majin_vegeta;Casques;Casque renforcé de Majin Vegeta;Casque;Commun;4;40;0;1;5;1;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_gingertown;Casques;Bandeau de combat de Gingertown;Casque;Commun;4;40;4;1;1;1;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_du_vaisseau_de_babidi;Bottes;Jambières du Vaisseau de Babidi;Bottes;Commun;4;40;4;0;1;3;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_du_grand_saiyaman;Bottes;Bottes de Ki du Grand Saiyaman;Bottes;Commun;4;40;0;5;1;3;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_de_videl;Bottes;Jambières de Videl;Bottes;Commun;4;40;4;0;1;3;174;44;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+poing_eclair_de_kid_buu;Armes;Poing Éclair de Kid Buu;Arme;Rare;5;50;7;4;0;9;1397;349;Craft ou drop d'élite;FrappeEclair;Critique;0.09984;0;0
+robe_de_meditation_d_oob;Armures;Robe de méditation d'Oob;Plastron;Rare;5;50;1;5;4;7;1164;291;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.04836;0;0
+masque_de_rage_de_baby;Casques;Masque de rage de Baby;Casque;Rare;5;50;2;4;1;2;698;175;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.09672;0;0
+bottes_de_soin_des_tuffle;Bottes;Bottes de soin des Tuffle;Bottes;Rare;5;50;0;3;3;4;698;175;Craft ou drop d'élite;SoinsRenforces;Soin;0.325;0;0
+gong_de_choc_de_pan;Accessoires;Gong de choc de Pan;Accessoire;Rare;5;50;1;1;2;7;698;175;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.3939;0;0
+griffe_regenerante_de_giru;Armes;Griffe régénérante de Giru;Arme;Rare;5;50;7;4;4;0;1397;349;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.39;0;0
+cape_du_survivant_de_don_kee;Armures;Cape du survivant de Don Kee;Plastron;Rare;5;50;5;0;4;7;1164;291;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.091065;0;0
+bandeau_de_combat_de_ledgic;Casques;Bandeau de combat de Ledgic;Casque;Commun;5;50;5;1;1;2;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+diademe_de_ki_de_super_c_17;Casques;Diadème de Ki de Super C-17;Casque;Commun;5;50;0;7;1;2;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_la_lune;Casques;Bandeau de combat de la Lune;Casque;Commun;5;50;5;1;1;2;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_des_hauts_plateaux_enneiges;Bottes;Jambières des Hauts plateaux enneigés;Bottes;Commun;5;50;5;0;1;4;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_la_foret_du_sud_ouest;Bottes;Bottes de Ki de la Forêt du Sud-Ouest;Bottes;Commun;5;50;0;6;1;4;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_du_lapin_carotte;Bottes;Jambières du Lapin-Carotte;Bottes;Commun;5;50;5;0;1;4;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_de_force_de_l_oozaru_dore;Accessoires;Bracelet de force de l'Oozaru doré;Accessoire;Commun;5;50;5;2;0;2;186;47;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+plastron_eclair_de_san_shenron;Armures;Plastron Éclair de San Shenron;Plastron;Rare;6;60;5;0;5;9;1230;308;Craft ou drop d'élite;FrappeEclair;Critique;0.110592;0;0
+couronne_de_concentration_de_suu_shenron;Casques;Couronne de concentration de Suu Shenron;Casque;Rare;6;60;0;4;2;7;738;185;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.053568;0;0
+bottes_de_rage_d_omega_shenron;Bottes;Bottes de rage d'Omega Shenron;Bottes;Rare;6;60;3;3;1;5;738;185;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.107136;0;0
+fiole_de_soin_de_haze_shenron;Accessoires;Fiole de soin de Haze Shenron;Accessoire;Rare;6;60;1;5;2;3;738;185;Craft ou drop d'élite;SoinsRenforces;Soin;0.36;0;0
+marteau_de_choc_de_nova_shenron;Armes;Marteau de choc de Nova Shenron;Arme;Rare;6;60;4;5;5;10;1475;369;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.43632;0;0
+carapace_regenerante_de_rage_shenron;Armures;Carapace régénérante de Rage Shenron;Plastron;Rare;6;60;6;0;9;0;1230;308;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.432;0;0
+bandeau_du_survivant_de_janemba;Casques;Bandeau du survivant de Janemba;Casque;Rare;6;60;2;1;2;7;738;185;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.100872;0;0
+bandeau_de_combat_de_hildegarn;Casques;Bandeau de combat de Hildegarn;Casque;Commun;6;60;6;1;2;2;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+casque_renforce_de_pikkon;Casques;Casque renforcé de Pikkon;Casque;Commun;6;60;0;1;8;2;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_des_iles_tropicales;Bottes;Jambières des Îles tropicales;Bottes;Commun;6;60;6;0;1;5;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_du_desert_diablo;Bottes;Bottes de Ki du Désert Diablo;Bottes;Commun;6;60;0;7;1;5;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_du_repaire_des_voleurs;Bottes;Jambières du Repaire des voleurs;Bottes;Commun;6;60;6;0;1;5;197;49;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_eclair_de_beerus;Casques;Bandeau Éclair de Beerus;Casque;Rare;7;70;3;1;2;9;773;193;Craft ou drop d'élite;FrappeEclair;Critique;0.121344;0;0
+sandales_de_meditation_de_whis;Bottes;Sandales de méditation de Whis;Bottes;Rare;7;70;0;4;1;12;773;193;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.058776;0;0
+pendentif_de_colere_de_champa;Accessoires;Pendentif de colère de Champa;Accessoire;Rare;7;70;4;6;0;3;773;193;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.117552;0;0
+baton_de_soin_de_vados;Armes;Bâton de soin de Vados;Arme;Rare;7;70;4;13;6;0;1545;386;Craft ou drop d'élite;SoinsRenforces;Soin;0.395;0;0
+plastron_de_choc_de_cabba;Armures;Plastron de choc de Cabba;Plastron;Rare;7;70;1;0;11;10;1288;322;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.47874;0;0
+turban_regenerant_de_frost;Casques;Turban régénérant de Frost;Casque;Rare;7;70;3;1;5;3;773;193;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.474;0;0
+bottes_du_survivant_de_botamo;Bottes;Bottes du survivant de Botamo;Bottes;Rare;7;70;3;0;1;12;773;193;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.110679;0;0
+gantelet_de_combat_de_magetta;Armes;Gantelet de combat de Magetta;Arme;Commun;7;70;17;6;0;0;412;103;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_golden_freezer;Casques;Bandeau de combat de Golden Freezer;Casque;Commun;7;70;6;1;2;3;206;52;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_de_black_freezer;Bottes;Jambières de Black Freezer;Bottes;Commun;7;70;7;0;1;6;206;52;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_du_chateau_de_pilaf;Bottes;Bottes lourdes du Château de Pilaf;Bottes;Commun;7;70;0;0;8;6;206;52;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+talisman_de_vie_de_la_pyramide_kyodai;Accessoires;Talisman de vie de la Pyramide Kyodai;Accessoire;Commun;7;70;1;2;7;3;206;52;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_eclair_de_zamasu;Bottes;Bottes Éclair de Zamasu;Bottes;Rare;8;80;4;0;1;13;804;201;Craft ou drop d'élite;FrappeEclair;Critique;0.132096;0;0
+chapelet_de_ki_de_goku_black;Accessoires;Chapelet de Ki de Goku Black;Accessoire;Rare;8;80;1;7;0;10;804;201;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.063984;0;0
+hache_de_rage_de_gowasu;Armes;Hache de rage de Gowasu;Arme;Rare;8;80;12;15;0;0;1608;402;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.127968;0;0
+tunique_de_soin_de_mai;Armures;Tunique de soin de Mai;Plastron;Rare;8;80;2;7;12;0;1340;335;Craft ou drop d'élite;SoinsRenforces;Soin;0.43;0;0
+heaume_de_choc_de_l_enfer;Casques;Heaume de choc de l'Enfer;Casque;Rare;8;80;0;1;6;10;804;201;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.52116;0;0
+bottes_regenerantes_de_la_mega_forteresse_xj_5;Bottes;Bottes régénérantes de la Méga-Forteresse XJ-5;Bottes;Rare;8;80;4;0;5;6;804;201;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.516;0;0
+talisman_du_survivant_des_etendues_sauvages;Accessoires;Talisman du survivant des Étendues sauvages;Accessoire;Rare;8;80;4;2;0;11;804;201;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.120486;0;0
+gantelet_de_combat_des_terres_steriles;Armes;Gantelet de combat des Terres stériles;Arme;Commun;8;80;20;6;0;0;429;107;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+cuirasse_de_combat_du_futur_detruit;Armures;Cuirasse de combat du Futur détruit;Plastron;Commun;8;80;14;0;7;0;357;89;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_l_anneau_du_temps;Casques;Bandeau de combat de l'Anneau du Temps;Casque;Commun;8;80;8;1;2;3;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+visiere_d_eclaireur_de_fu;Casques;Visière d'éclaireur de Fu;Casque;Commun;8;80;0;1;2;18;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_des_kaioshin_du_futur;Casques;Bandeau de combat des Kaioshin du Futur;Casque;Commun;8;80;8;1;2;3;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_la_resistance;Bottes;Bottes de Ki de la Résistance;Bottes;Commun;8;80;0;10;1;7;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_du_mafuba;Bottes;Bottes lourdes du Mafuba;Bottes;Commun;8;80;0;0;9;7;214;54;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_eclair_de_jiren;Accessoires;Bracelet Éclair de Jiren;Accessoire;Rare;9;90;5;3;0;12;833;208;Craft ou drop d'élite;FrappeEclair;Critique;0.142848;0;0
+sceptre_de_concentration_de_toppo;Armes;Sceptre de concentration de Toppo;Arme;Rare;9;90;5;17;0;16;1666;417;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.069192;0;0
+armure_de_rage_de_kahseral;Armures;Armure de rage de Kahseral;Plastron;Rare;9;90;8;9;7;0;1389;347;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.138384;0;0
+couronne_de_soin_de_ribrianne;Casques;Couronne de soin de Ribrianne;Casque;Rare;9;90;0;6;7;3;833;208;Craft ou drop d'élite;SoinsRenforces;Soin;0.465;0;0
+bottes_de_choc_de_basil;Bottes;Bottes de choc de Basil;Bottes;Rare;9;90;0;0;5;15;833;208;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.56358;0;0
+oeuf_regenerant_de_lavender;Accessoires;Oeuf régénérant de Lavender;Accessoire;Rare;9;90;5;3;4;4;833;208;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.558;0;0
+lame_du_survivant_de_bergamo;Armes;Lame du survivant de Bergamo;Arme;Rare;9;90;13;7;0;15;1666;417;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.130293;0;0
+gantelet_de_combat_de_l_univers_3;Armes;Gantelet de combat de l'Univers 3;Arme;Commun;9;90;23;7;0;0;444;111;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+masse_de_moro;Armes;Masse de Moro;Arme;Commun;9;90;6;7;17;0;444;111;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+cuirasse_de_combat_de_seven_three;Armures;Cuirasse de combat de Seven-Three;Plastron;Commun;9;90;16;0;7;0;370;93;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_du_dr_myuu;Casques;Bandeau de combat du Dr Myuu;Casque;Commun;9;90;8;2;3;3;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+casque_renforce_de_la_planete_m_2;Casques;Casque renforcé de la Planète M-2;Casque;Commun;9;90;0;2;11;3;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_la_planete_luud;Casques;Bandeau de combat de la Planète Luud;Casque;Commun;9;90;8;2;3;3;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_l_interieur_de_buu;Bottes;Bottes de Ki de l'Intérieur de Buu;Bottes;Commun;9;90;0;11;1;8;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_de_jiren;Bottes;Bottes lourdes de Jiren;Bottes;Commun;9;90;0;0;10;8;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_de_toppo;Bottes;Jambières de Toppo;Bottes;Commun;9;90;8;0;2;8;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_de_force_de_kahseral;Accessoires;Bracelet de force de Kahseral;Accessoire;Commun;9;90;10;3;0;4;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+talisman_de_vie_de_ribrianne;Accessoires;Talisman de vie de Ribrianne;Accessoire;Commun;9;90;1;3;9;4;222;56;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+poing_eclair_de_granolah;Armes;Poing Éclair de Granolah;Arme;Rare;10;100;15;7;0;17;1720;430;Craft ou drop d'élite;FrappeEclair;Critique;0.1536;0;0
+robe_de_meditation_de_gas;Armures;Robe de méditation de Gas;Plastron;Rare;10;100;2;9;8;14;1433;358;Craft ou drop d'élite;ConcentrationDeKi;CompetenceLancee;0.0744;0;0
+masque_de_rage_d_elec;Casques;Masque de rage d'Elec;Casque;Rare;10;100;4;7;3;4;860;215;Craft ou drop d'élite;RageContenue;JaugeDeColere;0.1488;0;0
+bottes_de_soin_des_heeters;Bottes;Bottes de soin des Heeters;Bottes;Rare;10;100;0;6;6;8;860;215;Craft ou drop d'élite;SoinsRenforces;Soin;0.5;0;0
+gong_de_choc_de_cell_max;Accessoires;Gong de choc de Cell Max;Accessoire;Rare;10;100;1;3;5;13;860;215;Craft ou drop d'élite;OndeDeChoc;Etourdissement;0.606;0;0
+griffe_regenerante_du_dr_hedo;Armes;Griffe régénérante du Dr Hedo;Arme;Rare;10;100;15;7;9;0;1720;430;Craft ou drop d'élite;PeauDeNamek;VolDeVie;0.6;0;0
+cape_du_survivant_de_gamma_1;Armures;Cape du survivant de Gamma 1;Plastron;Rare;10;100;9;0;8;14;1433;358;Craft ou drop d'élite;InstinctDuSurvivant;PvSous40;0.1401;0;0
+canon_a_ki_de_gamma_2;Armes;Canon à Ki de Gamma 2;Arme;Commun;10;100;6;32;0;0;459;115;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+masse_du_grand_kaio;Armes;Masse du Grand Kaio;Arme;Commun;10;100;6;8;19;0;459;115;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+dague_du_grand_pretre;Armes;Dague du Grand Prêtre;Arme;Commun;10;100;6;8;0;37;459;115;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+robe_de_ki_de_zeno;Armures;Robe de Ki de Zeno;Plastron;Commun;10;100;2;20;8;0;382;96;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+armure_lourde_du_tournoi_du_pouvoir;Armures;Armure lourde du Tournoi du Pouvoir;Plastron;Commun;10;100;2;0;24;0;382;96;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+tenue_legere_de_super_shenron;Armures;Tenue légère de Super Shenron;Plastron;Commun;10;100;2;0;8;31;382;96;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_de_la_planete_de_beerus;Casques;Bandeau de combat de la Planète de Beerus;Casque;Commun;10;100;9;2;3;4;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+casque_renforce_de_granolah;Casques;Casque renforcé de Granolah;Casque;Commun;10;100;0;2;12;4;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+visiere_d_eclaireur_de_gas;Casques;Visière d'éclaireur de Gas;Casque;Commun;10;100;0;2;3;22;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bandeau_de_combat_d_elec;Casques;Bandeau de combat d'Elec;Casque;Commun;10;100;9;2;3;4;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_des_heeters;Bottes;Jambières des Heeters;Bottes;Commun;10;100;9;0;2;9;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_de_ki_de_cell_max;Bottes;Bottes de Ki de Cell Max;Bottes;Commun;10;100;0;12;2;8;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bottes_lourdes_du_dr_hedo;Bottes;Bottes lourdes du Dr Hedo;Bottes;Commun;10;100;0;0;11;9;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+jambieres_de_gamma_1;Bottes;Jambières de Gamma 1;Bottes;Commun;10;100;9;0;2;9;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_de_force_de_gamma_2;Accessoires;Bracelet de force de Gamma 2;Accessoire;Commun;10;100;11;3;0;5;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+amulette_de_ki_du_grand_kaio;Accessoires;Amulette de Ki du Grand Kaio;Accessoire;Commun;10;100;1;15;0;5;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+talisman_de_vie_du_grand_pretre;Accessoires;Talisman de vie du Grand Prêtre;Accessoire;Commun;10;100;1;3;10;5;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
+bracelet_de_force_de_zeno;Accessoires;Bracelet de force de Zeno;Accessoire;Commun;10;100;11;3;0;5;229;57;Craft, boutique ou drop d'élite;Aucun;Aucun;0;0;0
 potalas;Accessoires;Potalas;Accessoire;Rare;3;29;1;1;0;2;0;0;Quête (ni boutique, ni craft, ni drop);Aucun;Aucun;0;0;0

@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 4055363498532727486}
   - component: {fileID: 7637313154089035341}
   - component: {fileID: 8609282489499066756}
+  - component: {fileID: 4646811826085329711}
   m_Layer: 0
   m_Name: SandWorm
   m_TagString: Untagged
@@ -372,8 +373,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 3
-  maxValue: 5
+  minValue: 23
+  maxValue: 38
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2
@@ -391,8 +392,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 6
-  maxValue: 10
+  minValue: 46
+  maxValue: 77
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2
@@ -410,8 +411,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 9
-  maxValue: 15
+  minValue: 69
+  maxValue: 115
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2
@@ -445,3 +446,23 @@ MonoBehaviour:
   segmentExplosion: {fileID: 6553891237902598573, guid: 6c0b987ba7bacdd449ddd224b86e0752, type: 3}
   explosionInterval: 0.08
   segmentHideDelay: 0.083
+--- !u!114 &4646811826085329711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c4026038cf46a45a15b7c0efb2ef69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemDrop
+  table: {fileID: 11400000, guid: 044256916e5ed06468f031d78784401c, type: 2}
+  lootPrefab: {fileID: 7307633913896882655, guid: acdb8251217393f41a10a3bd6423b155, type: 3}
+  tier: 9
+  isTest: 0
+  dropOnOwnCell: 1
+  solidObjectsLayer:
+    serializedVersion: 2
+    m_Bits: 64

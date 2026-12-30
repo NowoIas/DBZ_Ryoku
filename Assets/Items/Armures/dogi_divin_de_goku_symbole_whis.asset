@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 7286
-  sellPrice: 2550
+  buyPrice: 2962
+  sellPrice: 741
   source: Jiren
   description: 

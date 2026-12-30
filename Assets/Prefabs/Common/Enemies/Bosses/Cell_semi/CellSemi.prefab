@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 4984364065530537160}
   - component: {fileID: 5596471639477692858}
+  - component: {fileID: 7982454901489544790}
   m_Layer: 0
   m_Name: CellSemi
   m_TagString: Untagged
@@ -233,6 +234,8 @@ MonoBehaviour:
   combatStyle: 0
   preferredRange: {x: 3, y: 5}
   maxFiringSpotsTried: 3
+  noMelee: 0
+  strikesBeforeRetreat: 0
   moveSpeed: 3
   detectionRange: 10
   giveUpRange: 12
@@ -439,3 +442,16 @@ MonoBehaviour:
   - {fileID: 700264293003766090, guid: b6057f662bbb96640a0460a333bb14e0, type: 3}
   - {fileID: 6555467952408239615, guid: 196ff475045552849a084a57bee016e0, type: 3}
   trailFeetPixels: 12
+--- !u!114 &7982454901489544790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b367b47c41ca746b7360aa9e98dd9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
+  zenis: 830

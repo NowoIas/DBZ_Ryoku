@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 515
-  sellPrice: 180
+  buyPrice: 283
+  sellPrice: 71
   source: "Craft, boutique ou drop d'\xE9lite"
   description: 

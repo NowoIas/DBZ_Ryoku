@@ -370,8 +370,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 6
-  maxValue: 10
+  minValue: 19
+  maxValue: 32
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2
@@ -391,3 +391,9 @@ MonoBehaviour:
   healthThreshold: 0.5
   damageTaken: 0.5
   shieldController: {fileID: 22100000, guid: 63055b24093921447bde64a4bf0c299c, type: 2}
+  speedMultiplier: 1
+  transformUp: []
+  transformDown: []
+  transformLeft: []
+  transformRight: []
+  transformFramesPerSecond: 6

@@ -97,6 +97,8 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 3868072733155044678}
   - component: {fileID: 2248331604511579654}
+  - component: {fileID: 4862745293962965998}
+  - component: {fileID: 8501772591962695210}
   m_Layer: 0
   m_Name: KidBuu
   m_TagString: Untagged
@@ -233,6 +235,8 @@ MonoBehaviour:
   combatStyle: 0
   preferredRange: {x: 3, y: 5}
   maxFiringSpotsTried: 3
+  noMelee: 0
+  strikesBeforeRetreat: 0
   moveSpeed: 4.5
   detectionRange: 10
   giveUpRange: 12
@@ -390,7 +394,6 @@ MonoBehaviour:
   pieceEveryRatio: 0.1
   maxPieces: 8
   landRange: {x: 1, y: 3}
-  bigPieceChance: 0.5
   absorbHealRatio: 0.05
   deathFrames:
   - {fileID: 1467421809554569833, guid: ce1a1a9538378ac48b82e78fde738151, type: 3}
@@ -400,6 +403,13 @@ MonoBehaviour:
   - {fileID: 5029748418608649423, guid: ce1a1a9538378ac48b82e78fde738151, type: 3}
   deathFramesPerSecond: 6
   lastFrameHold: 0.15
+  reformFrames:
+  - {fileID: 4897275649847585600, guid: 57a11f4d08a75af4e966848f5df4bfbd, type: 3}
+  - {fileID: -1179269606487826725, guid: 57a11f4d08a75af4e966848f5df4bfbd, type: 3}
+  - {fileID: 9045125502468467928, guid: 57a11f4d08a75af4e966848f5df4bfbd, type: 3}
+  - {fileID: 1323807009757838254, guid: 57a11f4d08a75af4e966848f5df4bfbd, type: 3}
+  - {fileID: -6566210350707465330, guid: 57a11f4d08a75af4e966848f5df4bfbd, type: 3}
+  - {fileID: -340663997428386421, guid: 57a11f4d08a75af4e966848f5df4bfbd, type: 3}
   reformFramesPerSecond: 8
   revivePerPieceRatio: 0.1
   reviveMaxRatio: 0.5
@@ -408,67 +418,35 @@ MonoBehaviour:
   solidObjectsLayer:
     serializedVersion: 2
     m_Bits: 64
-  puddleFrames:
-  - {fileID: 1513611250, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 149877376, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -518269934, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -475397534, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1632437627, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 9535674, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -969490137, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1814245839, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -204046579, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -376860086, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1290055588, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1888408310, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -470184924, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 281707946, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -2054089483, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -677950480, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 2021263665, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -651579000, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -2085128350, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1683284523, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1231398403, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 62517444, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -622122575, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -451252581, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  puddleDryFrames:
-  - {fileID: -2000646312, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1070886542, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 150219958, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -942776566, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -65812973, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1210818254, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -981547227, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1167749476, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 840957553, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -189137418, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 639589824, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1279192372, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1932591195, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1545850289, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 728760173, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1884958993, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1791098367, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 2123210671, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1061117411, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1503544196, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -106298745, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -5305001, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -276057610, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1504861986, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 454665716, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1617227004, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 2109413796, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 10201818, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 453438281, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: 1931241751, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  splashFrames:
-  - {fileID: -615093975, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1647466913, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  - {fileID: -1580707607, guid: 1f7954c321d7ad74784c9f5c9ba45149, type: 3}
-  puddleFramesPerSecond: 6
-  dryFramesPerSecond: 10
-  splashFramesPerSecond: 15
-  puddleSortingOrder: 6
+--- !u!114 &4862745293962965998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b367b47c41ca746b7360aa9e98dd9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
+  zenis: 975
+--- !u!114 &8501772591962695210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ca308ae39a2cb642901ddea9615b17b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossLoot
+  table: {fileID: 11400000, guid: 044256916e5ed06468f031d78784401c, type: 2}
+  lootPrefab: {fileID: 7307633913896882655, guid: acdb8251217393f41a10a3bd6423b155, type: 3}
+  item: {fileID: 11400000, guid: 76e53a33ceb1c144bbdab6bac6f9973e, type: 2}
+  chance: 0.1
+  solidObjectsLayer:
+    serializedVersion: 2
+    m_Bits: 64

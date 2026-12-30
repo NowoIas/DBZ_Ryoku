@@ -369,8 +369,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 4
-  maxValue: 7
+  minValue: 24
+  maxValue: 39
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2

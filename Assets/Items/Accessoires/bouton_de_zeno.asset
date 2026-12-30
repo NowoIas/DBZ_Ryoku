@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 4608
-  sellPrice: 1613
+  buyPrice: 1834
+  sellPrice: 459
   source: Cell Max
   description: 

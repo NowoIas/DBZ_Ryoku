@@ -17,18 +17,18 @@ MonoBehaviour:
   equippable: 1
   kind: 2
   icon: {fileID: 21300000, guid: 0a5036b389d8c4340b99680456c039c1, type: 3}
-  requiredLevel: 40
-  tier: 4
-  force: 4
+  requiredLevel: 60
+  tier: 6
+  force: 6
   ki: 0
   endurance: 1
-  speed: 3
+  speed: 5
   effect: 0
   trigger: 0
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 364
-  sellPrice: 127
+  buyPrice: 197
+  sellPrice: 49
   source: "Craft, boutique ou drop d'\xE9lite"
   description: 

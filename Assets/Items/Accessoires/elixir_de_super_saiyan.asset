@@ -17,10 +17,10 @@ MonoBehaviour:
   equippable: 1
   kind: 4
   icon: {fileID: 21300000, guid: be92886e3b5c22349bafb9b476e6dcab, type: 3}
-  requiredLevel: 90
-  tier: 9
-  force: 14
-  ki: 4
+  requiredLevel: 100
+  tier: 10
+  force: 16
+  ki: 5
   endurance: 0
   speed: 7
   effect: 0
@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 4372
-  sellPrice: 1530
+  buyPrice: 1834
+  sellPrice: 459
   source: Cell Max
   description: 

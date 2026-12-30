@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 8521145088483495645}
   - component: {fileID: 130394037643723674}
+  - component: {fileID: 4261185089168476240}
   m_Layer: 0
   m_Name: Shogun
   m_TagString: Untagged
@@ -370,8 +371,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 8
-  maxValue: 12
+  minValue: 63
+  maxValue: 105
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2
@@ -398,3 +399,23 @@ MonoBehaviour:
   - {fileID: 676620639, guid: 1143a574d3c24fc45bd7f6d081d5a4cd, type: 3}
   - {fileID: 207628034, guid: 1143a574d3c24fc45bd7f6d081d5a4cd, type: 3}
   - {fileID: -570481787, guid: 1143a574d3c24fc45bd7f6d081d5a4cd, type: 3}
+--- !u!114 &4261185089168476240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c4026038cf46a45a15b7c0efb2ef69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemDrop
+  table: {fileID: 11400000, guid: 044256916e5ed06468f031d78784401c, type: 2}
+  lootPrefab: {fileID: 7307633913896882655, guid: acdb8251217393f41a10a3bd6423b155, type: 3}
+  tier: 7
+  isTest: 0
+  dropOnOwnCell: 1
+  solidObjectsLayer:
+    serializedVersion: 2
+    m_Bits: 64

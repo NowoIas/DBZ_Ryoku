@@ -232,6 +232,8 @@ MonoBehaviour:
   combatStyle: 0
   preferredRange: {x: 3, y: 5}
   maxFiringSpotsTried: 3
+  noMelee: 0
+  strikesBeforeRetreat: 0
   moveSpeed: 3
   detectionRange: 6
   giveUpRange: 10
@@ -367,8 +369,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ZeniDrop
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
-  minValue: 2
-  maxValue: 4
+  minValue: 17
+  maxValue: 28
   dropOnOwnCell: 1
   solidObjectsLayer:
     serializedVersion: 2

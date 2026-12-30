@@ -28,7 +28,7 @@ MonoBehaviour:
   effectValue: 0
   effectTickDamage: 0
   effectDuration: 0
-  buyPrice: 7680
-  sellPrice: 2688
+  buyPrice: 3057
+  sellPrice: 764
   source: Granolah
   description: 
