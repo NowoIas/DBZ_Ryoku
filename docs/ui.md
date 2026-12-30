@@ -322,7 +322,7 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 - Images : `menu_case_selection.png` (36×36, case or, intérieur transparent), `menu_scroll_poignee.png` (5×60, orange, 3 stries), `menu_marque_equipe.png` (5×7).
 - Police 3×5 : `Sprites/UI/ui_police_3x5.png` (45 caractères A-Z 0-9 + - . , : ' % ! /, cases 4×6 blanches + ombre (56,40,28), teintées par la couleur du texte, `ui_police_3x5_<car.>`) + `Sprites/UI/PixelFont3x5.asset` (`PixelFont`, *Create > DBZ > Pixel Font* ; minuscules / accents ramenés aux majuscules simples). Police font1 : voir Polices dans `docs/ui.md`.
 - `Scripts/UI/PixelText.cs` : texte en `PixelFont`, alignement gauche / centre / droite, retour à la ligne par mots ; `SetWrap`, `Configure` (texte créé par code).
-- **`Scripts/Items/ItemData.cs`** (*Create > DBZ > Item*) : `displayName`, `rarity` (Commun / Peu commun / Rare / Épique / Légendaire, une couleur chacune), `kind`, `equippable`, `icon`, `force` / `ki` / `endurance` / `speed` (+ `Bonus(stat)`), `description`.
+- **`Scripts/Items/ItemData.cs`** (*Create > DBZ > Item*) : `displayName`, `rarity` (Commun / Rare / Légendaire, une couleur chacune), `kind`, `equippable`, `icon`, `force` / `ki` / `endurance` / `speed` (+ `Bonus(stat)`), `description`.
 - **`Scripts/Items/Inventory.cs`** (statique) : liste gardée entre scènes et à la mort, vidée au Play ; `EnsureStarted`, `Add`, `Remove` (retire aussi de l'équipement et de la barre de raccourcis), `Changed`.
 - **`InventoryPanel.cs`** (sur `InventoryContent`) + `InventorySlot.cs` :
   - icônes dans les cases ; clic gauche = sélection (cadre `menu_case_selection`), case vide = carte vidée ; 1er objet sélectionné à l'ouverture ;
@@ -333,19 +333,23 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 
 | Ligne | Contenu | y |
 |---|---|---|
-| Nom | 2 lignes, largeur 66 (place libre y 31-49) | 32 |
+| Nom | 2 lignes visibles, largeur 72, défile s'il est plus long | 32 |
 | Icône | ×2 dans le cadre (212,50) | — |
 | `EquippedText` | « EQUIPE » or si porté | 108 |
 | `TypeText` | type, gris | 121 |
 | Rareté | à sa couleur | 130 |
 | Stats | FORCE / KI / ENDURANCE / VITESSE +n (libellé or, valeur verte) | 143-170 |
-| Description | 5 lignes visibles, qui défile | 183 |
+| NIVEAU | niveau requis (libellé or, valeur blanche), objets équipables, ne bloque pas | 183 |
+| Description | 4 lignes visibles, qui défile | 192 |
 
-- Police du nom : font1 (`PixelFont1`), `NameText` à x 213, y 32, zone 66×17, sur 2 lignes (vérifié dans `HUD.prefab` le 23/12/2026). ✅
-- **Description qui défile** : objet `DescriptionView` (x 213, y 183, 63×45 = 5 lignes de 9 px, `RectMask2D`, image transparente qui reçoit la molette) contenant `DescriptionText` (font1, 63×8 à (0,0)) + `Scripts/UI/DescriptionScroll.cs` : molette = une ligne ; piste 3 px à x 278 + poignée orange glissable (`InventoryScrollThumb`), affichées seulement si le texte dépasse ; retour en haut à chaque nouvel objet ; utilise `PixelText.Text` / `LineCount` / `LineHeight`.
-- **Fiche `ItemData`** (29/12/2026) 🧪 : 3 raretés (Commun 0, Rare 2, Légendaire 4 = valeurs enregistrées ; gris, bleu, orange), types Casque / Plastron / Bottes / Arme / Accessoire, niveau requis (affichage prévu, ne bloque pas), palier, effet + déclencheur + valeurs (pas encore joués), prix d'achat / revente, source.
-- **Images des 323 objets** : `Sprites/Items/<Casques|Armures|Bottes|Accessoires|Armes>/<nom_de_l_objet>.png`, fonds de rareté dans `Sprites/Items/Fonds/` (pas encore affichés) ; script `.claude/sauvegardes/2026-12-29_import_objets/copier_images.py`.
-- 1er objet : `Assets/Items/BouclesPotara.asset` (image `Sprites/Items/potara.png`, fond violet (89,5,167) rendu transparent ; RARE, Accessoire, équipable, **+10 dans les 4 stats** ; valeurs d'essai).
+- **Nom qui défile** (29/12/2026) ✅ : `NameView` (x 210, y 32, 72×17, `RectMask2D`) contenant `NameText` (font1) + `Scripts/UI/NameScroll.cs` : arrêt `pause` 1,5 s, montée d'une ligne en `lineDuration` 0,55 s, retour au début ; nouvel objet ou menu rouvert = début ; 185 noms sur 323 concernés.
+- **Mot trop large** : `PixelText.WrapToWidth` le coupe, de préférence après - / ou ' (6 noms d'objets ; sert aussi aux textes des quêtes).
+- **Description qui défile** : objet `DescriptionView` (x 213, y 192, 63×36 = 4 lignes de 9 px, `RectMask2D`, image transparente qui reçoit la molette) contenant `DescriptionText` (font1, 63×8 à (0,0)) + `Scripts/UI/DescriptionScroll.cs` : molette = une ligne ; piste 3 px à x 278 + poignée orange glissable (`InventoryScrollThumb`), affichées seulement si le texte dépasse ; retour en haut à chaque nouvel objet ; utilise `PixelText.Text` / `LineCount` / `LineHeight`.
+- **Fiche `ItemData`** (29/12/2026) 🧪 : 3 raretés (Commun 0, Rare 2, Légendaire 4 = valeurs enregistrées ; gris, bleu, orange), types Casque / Plastron / Bottes / Arme / Accessoire, niveau requis (affiché sur la carte, ne bloque pas), palier, effet + déclencheur + valeurs (pas encore joués), prix d'achat / revente, source.
+- **Images des 323 objets** : `Sprites/Items/<Casques|Armures|Bottes|Accessoires|Armes>/<nom_de_l_objet>.png`, fonds de rareté dans `Sprites/Items/Fonds/` ; script `.claude/sauvegardes/2026-12-29_import_objets/copier_images.py`.
+- **Fonds de rareté** (29/12/2026) ✅ : `Scripts/Items/RarityBackgrounds.cs`, fiche unique `Assets/Data/RarityBackgrounds.asset` (3 images), branchée sur `InventoryPanel` et `EquipmentPanel` (prefab `HUD`) ; fond 32×32 derrière l'icône dans les cases de l'inventaire et d'équipement, ×2 sur la carte ; case vide = pas de fond.
+- **Cadre doré des cases d'équipement** (29/12/2026) ✅ : `menu_equipement_cadre.png` (cadre copié de `menu_personnage.png`, intérieur transparent) redessiné devant l'objet porté (`frameSprite`) ; fond coupé à l'intérieur du cadre (`backgroundArea` (3,2) 27×26) ; si le cadre de `menu_personnage.png` change, refaire cette image.
+- Objet de départ : `Assets/Items/Accessoires/potalas.asset` (« Potalas » du classeur, +1 Force / +1 Ki / +2 Vitesse), réglé dans `startingItems` ; l'ancienne fiche d'essai `BouclesPotara` (+10 partout) est supprimée (29/12/2026).
 - Le compteur de zénis du HUD n'existe plus : les zénis s'affichent ici.
 
 ### Équipement

@@ -12,12 +12,15 @@ namespace DBZ.EditorTools
     // (exporté du classeur d'équilibrage par docs/local/equilibrage/exporter_objets.py).
     // Une fiche existante est modifiée sur place : elle garde son identité, donc les inventaires et prefabs qui l'utilisent.
     // La description n'est jamais touchée (écrite à la main) ; une fiche absente du fichier est signalée, jamais supprimée.
+    // Refait aussi la liste d'objets de la table de butin (Assets/Data/LootTable.asset).
     // Éditeur seulement (dossier Editor).
     public static class ItemImporter
     {
         private const string CsvPath = "Assets/Data/objets.csv";
         private const string ItemsFolder = "Assets/Items";
         private const string SpritesFolder = "Assets/Sprites/Items";
+        private const string LootTablePath = "Assets/Data/LootTable.asset";
+        private const string EliteSource = "drop d'élite";
         private const string Header = "cle;dossier;nom;type;rarete;palier;niveau;force;ki;endurance;vitesse;achat;revente;source;effet;declencheur;valeur;degats_tick;duree";
 
         [MenuItem("DBZ/Importer les objets")]
@@ -103,9 +106,56 @@ namespace DBZ.EditorTools
                 if (!paths.Contains(path)) orphans.Add(path);
             }
 
+            string loot = UpdateLootTable(paths);
+
             string report = $"{rows.Count} objets : {created} créés, {updated} mis à jour, {unchanged} inchangés.";
             if (orphans.Count > 0) report += $"\n{orphans.Count} fiche(s) absente(s) du fichier, gardée(s) :\n" + string.Join("\n", orphans);
+            report += "\n" + loot;
             return Report(report, orphans.Count > 0);
+        }
+
+        // Refait les listes d'objets de la table de butin (les chances réglées dessus sont gardées)
+        private static string UpdateLootTable(HashSet<string> paths)
+        {
+            var table = AssetDatabase.LoadAssetAtPath<LootTable>(LootTablePath);
+            if (table == null)
+            {
+                table = ScriptableObject.CreateInstance<LootTable>();
+                AssetDatabase.CreateAsset(table, LootTablePath);
+            }
+            var elite = new List<LootTable.Entry>();
+            var legendary = new List<LootTable.Entry>();
+            var sorted = new List<string>(paths);
+            sorted.Sort(StringComparer.Ordinal);
+            foreach (var path in sorted)
+            {
+                var item = AssetDatabase.LoadAssetAtPath<ItemData>(path);
+                if (item.rarity == ItemData.Rarity.Legendaire) legendary.Add(NewEntry(item));
+                // Les Potalas viennent d'une quête : leur provenance ne cite pas les élites
+                else if (item.source.Contains(EliteSource)) elite.Add(NewEntry(item));
+            }
+            table.SetItems(elite, legendary);
+            EditorUtility.SetDirty(table);
+            AssetDatabase.SaveAssetIfDirty(table);
+            return $"Table de butin : {elite.Count} objets d'élite, {legendary.Count} légendaires.";
+        }
+
+        // Partie dessinée lue dans le fichier PNG : la texture importée n'est pas lisible par le code
+        private static LootTable.Entry NewEntry(ItemData item)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(item.icon)));
+            var pixels = texture.GetPixels32();
+            int minX = texture.width, minY = texture.height, maxX = -1, maxY = -1;
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                if (pixels[i].a == 0) continue;
+                int x = i % texture.width, y = i / texture.width;
+                minX = Math.Min(minX, x); maxX = Math.Max(maxX, x);
+                minY = Math.Min(minY, y); maxY = Math.Max(maxY, y);
+            }
+            UnityEngine.Object.DestroyImmediate(texture);
+            return new LootTable.Entry { item = item, visible = new RectInt(minX, minY, maxX - minX + 1, maxY - minY + 1) };
         }
 
         private static Row Parse(string[] c)

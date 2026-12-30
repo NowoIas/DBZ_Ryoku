@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7463855090185578296}
   - component: {fileID: 6782908036445832646}
   - component: {fileID: 4048379623327363723}
+  - component: {fileID: 1257056582636321411}
   m_Layer: 6
   m_Name: TrainingDummy
   m_TagString: Untagged
@@ -159,6 +160,7 @@ MonoBehaviour:
   maxHealth: 100
   startHealthRatio: 1
   isAlly: 0
+  beamAimPixels: {x: 0, y: 0}
 --- !u!114 &1360292495583175845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,6 +190,10 @@ MonoBehaviour:
   popupPrefab: {fileID: 5897258830044289627, guid: fa6c98af3929f4240ab7c415303680e1, type: 3}
   showDamage: 1
   showHeal: 1
+  damageDigitSprites: []
+  showBlocked: 1
+  kiLossDigitSprites: []
+  kiLossRaisePixels: 9
   offset: {x: 0, y: 0.5}
   horizontalJitter: 4
 --- !u!114 &6782908036445832646
@@ -204,6 +210,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Combat.DisappearOnDeath
   respawn: 1
   respawnDelay: 1
+  deathFrames: []
+  deathFramesPerSecond: 6
+  lyingDuration: 0.5
+  stoneMaterial: {fileID: 0}
+  stoneDuration: 0.6
+  stoneHoldDuration: 0.5
+  stoneShatter:
+    shardFrames: []
+    rockFrames: []
+    stoneMaterial: {fileID: 0}
+    shardCount: 6
+    shardFramesPerSecond: 12
+    shardSpread: 0.15
+    rockCount: 3
+    rockDistance: {x: 8, y: 18}
+    rockJumpPixels: 10
+    rockFlightDuration: 0.35
+    rockLandedDuration: 0.4
+    rockFadeDuration: 0.3
+  stoneShatterBodyPixels:
+    x: -14
+    y: -12
+    width: 28
+    height: 44
+  stoneShatterFeetPixels: 13
+  explosionPrefab: {fileID: 0}
+  explosionCount: 1
+  explosionInterval: 0.1
+  explosionCenterPixels: {x: 0, y: 0}
+  explosionSpreadPixels: {x: 0, y: 0}
+  explosionMinGapPixels: 8
+  hideDelay: 0.0625
 --- !u!114 &4048379623327363723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,6 +257,26 @@ MonoBehaviour:
   coinPrefab: {fileID: 2453911039759455307, guid: 0f0bb3bb102335d4a88d906bec0de00c, type: 3}
   minValue: 7
   maxValue: 10
+  dropOnOwnCell: 0
+  solidObjectsLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &1257056582636321411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3339441036189733661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c4026038cf46a45a15b7c0efb2ef69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Items.ItemDrop
+  table: {fileID: 11400000, guid: 044256916e5ed06468f031d78784401c, type: 2}
+  lootPrefab: {fileID: 7307633913896882655, guid: acdb8251217393f41a10a3bd6423b155, type: 3}
+  tier: 1
+  isTest: 1
   dropOnOwnCell: 0
   solidObjectsLayer:
     serializedVersion: 2

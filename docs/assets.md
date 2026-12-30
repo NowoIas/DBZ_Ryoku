@@ -186,6 +186,7 @@ Planches des autres ennemis et boss : voir `docs/ennemis.md`.
 ## Objets
 
 - `Sprites/Items/zenis.png` : 128×128, fond violet retiré ; rangées haut → bas : grosse argentée (5), petite argentée (1), grosse dorée (10), petite dorée (2) ; 4 img ; `zenis_<valeur>_<img>`.
+- `Sprites/Items/butin_ombre.png` (10×3, ombre des zénis, bords 1 px étirables) et `butin_lueur.png` (3 × 32×32, blanche, teintée par le jeu) : dessinées par `.claude/sauvegardes/2026-12-30_butin/dessin.py`.
 - `Sprites/Collisions/` : `collision_*`, `niveau_0` / `niveau_1` (éditeur seul, cachés en jeu).
 
 ## UI (`Sprites/UI/`)

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using DBZ.Combat;
-using DBZ.World;
 using UnityEngine;
 
 namespace DBZ.Items
@@ -23,8 +22,6 @@ namespace DBZ.Items
         [SerializeField] private LayerMask solidObjectsLayer;
 
         private const int MaxCoinsPerCell = 3;
-        // Distance maximale (en pas) des cases où tombent les pièces
-        private const int MaxDropDistance = 2;
 
         // Positions des pièces dans une case selon leur nombre, en pixels depuis le centre de la case.
         // Les images (32×32) ont la pièce en bas : une grosse pièce occupe 14×18 px. À 3, deux en bas et une au-dessus
@@ -35,8 +32,6 @@ namespace DBZ.Items
             new[] { new Vector2Int(-7, 6), new Vector2Int(7, 6) },
             new[] { new Vector2Int(-8, -1), new Vector2Int(8, -1), new Vector2Int(0, 17) },
         };
-
-        private static readonly Vector2Int[] Directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
         private Health health;
 
@@ -61,8 +56,7 @@ namespace DBZ.Items
                 return;
 
             List<int> coins = PickCoins(Random.Range(minValue, maxValue + 1));
-            int level = HeightLevel.Of(this);
-            List<Vector3Int> cells = FindDropCells(level);
+            List<Vector3Int> cells = DropCells.Find(transform, dropOnOwnCell, solidObjectsLayer);
             if (cells.Count == 0)
                 return;
 
@@ -87,6 +81,7 @@ namespace DBZ.Items
                     continue;
                 Vector2Int[] slots = SlotPixels[perCell[c].Count - 1];
                 Vector3Int key = cells[c];
+                DropCells.Reserve(key);
                 for (int i = 0; i < perCell[c].Count; i++)
                 {
                     var position = new Vector3(key.x + 0.5f + slots[i].x / 32f, key.y + 0.5f + slots[i].y / 32f, 0f);
@@ -118,86 +113,6 @@ namespace DBZ.Items
                 remaining -= value;
             }
             return coins;
-        }
-
-        // Cases libres autour de l'objet, des plus proches aux plus lointaines (ordre mélangé à distance égale),
-        // atteignables à pied depuis sa case : pas à travers un mur. Clé = (x, y, niveau)
-        private List<Vector3Int> FindDropCells(int startLevel)
-        {
-            var start = new Vector3Int(Mathf.FloorToInt(transform.position.x), Mathf.FloorToInt(transform.position.y), startLevel);
-            var result = new List<Vector3Int>();
-            var visited = new List<Vector3Int> { start };
-            var frontier = new List<Vector3Int> { start };
-
-            Vector2Int playerCell = new Vector2Int(int.MinValue, int.MinValue);
-            Vector2Int playerTarget = playerCell;
-            var playerObject = GameObject.FindWithTag("Player");
-            if (playerObject != null && playerObject.TryGetComponent(out PlayerController player))
-            {
-                playerCell = CellOf(player.transform.position);
-                playerTarget = CellOf(player.OccupiedCell);
-            }
-
-            if (dropOnOwnCell)
-                result.Add(start);
-
-            for (int distance = 1; distance <= MaxDropDistance; distance++)
-            {
-                var next = new List<Vector3Int>();
-                foreach (var node in frontier)
-                {
-                    foreach (var dir in Directions)
-                    {
-                        Vector3 from = new Vector3(node.x + 0.5f, node.y + 0.5f, 0f);
-                        if (!CollisionMap.CanMoveOnLevel(from, (Vector2)dir, node.z))
-                            continue;
-                        var cellCenter = from + new Vector3(dir.x, dir.y, 0f);
-                        int level = LevelMap.LevelAfterEntering(cellCenter, node.z);
-                        var cell = new Vector3Int(node.x + dir.x, node.y + dir.y, level);
-                        if (visited.Contains(cell))
-                            continue;
-                        visited.Add(cell);
-                        next.Add(cell);
-                    }
-                }
-
-                Shuffle(next);
-                foreach (var cell in next)
-                {
-                    var flat = new Vector2Int(cell.x, cell.y);
-                    // Pas sous Goku (il devrait repartir et revenir pour les ramasser), ni sous un objet qui bloque
-                    if (flat == playerCell || flat == playerTarget || IsBlocked(cell))
-                        continue;
-                    result.Add(cell);
-                }
-                frontier = next;
-            }
-            return result;
-        }
-
-        private bool IsBlocked(Vector3Int cell)
-        {
-            var center = new Vector2(cell.x + 0.5f, cell.y + 0.5f);
-            foreach (var hit in Physics2D.OverlapCircleAll(center, 0.3f, solidObjectsLayer))
-            {
-                if (!hit.transform.IsChildOf(transform) && HeightLevel.IsOnLevel(hit, cell.z))
-                    return true;
-            }
-            return false;
-        }
-
-        private static void Shuffle(List<Vector3Int> list)
-        {
-            for (int i = list.Count - 1; i > 0; i--)
-            {
-                int j = Random.Range(0, i + 1);
-                (list[i], list[j]) = (list[j], list[i]);
-            }
-        }
-
-        private static Vector2Int CellOf(Vector3 world)
-        {
-            return new Vector2Int(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
         }
     }
 }

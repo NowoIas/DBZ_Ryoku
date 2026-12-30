@@ -57,7 +57,7 @@ Script `Scripts/Editor/AnimatedTileCreator.cs` ; tuiles `RandomStartAnimatedTile
 Pour reporter dans le jeu un changement fait dans le classeur d'équilibrage :
 1. Enregistrer le classeur dans Excel, et vérifier que le jeu n'est pas en Play.
 2. À la racine du projet : `python3 docs/local/equilibrage/exporter_objets.py` (écrit `Assets/Data/objets.csv`).
-3. Dans Unity : `DBZ > Importer les objets`. Un message donne le nombre d'objets créés, mis à jour et inchangés.
+3. Dans Unity : `DBZ > Importer les objets`. Un message donne le nombre d'objets créés, mis à jour et inchangés. La liste des objets que les ennemis peuvent lâcher (`Assets/Data/LootTable.asset`) est refaite en même temps ; ses chances ne changent pas.
 
 - Une fiche existante est mise à jour sur place ; sa description, écrite à la main, n'est jamais touchée.
 - Toute autre valeur modifiée à la main dans une fiche est remplacée par celle du classeur.

@@ -23,6 +23,8 @@ namespace DBZ.UI
         [SerializeField] private Sprite equippedMarkSprite;
         [Tooltip("Place de la marque dans la case (px depuis le coin haut-gauche de la case)")]
         [SerializeField] private Vector2Int equippedMarkOffset = new Vector2Int(28, 3);
+        [Tooltip("Fonds de couleur derrière les icônes, selon la rareté (cases et carte)")]
+        [SerializeField] private RarityBackgrounds rarityBackgrounds;
         [Tooltip("Objets donnés au début de la partie (test)")]
         [SerializeField] private ItemData[] startingItems = new ItemData[0];
 
@@ -34,7 +36,7 @@ namespace DBZ.UI
         [SerializeField] private int trackHeight = 182;
 
         [Header("Carte de l'objet")]
-        [Tooltip("Nom sur 2 lignes au plus")]
+        [Tooltip("Nom : 2 lignes visibles, plus long = défile (NameScroll)")]
         [SerializeField] private PixelText nameText;
         [Tooltip("Type d'équipement (sous le cadre de l'icône)")]
         [SerializeField] private PixelText typeText;
@@ -43,6 +45,9 @@ namespace DBZ.UI
         [SerializeField] private UIImage cardIcon;
         [SerializeField] private PixelText[] statLabels = new PixelText[4];
         [SerializeField] private PixelText[] statValues = new PixelText[4];
+        [Tooltip("Niveau requis, sous les stats (affiché, ne bloque pas)")]
+        [SerializeField] private PixelText levelLabel;
+        [SerializeField] private PixelText levelValue;
         [SerializeField] private PixelText descriptionText;
         [Tooltip("« EQUIPE » sur la carte quand l'objet est porté")]
         [SerializeField] private PixelText equippedText;
@@ -60,6 +65,8 @@ namespace DBZ.UI
         [SerializeField] private Color zeniColor = new Color32(247, 192, 45, 255);
 
         private readonly List<UIImage> slotIcons = new List<UIImage>();
+        private readonly List<UIImage> slotBackgrounds = new List<UIImage>();
+        private UIImage cardBackground;
         private readonly List<UIImage> equippedMarks = new List<UIImage>();
         private readonly List<UIImage> zeniDigits = new List<UIImage>();
         private UIImage selection;
@@ -71,6 +78,21 @@ namespace DBZ.UI
 
         private void Awake()
         {
+            // Fonds créés avant les icônes : dessinés derrière elles
+            for (int cell = 0; cell < rows * columns; cell++)
+            {
+                var pos = CellPosition(cell / columns, cell % columns) + new Vector2(2, -2);
+                var background = CreateImage($"RarityBackground{cell}", pos, new Vector2(32, 32), null);
+                background.enabled = false;
+                slotBackgrounds.Add(background);
+            }
+            if (cardIcon != null)
+            {
+                var iconRect = cardIcon.rectTransform;
+                cardBackground = CreateImage("CardRarityBackground", iconRect.anchoredPosition, iconRect.sizeDelta, null);
+                cardBackground.transform.SetSiblingIndex(iconRect.GetSiblingIndex());   // juste derrière l'icône
+                cardBackground.enabled = false;
+            }
             for (int r = 0; r < rows; r++)
                 for (int c = 0; c < columns; c++)
                 {
@@ -147,6 +169,7 @@ namespace DBZ.UI
                 var item = index < items.Count ? items[index] : null;
                 icon.sprite = item != null ? item.icon : null;
                 icon.color = item != null && item.icon != null ? Color.white : Color.clear;
+                ShowBackground(slotBackgrounds[cell], item);
                 equippedMarks[cell].enabled = equippedMarkSprite != null && Equipment.IsEquipped(item);
             }
 
@@ -221,6 +244,7 @@ namespace DBZ.UI
             {
                 cardIcon.sprite = item != null ? item.icon : null;
                 cardIcon.enabled = item != null && item.icon != null;
+                ShowBackground(cardBackground, item);
             }
             // Points de stats de l'objet, dans l'ordre Force, Ki, Endurance, Vitesse (stats à 0 sautées)
             int line = 0;
@@ -237,8 +261,17 @@ namespace DBZ.UI
                 statLabels[line]?.SetText("", labelColor);
                 if (line < statValues.Length) statValues[line]?.SetText("", valueColor);
             }
+            bool showLevel = item != null && item.equippable;
+            levelLabel?.SetText(showLevel ? "NIVEAU" : "", labelColor);
+            levelValue?.SetText(showLevel ? item.requiredLevel.ToString() : "", nameColor);
             descriptionText?.SetText(item != null ? item.description : "", descriptionColor);
             equippedText?.SetText(Equipment.IsEquipped(item) ? "EQUIPE" : "", equippedColor);
+        }
+
+        private void ShowBackground(UIImage background, ItemData item)
+        {
+            background.sprite = rarityBackgrounds != null ? rarityBackgrounds.Get(item) : null;
+            background.enabled = background.sprite != null;   // sans image, un UIImage serait un carré blanc
         }
 
         // Montant aligné à droite sur le repère, en police font1

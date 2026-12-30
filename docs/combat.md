@@ -8,7 +8,7 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 |---|---|
 | `Health` | `TakeDamage(montant, isCritical = false)` ; événements `Damaged(montant, isCritical)`, `Died`, `Healed` ; `Heal` renvoie les PV rendus (0 si plein) ; `SetCurrent`, `CanSpend`, `TrySpend` ; `Revive` (remet des PV à un mort, chiffre vert) ; `isAlly` ; `startHealthRatio` ; `beamAimPixels` (point visé par les rayons, voir `docs/techniques.md`) |
 | `PlayerCombat` (statique) | `RegisterFight`, `SecondsSinceFight`, `Hit(cible, dégâts)` = `TakeDamage` + combat si cible en vie |
-| `TrainingDummy` | clignote rouge, log dégâts / K.O. ; recentré sur sa case au `Awake` (comme joueur et ennemis) ✅ |
+| `TrainingDummy` | clignote rouge, log dégâts / K.O. ; recentré sur sa case au `Awake` (comme joueur et ennemis) ✅ ; lâche un objet d'essai à chaque K.O. (`ItemDrop`, voir `docs/monde.md`) 🧪 |
 | `HitFlash` | rouge 0,1 s à chaque `Damaged` (Goku, ennemis) |
 | `DisappearOnDeath` | gère le K.O. : destruction, animation de mort, explosions, mort en pierre, réapparition (détail ci-dessous) |
 | `DamagePopupSpawner` | sur tout `Health` ; `DamagePopup` à `offset` (0, 0.5) + décalage horizontal aléatoire |

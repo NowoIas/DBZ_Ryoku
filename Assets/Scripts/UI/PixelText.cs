@@ -116,9 +116,22 @@ namespace DBZ.UI
             foreach (var paragraph in value.Split('\n'))
             {
                 string line = "";
-                foreach (var word in paragraph.Split(' '))
+                foreach (var nextWord in paragraph.Split(' '))
                 {
+                    string word = nextWord;
                     if (word.Length == 0) continue;
+                    // Mot plus large que la ligne : coupé, pour ne pas dépasser de la zone
+                    while (word.Length > 1 && font.Width(word) > maxWidth)
+                    {
+                        int cut = CutIndex(word, font, maxWidth);
+                        string head = word.Substring(0, cut);
+                        // Un début court (« d' ») reste avec le mot d'avant s'il y a la place
+                        string joined = line.Length > 0 ? line + " " + head : head;
+                        if (line.Length > 0 && font.Width(joined) > maxWidth) { lines.Add(line); joined = head; }
+                        lines.Add(joined);
+                        line = "";
+                        word = word.Substring(cut);
+                    }
                     string candidate = line.Length > 0 ? line + " " + word : word;
                     if (line.Length > 0 && font.Width(candidate) > maxWidth) { lines.Add(line); line = word; }
                     else line = candidate;
@@ -126,6 +139,19 @@ namespace DBZ.UI
                 lines.Add(line);
             }
             return lines;
+        }
+
+        // Nombre de caractères gardés sur la ligne : de préférence après - / ou ', sinon le plus possible
+        private static int CutIndex(string word, PixelFont font, int maxWidth)
+        {
+            int fits = 1, natural = 0;
+            for (int n = 1; n < word.Length && font.Width(word.Substring(0, n)) <= maxWidth; n++)
+            {
+                fits = n;
+                char last = word[n - 1];
+                if (last == '-' || last == '/' || last == '\'' || last == '’') natural = n;
+            }
+            return natural > 0 ? natural : fits;
         }
 
         // Coupe aux espaces (l'espace de la coupure disparaît, les autres sont gardés) ; un mot plus large que la ligne

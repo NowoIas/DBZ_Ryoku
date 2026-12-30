@@ -788,11 +788,13 @@ public class PlayerController : MonoBehaviour
         ArriveOnCell();
     }
 
-    // Arrivée au sol sur la case actuelle (en marchant ou en atterrissant) : zénis, puis porte
+    // Arrivée au sol sur la case actuelle (en marchant ou en atterrissant) : zénis et objets, puis porte
     private void ArriveOnCell()
     {
-        // Zénis posés sur cette case, à ce niveau : ramassés en arrivant (pas en vol : Goku passe au-dessus)
-        ZeniCoin.CollectAt(new Vector3Int(Mathf.FloorToInt(transform.position.x), Mathf.FloorToInt(transform.position.y), level));
+        // Zénis et objets posés sur cette case, à ce niveau : ramassés en arrivant (pas en vol : Goku passe au-dessus)
+        var cell = new Vector3Int(Mathf.FloorToInt(transform.position.x), Mathf.FloorToInt(transform.position.y), level);
+        ZeniCoin.CollectAt(cell);
+        LootItem.CollectAt(cell);
         TileSwitch.PlayerArrivedAt(transform.position, true);
         // Tiré par une pince : il passe devant les portes sans les prendre
         if (!IsPulled)
