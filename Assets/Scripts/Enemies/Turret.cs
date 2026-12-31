@@ -128,6 +128,9 @@ namespace DBZ.Enemies
 
         private void Update()
         {
+            // Gelée (Banshee) : elle tire moins souvent
+            if (Time.time < nextFireTime)
+                nextFireTime += FrostSlow.LostTimeOn(gameObject);
             if (phase == Phase.Opening || phase == Phase.Closing)
             {
                 if (Time.time - phaseStart < AppearDuration)

@@ -218,21 +218,31 @@ MonoBehaviour:
   horizontalTargetOffsetPixels: {x: 0, y: -8}
   flightFrames: 30
   gravityPixels: 0.3
-  damage: 50
+  damage: 9
   blastRadius: 1
   hitLayers:
     serializedVersion: 2
     m_Bits: 64
   hitRadius: 0.3
   canDestroyObstacles: 1
-  healAmount: 0
+  healRatio: 0
   healLayers:
     serializedVersion: 2
     m_Bits: 0
   impactPrefab: {fileID: 8648092690837655232, guid: 8a7b1c44407a5924abb5989698cf5e7a, type: 3}
+  ballBehindForeground: 1
+  ballSortingRank: 1
   ballSortingLayer: foreground
   ballSortingOrder: 40
   targetSortingLayer: player
   targetSortingRank: 2
-  groundImpactSortingLayer: background
-  groundImpactSortingOrder: 20
+  impactSortingRank: 2
+  makesWaterRipples: 1
+  ringStartPixels: 24
+  ringMaxPixels: 128
+  ringDuration: 1.5
+  ringCount: 3
+  scorchesGround: 1
+  scorchRadiusPixels: 40
+  scorchDuration: 3
+  scorchDropPixels: 12

@@ -666,7 +666,7 @@ Chemins : `Sprites/Enemies/Common/<Famille>/`, `Animation/Enemies/Common/<Famill
 - Coup : pas d'image, la tête bondit de 6 px (même dessin, pivot décalé : `tete_<dir>_1`).
 - **Case de la tête** (tête + 1re boule) touchée : dégâts normaux. **Autre case** : 0 dégât, le ver se coupe devant elle et l'arrière devient un nouveau ver (6 → 2 + 4 ou 4 + 2, au plus 3 vers de 2 boules, qui ne se coupent plus).
 - Après une coupure : les deux vers intouchables 0,5 s (`splitProtection`). Tête et corps touchés en même temps : seule la tête compte.
-- PV restants et zénis partagés selon la longueur (3 `ZeniDrop` sur le prefab, un seul actif : `zeniByLength`) ; 100 XP par ver tué (équilibrage plus tard).
+- PV restants et zénis partagés selon la longueur (3 `ZeniDrop` sur le prefab, un seul actif : `zeniByLength`) ; XP aussi (`EnemyLevel.PieceShare`). 🧪
 - Le corps bloque Goku et les autres ennemis, pas le ver lui-même ; il ne garde aucun état (saignement, étourdissement).
 - Mort : les boules explosent une par une de la tête au bout (`WormSegment`, `explosionInterval`).
 - `Worm/` : planches `tete`, `corps`, `bout` ; 12 clips `worm_…` + `Worm.overrideController` ; prefab copié de l'Alligator + `WormBody`.

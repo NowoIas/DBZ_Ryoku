@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 8591048999113822318}
   - component: {fileID: 2683278496684210787}
   - component: {fileID: 4410683998737866466}
+  - component: {fileID: 7123626081020144937}
   m_Layer: 0
   m_Name: DrGero
   m_TagString: Untagged
@@ -425,3 +426,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
   zenis: 361
+--- !u!114 &7123626081020144937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 15
+  rank: 2
+  xpShare: 0.5

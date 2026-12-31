@@ -269,6 +269,19 @@ namespace DBZ.Enemies
 
         private void Update()
         {
+            // Gelé (Banshee) : ses pauses s'écoulent au ralenti, comme sa marche et ses animations
+            float lostTime = FrostSlow.LostTimeOn(gameObject);
+            if (lostTime > 0f)
+            {
+                // Pause déjà finie : il reste prêt à frapper
+                if (Time.time < nextAttackTime)
+                    nextAttackTime += lostTime;
+                if (Time.time < nextRangedTime)
+                    nextRangedTime += lostTime;
+                foreach (var attack in specials)
+                    attack.Delay(lostTime);
+            }
+
             // Transformé en ballon (Volleyball de Gotenks) : ni déplacement ni attaque tant que ça dure
             if (IsPaused || StatusEffects.IsLockedOn(gameObject))
             {
@@ -286,7 +299,7 @@ namespace DBZ.Enemies
             wasLocked = false;
 
             if (isMoving)
-                Advance(currentSpeed * Time.deltaTime);
+                Advance(currentSpeed * FrostSlow.FactorOn(gameObject) * Time.deltaTime);
 
             if (!isMoving && !isAttacking && !health.IsDead && player != null && !SceneTransition.IsTransitioning)
                 Decide();

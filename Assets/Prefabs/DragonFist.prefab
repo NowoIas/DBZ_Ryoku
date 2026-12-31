@@ -71,13 +71,13 @@ MonoBehaviour:
   headMinDistance: 1
   headClearanceCells: 1
   impactDuration: 0
-  damage: 40
+  damage: 9
   hitLayers:
     serializedVersion: 2
     m_Bits: 64
   hitRadius: 0.3
   canDestroyObstacles: 1
-  kiCost: 30
+  kiCostRatio: 0.07
   cooldown: 1.5
   launchAnimationTime: 0.5
   makesWaterRipples: 1

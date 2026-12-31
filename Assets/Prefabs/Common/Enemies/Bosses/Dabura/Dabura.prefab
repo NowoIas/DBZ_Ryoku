@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 3868072733155044678}
   - component: {fileID: 8508516238937320998}
   - component: {fileID: 5186683794071564057}
+  - component: {fileID: 8451568312824308633}
   m_Layer: 0
   m_Name: Dabura
   m_TagString: Untagged
@@ -427,3 +428,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
   zenis: 897
+--- !u!114 &8451568312824308633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 31
+  rank: 2
+  xpShare: 1

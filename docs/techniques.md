@@ -6,7 +6,7 @@ Moteurs communs des techniques (joueur et ennemis). Réglages propres à chaque 
 
 ### Fonctionnement
 
-- `maxLength` 10 cases, `cellsPerSecond` 30 depuis la case devant ; `damage` 10 / `damageInterval` 0,25 s ; casse les `Destructibles` et continue ; stoppé au 1er SolidObjects (sauf `piercesTargets`).
+- `maxLength` 10 cases, `cellsPerSecond` 30 depuis la case devant ; `damage` 1,5 (Makankosappo 1,6) / `damageInterval` 0,25 s ; casse les `Destructibles` et continue ; stoppé au 1er SolidObjects (sauf `piercesTargets`).
 - Avant chaque case : `CollisionMap.CanTechniquePass` depuis la précédente, au niveau de la case (`Launch(direction, niveau)`, `LevelMap.LevelAfterEntering` recalculé chaque image). Côté bloqué = obstacle (impact case d'avant, ou case devant si collé), sans dégâts.
 - `Release` : plus de dégâts, traînée / fermeture.
 - Sprites dessinés vers la droite, rayon tourné. Décalages = affichage seul (dégâts au centre des cases).
@@ -86,11 +86,11 @@ Moteurs communs des techniques (joueur et ennemis). Réglages propres à chaque 
 ## Genkidama (`GenkidamaBall.cs`)
 
 - Moteur partagé par la Genkidama (Goku) et le Masenko (Gohan, voir `docs/personnages.md`) ; dérive de `ChargedTechnique` (voir `docs/personnages.md`).
-- R **tenue** (pas de mémoire d'appui : Ki perdu) ; 50 Ki (`TryStartGenkidama` / `EndGenkidama`, recharge coupée) ; figé dans la direction de l'appui ; état `Genkidama` (`genkidama_*` = `s3` ; SSJ / SSJ3 : `ssj_genkidama_*` / `ssj3_genkidama_*`). ✅
+- R **tenue** (pas de mémoire d'appui : Ki perdu) ; 7 % de la jauge de Ki (`TryStartGenkidama` / `EndGenkidama`, recharge coupée) ; figé dans la direction de l'appui ; état `Genkidama` (`genkidama_*` = `s3` ; SSJ / SSJ3 : `ssj_genkidama_*` / `ssj3_genkidama_*`). ✅
 - Boule **au-dessus de Goku** : `genkidama` à `chargeFramesPerSecond` → `IsReady` → `readyFrames` = `genkidama_charge` à `readyFramesPerSecond` 8. Image manquante : garde l'affichée.
 - Cible (enfant `Target`) : `Mathf.PingPong` de `minDistance` 1 à `maxDistance` 5 à `targetCellsPerSecond` (relu), au pixel ; côtés : `horizontalTargetOffsetPixels` (0,−8). Ignore les obstacles ; niveau via `Niveaux`.
 - Lancer (si prête) : boule en **cloche** ; `flightFrames` images à 60 img/s (temps réel, toute distance) ; sol à vitesse constante ; hauteur = départ + montée·t − `gravityPixels`/2·t² (départ 32 px au-dessus, montée calculée pour finir à 0).
-- Explosion **3×3** (`blastRadius` 1) autour de la case la plus proche de la cible, à son niveau : `damage` 50, 1×/cible, casse, murs ignorés, Goku épargné ; `GenkidamaImpact` (6 img 64×64, 30 img/s).
+- Explosion **3×3** (`blastRadius` 1) autour de la case la plus proche de la cible, à son niveau : `damage` 9 (Masenko 6), 1×/cible, casse, murs ignorés, Goku épargné ; `GenkidamaImpact` (6 img 64×64, 30 img/s).
 - Pas prête au relâchement → annulée, Ki perdu. Main rendue au relâchement. Mort : `Cancel()`.
 
 | Réglage prefab | Valeur |
@@ -114,7 +114,7 @@ Moteurs communs des techniques (joueur et ennemis). Réglages propres à chaque 
 - Images `framesUp/Down/Left/Right`, une toutes les `cellsPerFrame` (2) cases, dernière gardée ; `loopFrameCount`, `loopCellsPerFrame`.
 - `maxDistance` (disparaît sans impact) ; 0 = durée `lifetime`.
 - `KiBlast` : `sa1` 4 img, 8 cases. `FreezerBlast` : 1 img, `maxDistance` 0 (1 s) ; référencé nulle part (inutilisé).
-- `CircleCast(All)` contre `hitLayers` (SolidObjects), `damage` 10, même niveau ; traverse les cibles à 0 PV (`HeightLevel.IsDeadTarget`).
+- `CircleCast(All)` contre `hitLayers` (SolidObjects), `damage` 2, même niveau ; traverse les cibles à 0 PV (`HeightLevel.IsDeadTarget`).
 - `canDestroyObstacles` (Ki Blast) : dégâts au `DestructibleTilemap` (contact avancé de 0,1). `impactPrefab` au centre de la case.
 - À chaque changement de case de l'**avant** (position + `hitRadius`) : `CanTechniquePass` **avant** la physique. Bloqué : sans dégâts ; impact dans la case pleine ou montagne (`CollisionMap.IsTechniqueSolidCell`), ou case d'avant (mur / sens unique) ; collé : case devant le joueur. 🧪
 - Autres champs (diagonales, tête chercheuse, `absorbable`, `petrifyDuration`, `kiDrainRatio`, brûlure…) : voir `docs/ennemis.md` et `docs/combat.md`.

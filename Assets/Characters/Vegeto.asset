@@ -24,18 +24,22 @@ MonoBehaviour:
   transformedBeamPrefabs: []
   chargedTechniquePrefab: {fileID: 0}
   chargedBeamPrefab: {fileID: 2334404194698315446, guid: f244f2e6987192d429ff56ab769a24be, type: 3}
+  beamKiRatio: 0.07
+  beamKiRatioPerSecond: 0.047
   paysWithHealth: 0
-  kiBlastHealthCost: 2
-  beamHealthCost: 10
-  beamHealthPerSecond: 5
+  kiBlastHealthRatio: 0.001
+  beamHealthRatio: 0.007
+  beamHealthRatioPerSecond: 0.0047
   transformHealthCost: 10
   spinOnE: 1
+  spinDamage: 4.5
+  spinUsesForce: 0
   spinHitsDiagonals: 1
   meleeHealRatio: 0
-  spinHealthCost: 5
-  spinKiCost: 5
+  spinHealthRatio: 0.003
+  spinKiRatio: 0.03
   spinHealRatio: 0
-  spinCooldown: 0.5
+  spinCooldown: 1
   spinSpeed: 1.25
   spinBladeStraight: {fileID: 5478920475742169724, guid: 7b44b793072f7624ca575bd16dc608cc, type: 3}
   spinBladeDiagonal: {fileID: 4239420588181514008, guid: 7b44b793072f7624ca575bd16dc608cc, type: 3}
@@ -50,18 +54,19 @@ MonoBehaviour:
   spinBladeDownOffsetPixels: {x: 0, y: -6}
   spinBladeDownRightOffsetPixels: {x: 6, y: -6}
   swordOnE: 0
-  swordDamage: 20
+  swordDamage: 3
+  swordKiRatio: 0.03
   swordCooldown: 0
   swordInFrontDirections: 13
   swordImpactPrefab: {fileID: 0}
   bleedDuration: 0
-  bleedDamage: 3
+  bleedDamage: 0.3
   bleedInterval: 0.5
   bleedIcon: {fileID: 0}
   bleedIconFrames: []
   noTechniqueOnE: 0
   specialProjectilePrefab: {fileID: 0}
-  specialKiCost: 15
+  specialKiRatio: 0.07
   specialCooldown: 0.5
   dragonFistPrefab: {fileID: 0}
   fusionCharacter: {fileID: 0}
@@ -81,18 +86,18 @@ MonoBehaviour:
   transformLightnings: []
   formSparks: []
   stunPunchOnR: 0
-  stunPunchDamage: 15
+  stunPunchDamage: 0
   stunDuration: 2
   stunIcon: {fileID: 0}
-  stunPunchKiCost: 10
+  stunPunchKiRatio: 0.07
   stunPunchCooldown: 1
   stunPunchHitTime: 0.25
   projectileOnE: {fileID: 0}
-  projectileOnEKiCost: 15
+  projectileOnEKiRatio: 0.03
   projectileOnECooldown: 1
   ghostController: {fileID: 0}
   transformedGhostControllers: []
-  ghostKiCost: 20
+  ghostKiRatio: 0.07
   hasRage: 0
   rageMax: 100
   ragePerHitGiven: 5
@@ -101,12 +106,30 @@ MonoBehaviour:
   rageDecayPerSecond: 5
   rageDuration: 10
   rageDamageMultiplier: 1.5
+  rageHealMultiplier: 1.5
   rageSpeedMultiplier: 1.2
   hasLowHealthSpeed: 0
   lowHealthSpeedPoints: 300
   lowHealthSpeedThreshold: 0.1
+  forceRatioPerEnemy: 0
+  kiRatioPerEnemy: 0
+  nearbyEnemiesMax: 5
+  nearbyEnemiesRange: 3
   xpMultiplier: 1
   inheritedPassive: {fileID: 11400000, guid: 19fab6bbccdf40b49ba9a105b1cfeff3, type: 2}
+  healthMultiplier: 1
+  basicMeleeMultiplier: 1
+  damageMultipliers:
+  - 1.515
+  - 1.468
+  - 1.406
+  - 1.372
+  - 1.398
+  - 1.473
+  - 1.552
+  - 1.729
+  - 1.568
+  - 1.888
   passiveIcon: {fileID: 0}
   kiBlastIcon: {fileID: -928598323800384314, guid: 133a5bb49d943cb40b849053ff675a09, type: 3}
   transformIcon: {fileID: -6461229300867877119, guid: 133a5bb49d943cb40b849053ff675a09, type: 3}

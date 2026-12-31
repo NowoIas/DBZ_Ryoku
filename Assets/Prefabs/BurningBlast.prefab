@@ -109,7 +109,7 @@ MonoBehaviour:
   speed: 10
   maxDistance: 8
   lifetime: 1
-  damage: 30
+  damage: 6
   kiDrainRatio: 0
   canDestroyObstacles: 1
   impactPrefab: {fileID: 8648092690837655232, guid: e930247dbf9a4cc43a6853a9e29bd9fa, type: 3}
@@ -149,9 +149,11 @@ MonoBehaviour:
   rightOffsetPixels: {x: 0, y: 0}
   lockDuration: 0
   lockSprite: {fileID: 0}
+  lockFrames: []
+  lockFramesPerSecond: 5
   lockIcon: {fileID: 0}
   burnDuration: 3
-  burnDamage: 5
+  burnDamage: 1
   burnInterval: 0.5
   burnIcon: {fileID: 21300000, guid: 3564e1b95d6473049a60124bdd3cfa60, type: 3}
   burnIconFrames:
@@ -161,6 +163,8 @@ MonoBehaviour:
   - {fileID: -716262048, guid: 01a8cff830ce0464e96f80c54ca6ea16, type: 3}
   absorbable: 0
   petrifyDuration: 0
+  stunDuration: 0
+  stunSparks: 1
   makesWaterRipples: 1
   homingTurnEveryCells: 2
   homingMaxTurns: 3

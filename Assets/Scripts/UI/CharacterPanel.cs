@@ -117,7 +117,7 @@ namespace DBZ.UI
             }
             // XP du niveau en cours (PlayerLevel) ; niveau max : barre pleine
             SetFill(xpFill, XpBarAnimation.Fill);   // remplissage animé, comme le HUD
-            SetText(xpText, DBZ.Player.PlayerLevel.IsMax ? "MAX" : $"{DBZ.Player.PlayerLevel.Xp}/{DBZ.Player.PlayerLevel.XpNeeded}");
+            SetText(xpText, DBZ.Player.PlayerLevel.IsMax ? "MAX" : $"{Short(DBZ.Player.PlayerLevel.Xp)}/{Short(DBZ.Player.PlayerLevel.XpNeeded)}");
             SetText(levelText, DBZ.Player.PlayerLevel.Level.ToString(), levelColor);
         }
 
@@ -130,6 +130,9 @@ namespace DBZ.UI
             if (pixels == 0 && ratio > 0f) pixels = 1;
             fill.fillAmount = pixels / width;
         }
+
+        // 9 caractères de place : au-delà de 9999, en milliers arrondis au-dessous (450K)
+        private static string Short(int value) => value > 9999 ? $"{value / 1000}K" : value.ToString();
 
         // Texte aligné à droite sur le repère, une image par caractère (police font1)
         private void SetText(RectTransform anchor, string text) => SetText(anchor, text, textColor);

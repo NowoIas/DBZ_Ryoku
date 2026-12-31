@@ -6,6 +6,9 @@ namespace DBZ.Combat
     // Points de vie de n'importe quel personnage ou objet qui peut prendre des dégâts
     public class Health : MonoBehaviour
     {
+        // Moins que cela s'affiche « 0 PV » : la cible est K.O. (un coup de 99,99 sur 100 PV s'affiche 100 et la laissait en vie)
+        private const float ShownAsZero = 0.5f;
+
         [SerializeField] private float maxHealth = 100f;
 
         [Tooltip("Part des PV au lancement (1 = pleins ; 0,5 = moitié, pour tester les soins)")]
@@ -60,7 +63,10 @@ namespace DBZ.Combat
 
             amount *= DamageTakenMultiplier;
             float before = Current;
-            Current = Mathf.Max(Current > MinHealth ? MinHealth : 0f, Current - amount);
+            float floor = Current > MinHealth ? MinHealth : 0f;
+            Current = Mathf.Max(floor, Current - amount);
+            if (floor <= 0f && Current < ShownAsZero)
+                Current = 0f;
             // Dégâts réellement reçus (un coup arrêté au seuil de stase n'affiche que ce qu'il a retiré)
             Damaged?.Invoke(before - Current, isCritical);
 

@@ -24,9 +24,13 @@ namespace DBZ.Combat
             public SpriteRenderer icon;
             // Dégâts par tic (0 = aucun) : saignement, brûlure
             public float damagePerTick;
+            // Tics infligés par le joueur : bonus de Force (saignement de l'épée), sinon de Ki
+            public bool usesForce;
             public float tickInterval;
             public float nextTickTime;
-            // Icône animée (vide = icône fixe) : avance d'une image à chaque tic, en boucle
+            // Icône animée (vide = icône fixe), en boucle : une image de plus à chaque tic, ou toutes les iconFrameTime secondes
+            public float iconFrameTime;
+            public float nextIconTime;
             public Sprite[] iconFrames;
             public int iconFrame;
         }
@@ -117,7 +121,7 @@ namespace DBZ.Combat
         // relancé : la durée repart de zéro, les dégâts ne s'additionnent pas (le rythme des tics continue).
         // iconFrames (facultatif) : images de l'icône, une de plus à chaque tic (remplace icon)
         public void AddDamageOverTime(string status, float duration, float damagePerTick, float tickInterval, Sprite icon,
-            Sprite[] iconFrames = null)
+            Sprite[] iconFrames = null, bool usesForce = false)
         {
             bool isNew = !statuses.ContainsKey(status);
             bool isAnimated = iconFrames != null && iconFrames.Length > 0 && iconFrames[0] != null;
@@ -129,9 +133,23 @@ namespace DBZ.Combat
                 entry.iconFrame = 0;
             }
             entry.damagePerTick = damagePerTick;
+            entry.usesForce = usesForce;
             entry.tickInterval = Mathf.Max(0.05f, tickInterval);
             if (isNew)
                 entry.nextTickTime = Time.time + entry.tickInterval;
+        }
+
+        // État sans dégâts à l'icône animée (gel)
+        public void AddAnimated(string status, float duration, Sprite[] iconFrames, float framesPerSecond)
+        {
+            bool isNew = !statuses.ContainsKey(status);
+            Add(status, duration, iconFrames != null && iconFrames.Length > 0 ? iconFrames[0] : null);
+            if (!isNew || framesPerSecond <= 0f)
+                return;
+            var entry = statuses[status];
+            entry.iconFrames = iconFrames;
+            entry.iconFrameTime = 1f / framesPerSecond;
+            entry.nextIconTime = Time.time + entry.iconFrameTime;
         }
 
         public void Add(string status, float duration, Sprite icon)
@@ -209,11 +227,17 @@ namespace DBZ.Combat
                     entry.nextTickTime += entry.tickInterval;
                     NextIconFrame(entry);
                     if (health != null && !health.IsDead)
-                        PlayerCombat.Hit(health, entry.damagePerTick);
+                        PlayerCombat.Hit(health, entry.damagePerTick, usesForce: entry.usesForce);
                 }
             }
             for (int i = order.Count - 1; i >= 0; i--)
             {
+                var animated = statuses[order[i]];
+                if (animated.iconFrameTime > 0f && Time.time >= animated.nextIconTime)
+                {
+                    animated.nextIconTime += animated.iconFrameTime;
+                    NextIconFrame(animated);
+                }
                 if (Time.time >= statuses[order[i]].endTime)
                     Remove(order[i]);
             }

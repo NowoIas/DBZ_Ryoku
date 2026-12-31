@@ -126,10 +126,13 @@ Scripts dans `Scripts/UI/` (namespace `DBZ.UI`), sauf mention. Tout est dans le 
 ## Barre d'XP et niveaux
 
 ### `PlayerLevel` (`Scripts/Player/PlayerLevel.cs`)
-- Statique, gardé entre scènes et à la mort, niveau 1 au Play ; valeurs de test. ⏳
-- 5 niveaux au plus ; XP pour passer au suivant : 100 / 150 / 200 / 250 (700 en tout).
+- Statique, gardé entre scènes et à la mort, niveau 1 au Play ; courbes du classeur, réglées dans la fiche `Assets/Data/Resources/Equilibrage.asset` (`BalanceSettings`). 🧪
+- 100 niveaux ; XP pour quitter le niveau N = 50 × N² (50, 200, 450 … 490 050 ; 16 417 500 en tout).
+- **Essai** : `testStartLevel` de la fiche (1 = partie normale) démarre le Play au niveau voulu, points répartis selon `testStatShares` (Force 38 %, Ki 12 %, Endurance 28 %, Vitesse 22 % = Goku du classeur) ; éditeur seulement. 🧪
 - Chaque niveau : +5 points de stats (`PlayerStats.AddPoints`) + message du jeu dans le chat « Niveau N ! +5 points de stats à répartir. ».
-- Tout ennemi mis K.O. par le joueur donne `XpPerKill` 100 XP, punching-ball compris (`PlayerCombat.Hit` : cible à 0 PV après le coup, pas le joueur) → 7 K.O. = niveau 5 ; × `CharacterData.xpMultiplier` (Goten / Gotenks : 200 XP → 4 K.O.).
+- XP d'un K.O. (`EnemyLevel` sur le prefab : niveau, rang, part) : normal 5 × N^1,25, élite × 3, boss = moitié de l'XP de son niveau, versée par `BossReward` à sa vraie mort ; × `CharacterData.xpMultiplier` (Goten / Gotenks : 2). Sans `EnemyLevel` (Cell Jr, Mini Yakon, `Enzime`, morceaux de Kid Buu) : 0. Punching-ball = niveau 1 (5 XP). 🧪
+- Niveaux : 113 ennemis de `pv_ennemis.csv` ; boss : Raditz 6, Freezer 11, Dr Gero / C19 15 et C17 / C18 18 (moitié chacun), Cell 21 / 24 / 28, Yakon 30 (moitié), Dabura 31, Majin Buu 34, Super Buu 38, Kid Buu 41.
+- Fenêtre PERSONNAGE : au-delà de 9999, XP en milliers (« 12K/45K »). ⏳
 - Événements `Changed` / `LevelUp` ; niveau max : barre pleine, « MAX ».
 
 ### Barres
@@ -391,7 +394,7 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 - Mise en page d'une ligne (y = haut de la ligne) : icône y + 5, barre y + 17, boutons − / + y + 8 ; valeur or (vert en attente) calée à droite sur x 201, « /n » gris en x 204, « +n » vert ; points à répartir en font1 dans le cadre doré.
 - Lignes d'effets **sous l'icône**, sur toute la largeur (x 23, y + 29 ; libellés gris `detailColor` (150,150,140), chiffres or `valueColor` / vert si changé) : Force « DEGATS », Ki « KI / REGENERATION / DEGATS », Endurance « PV / REGENERATION », Vitesse « DEPLACEMENT / CRITIQUES / DELAIS ».
 - Images : `menu_stat_barre_force/ki/endurance/vitesse/bonus` (100×4), `menu_stat_barre_objet` (segments or, `StatsPanel.itemBarSprite`), `menu_stat_moins/plus(_off)` 16×16, `menu_stat_annuler/valider(_off)` 56×16, `menu_stat_reinitialiser(_off)` 116×16 (+ versions `_survol`).
-- **`Scripts/Player/PlayerStats.cs`** (statique, gardé entre scènes et à la mort, vidé au Play) : 4 stats (Force, Ki, Endurance, Vitesse) ; `StartingPoints` **100** (valeur de test) ; `Apply`, `AddPoints` (+5 par niveau, voir XP et niveaux), `Effective`, `SpentFor`, `GetTotal`, `Changed`. Appliqués par `PlayerController.ApplyStats` (`Awake` + `PlayerStats.Changed`).
+- **`Scripts/Player/PlayerStats.cs`** (statique, gardé entre scènes et à la mort, vidé au Play) : 4 stats (Force, Ki, Endurance, Vitesse) ; `StartingPoints` **5** ; `Apply`, `AddPoints` (+5 par niveau, voir XP et niveaux), `Effective`, `SpentFor`, `GetTotal`, `Changed`. Appliqués par `PlayerController.ApplyStats` (`Awake` + `PlayerStats.Changed`).
 - **Tranches** (points dépensés ≠ points effectifs, `MaxSpentPerStat`) :
 
 | Points effectifs | Coût d'un point effectif | Affiché |
@@ -402,14 +405,16 @@ HUD > PlayerMenu  [Canvas (override sorting, ordre 10), GraphicRaycaster, Player
 
 - 300 effectifs au plus = 600 dépensés. Chiffre affiché = effectifs ; « /100 »… écrit par `StatsPanel` ; la barre repart de zéro à chaque tranche, même couleur ; tranche et « /n » calculés sur le total (joueur + objets).
 - Barres : 25 segments de **3×4 px** remplis **rangée par rangée de bas en haut** (1 rangée = 1 point effectif) ; morceaux de segment créés en jeu (`Sprite.Create`, en cache) ; points des objets en segments or au bout de la barre.
-- **Effets par point effectif** (constantes de `PlayerStats`, à équilibrer) :
+- **Effets des points effectifs**, échelle du classeur v13 🧪 (réglés dans la fiche `Assets/Data/Resources/Equilibrage.asset`, script `BalanceSettings`, lue par `PlayerStats` ; à équilibrer) :
 
 | Stat | Effets |
 |---|---|
-| Force | coups Ctrl seulement +0,5 % (`PlayerCombat.Hit(..., isBasicMelee)`, `MeleeHit(..., isBasicMelee)`) |
-| Ki | Ki max +0,5 % (`PlayerKi.SetMaxMultiplier`, `BaseMax`), recharge +1 %, dégâts de tout le reste (A, E, R : Ki Blast, rayons, épée de Trunks, toupies, poing de Goten, saignement / brûlure…) +0,5 % |
-| Endurance | PV max +0,5 % (`Health.SetMaxMultiplier`, `BaseMax` ; jauge pleine reste pleine), régénération des PV 0,5 PV/s × (1 + 1 % / pt), après `PlayerController.healthRegenDelay` **5 s** sans combat, sans chiffre vert |
-| Vitesse | marche / course +0,1 % (pas le vol), critique +0,05 point de % (`PlayerController.CriticalChance`), pauses des compétences −0,1 % (`StartCooldown`, A / E / R), pause entre deux coups ÷ (1 + 0,1 %) (animation inchangée) |
+| Force | coups Ctrl seulement +10 % (`PlayerCombat.Hit(..., isBasicMelee)`, `MeleeHit(..., isBasicMelee)`) |
+| Ki | Ki max +1 % (`PlayerKi.SetMaxMultiplier`, `BaseMax`), recharge +1 %, dégâts de tout le reste (A, E, R : Ki Blast, rayons, épée de Trunks, toupies, poing de Goten, saignement / brûlure…) +10 % |
+| Endurance | PV max +20 % (`Health.SetMaxMultiplier`, `BaseMax` ; jauge pleine reste pleine) ; dégâts reçus réduits de pts ÷ (pts + 200) (`Health.DamageTakenMultiplier`) ; régénération = 0,5 % des PV max par seconde, après `PlayerController.healthRegenDelay` **5 s** sans combat, sans chiffre vert |
+| Vitesse | marche / course +0,1 % par point (pas le vol) ; courbes c = pts ÷ (pts + 150) : critique 127 % × c, 70 % au plus (`criticalChance` du prefab à 0) ; pauses A / E / R −33 % × c ; pause entre deux coups −72,7 % × c, jamais sous 60 % de sa durée (animation inchangée) |
+
+- **Multiplicateurs par perso** (`CharacterData.healthMultiplier`, `damageMultipliers` : une valeur tous les 10 niveaux, lue par `StatsSource`) 🧪 : PV Vegeta × 0,85, Piccolo × 1,2, Goten / Gotenks × 1,05, autres × 1 ; dégâts de la feuille `Classes` du classeur, appliqués dans `PlayerCombat.Hit` ; fusion = valeurs du perso d'origine.
 
 - **`Scripts/UI/StatsPanel.cs`** (sur `StatsContent`) : crée barres (Image Filled), valeurs, lignes d'effets (effet réel, vert si changé), « +n » vert des points en attente, « +n » or des objets sous la valeur (le vert se met juste à sa gauche), boutons.
   - Rage de Gohan : DEGATS (Force, Ki) et toute la ligne VITESSE affichent le total en rouge (`rageColor` (230,36,24)) tant qu'elle dure ; bonus ajouté dans les barres Force / Ki / Vitesse, couleur de la barre (`RagePoints`, coupé à la fin de la tranche : barres pleines avec les réglages actuels) ; nombre de points inchangé. 🧪

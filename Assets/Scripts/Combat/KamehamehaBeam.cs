@@ -183,11 +183,16 @@ namespace DBZ.Combat
         [Min(0f)]
         [SerializeField] private float candyDuration = 0f;
 
+        [Header("Gel (Banshee de Vegeto)")]
+        [Tooltip("Rayon du joueur : ralentit l'ennemi touché, en plus des dégâts")]
+        [SerializeField] private FrostSlow.Settings frost = new FrostSlow.Settings();
+
         public bool IsReleased { get; private set; }
         public float Cooldown => cooldown;
         // Info-bulle des compétences (HUD) : dégâts d'un coup et temps entre deux coups
         public float Damage => damage;
         public float DamageInterval => damageInterval;
+        public FrostSlow.Settings Frost => frost;
         public float ClashPower => clashPower;
         public float ClashPushCellsPerSecond => clashPushCellsPerSecond;
         public bool FiredByEnemy => firedByEnemy;
@@ -893,7 +898,10 @@ namespace DBZ.Combat
                     candy.TryApply(candyDuration);
             }
             else if (!firedByEnemy)
+            {
                 PlayerCombat.Hit(health, damage, source: damageTick);
+                FrostSlow.TryApply(health, frost);
+            }
             else if (!health.IsDead)
                 KiDrain.Hit(health, damage, kiDrainRatio);
         }

@@ -152,7 +152,7 @@ namespace DBZ.UI
 
         private bool AppendValue(string key, SkillDetails d, List<(char, Color)> output)
         {
-            float mult = PlayerStats.SkillDamageMultiplier * PlayerRage.DamageMultiplier;
+            float mult = (d.usesForce ? PlayerStats.MeleeDamageMultiplier : PlayerStats.SkillDamageMultiplier) * PlayerStats.CharacterDamageMultiplier * PlayerRage.DamageMultiplier;
             switch (key)
             {
                 case "cout":
@@ -179,8 +179,8 @@ namespace DBZ.UI
                     AppendPlain(N(d.damage * mult / d.hitInterval), damageColor, output);
                     return true;
                 case "source":
-                    if (d.damage > 0f) AppendSource(d.damage, output);
-                    else if (d.dotTicks > 0) AppendSource(d.dotDamage, output);
+                    if (d.damage > 0f) AppendSource(d.damage, d.usesForce, output);
+                    else if (d.dotTicks > 0) AppendSource(d.dotDamage, d.usesForce, output);
                     else return false;
                     return true;
                 case "zone":
@@ -215,13 +215,16 @@ namespace DBZ.UI
             return false;
         }
 
-        // « (10 base + 1.5 stats + 0.5 objets) » : bonus des points de Ki partagé entre les points du joueur
+        // « (10 base + 1.5 stats + 0.5 objets) » : bonus des points de Ki (ou de Force) partagé entre les points du joueur
         // et ceux des objets portés (effet linéaire : chaque point compte pareil)
-        private void AppendSource(float baseDamage, List<(char, Color)> output)
+        private void AppendSource(float baseDamage, bool usesForce, List<(char, Color)> output)
         {
-            int total = PlayerStats.GetTotal(PlayerStats.Ki);
-            int items = Mathf.Clamp(total - PlayerStats.GetEffective(PlayerStats.Ki), 0, total);
-            float perPoint = baseDamage * PlayerStats.SkillDamagePerPoint;
+            // Multiplicateur du perso compté dans la base : la somme affichée reste égale aux dégâts réels
+            baseDamage *= PlayerStats.CharacterDamageMultiplier;
+            int stat = usesForce ? PlayerStats.Force : PlayerStats.Ki;
+            int total = PlayerStats.GetTotal(stat);
+            int items = Mathf.Clamp(total - PlayerStats.GetEffective(stat), 0, total);
+            float perPoint = baseDamage * (usesForce ? PlayerStats.MeleeDamagePerPoint : PlayerStats.SkillDamagePerPoint);
             AppendPlain("(", textColor, output);
             AppendPlain(N(baseDamage), damageColor, output);
             AppendPlain(" base", textColor, output);
@@ -237,8 +240,8 @@ namespace DBZ.UI
                 AppendPlain(N(perPoint * items), bonusColor, output);
                 AppendPlain(" objets", textColor, output);
             }
-            // Passif de Vegeta : points de Ki par ennemi autour
-            float passive = perPoint * PlayerStats.PassiveKiPoints;
+            // Passif de Goku / Vegeta : points de Force / de Ki par ennemi autour
+            float passive = perPoint * (usesForce ? PlayerStats.PassiveForcePoints : PlayerStats.PassiveKiPoints);
             if (passive > 0f)
             {
                 AppendPlain(" + ", textColor, output);

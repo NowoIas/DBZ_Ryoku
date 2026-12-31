@@ -24,16 +24,15 @@ namespace DBZ.Player
         }
 
         [SerializeField] private float maxKi = 100f;
-        // 1 Ki/s : une jauge vide se remplit en 100 s
-        [SerializeField] private float regenPerSecond = 1f;
+        // Recharge et coûts des techniques en part de la jauge max (0,03 = 3 %) : ils suivent la jauge quand les points de Ki
+        // l'agrandissent. Les transformations et la fusion gardent un coût fixe en Ki
+        [Tooltip("Part de la jauge max rechargée par seconde, sans point de Ki")]
+        [SerializeField, Range(0f, 1f)] private float regenRatioPerSecond = 0.045f;
         // La recharge reprend ce délai (en secondes) après la dernière technique (Ki Blast, Kamehameha)
         [SerializeField] private float regenDelayAfterKiBlast = 0.5f;
-        [SerializeField] private float kiBlastCost = 5f;
-        // Kamehameha : coût au lancement de la charge, puis consommation tant que le rayon est maintenu
-        [SerializeField] private float kamehamehaCost = 15f;
-        [SerializeField] private float kamehamehaDrainPerSecond = 10f;
+        [SerializeField, Range(0f, 1f)] private float kiBlastCostRatio = 0.01f;
         // Genkidama : coût payé à l'appui (perdu si la charge est annulée)
-        [SerializeField] private float genkidamaCost = 50f;
+        [SerializeField, Range(0f, 1f)] private float genkidamaCostRatio = 0.07f;
         // Paliers dans l'ordre : chacun n'est accessible que depuis le précédent.
         // SSJ : 3,33 Ki/s = 30 s pour une jauge pleine ; SSJ3 : 5 Ki/s = 20 s
         [SerializeField] private TransformationStage[] transformations =
@@ -46,7 +45,7 @@ namespace DBZ.Player
         public float Max => maxKi * maxMultiplier;
         public float BaseMax => maxKi;
         // Recharge du Ki par seconde, points de Ki compris (extension du HUD)
-        public float RegenPerSecond => regenPerSecond * PlayerStats.KiRegenMultiplier;
+        public float RegenPerSecond => Max * regenRatioPerSecond * PlayerStats.KiRegenMultiplier;
         private float maxMultiplier = 1f;
         // Ki de la forme actuelle : c'est lui que paient les techniques et la transformation suivante
         public float Current
@@ -60,15 +59,14 @@ namespace DBZ.Player
         public int StageCount => transformations.Length;
 
         // Info-bulle des compétences (HUD)
-        public float KiBlastCost => kiBlastCost;
-        public float KamehamehaCost => kamehamehaCost;
-        public float KamehamehaDrainPerSecond => kamehamehaDrainPerSecond;
-        public float GenkidamaCost => genkidamaCost;
+        public float KiBlastCost => Share(kiBlastCostRatio);
+        public float GenkidamaCost => Share(genkidamaCostRatio);
+        // Ki que représente une part de la jauge max (coûts des techniques réglés dans la fiche du perso)
+        public float Share(float ratio) => Max * ratio;
         public TransformationStage GetStage(int stage) => stage >= 1 && stage <= transformations.Length ? transformations[stage - 1] : null;
 
-        public bool CanFireKiBlast => Current >= kiBlastCost;
-        public bool CanFireKamehameha => Current >= kamehamehaCost;
-        public bool CanFireGenkidama => Current >= genkidamaCost;
+        public bool CanFireKiBlast => Current >= KiBlastCost;
+        public bool CanFireGenkidama => Current >= GenkidamaCost;
         public bool CanSpend(float cost) => Current >= cost;
         // Depuis la forme normale ou un palier déjà atteint, s'il reste un palier au-dessus
         public bool CanTransform => CanTransformTo(Level + 1);
@@ -95,6 +93,8 @@ namespace DBZ.Player
         private bool isUsingKamehameha;
         // Rayon sorti : le Ki baisse en continu
         private bool isKamehamehaBeamActive;
+        // Ki par seconde du rayon en cours
+        private float beamDrainPerSecond;
         // Genkidama en cours (charge et visée) : la recharge est coupée
         private bool isUsingGenkidama;
         // Fin de la dernière technique (Ki Blast ou Kamehameha) : la recharge reprend après un délai
@@ -141,7 +141,7 @@ namespace DBZ.Player
         private void Update()
         {
             if (isKamehamehaBeamActive)
-                Current = Mathf.Max(0f, Current - kamehamehaDrainPerSecond * Time.deltaTime);
+                Current = Mathf.Max(0f, Current - beamDrainPerSecond * Time.deltaTime);
 
             if (CurrentForm == Form.Transformed && UsesKi)
             {
@@ -151,7 +151,7 @@ namespace DBZ.Player
                      && Time.time - lastTechniqueEndTime >= regenDelayAfterKiBlast)
             {
                 // Points de Ki (PlayerStats) : recharge plus rapide
-                Current = Mathf.Min(Max, Current + regenPerSecond * PlayerStats.KiRegenMultiplier * Time.deltaTime);
+                Current = Mathf.Min(Max, Current + RegenPerSecond * Time.deltaTime);
             }
         }
 
@@ -173,7 +173,7 @@ namespace DBZ.Player
         // À appeler au début de l'animation de tir : paie le coût et coupe la recharge
         public bool TryStartKiBlast()
         {
-            return TryStartKiBlast(kiBlastCost);
+            return TryStartKiBlast(KiBlastCost);
         }
 
         // Tir avec un coût propre (Burning Blast de Trunks) : même recharge coupée que le Ki Blast, EndKiBlast à la fin
@@ -195,19 +195,20 @@ namespace DBZ.Player
         }
 
         // À appeler au début de la charge du Kamehameha : paie le coût et coupe la recharge
-        public bool TryStartKamehameha()
+        public bool TryStartKamehameha(float cost)
         {
-            if (!CanFireKamehameha)
+            if (!CanSpend(cost))
                 return false;
 
-            Current -= kamehamehaCost;
+            Current -= cost;
             isUsingKamehameha = true;
             return true;
         }
 
         // À appeler quand le rayon sort : le Ki baisse tant qu'il est maintenu
-        public void StartKamehamehaBeam()
+        public void StartKamehamehaBeam(float drainPerSecond)
         {
+            beamDrainPerSecond = drainPerSecond;
             isKamehamehaBeamActive = true;
         }
 
@@ -225,7 +226,7 @@ namespace DBZ.Player
             if (!CanFireGenkidama)
                 return false;
 
-            Current -= genkidamaCost;
+            Current -= GenkidamaCost;
             isUsingGenkidama = true;
             return true;
         }

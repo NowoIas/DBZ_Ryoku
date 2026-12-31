@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 7637313154089035341}
   - component: {fileID: 8609282489499066756}
   - component: {fileID: 4699308228565743723}
+  - component: {fileID: 4922256189209318162}
   m_Layer: 0
   m_Name: Worm
   m_TagString: Untagged
@@ -466,3 +467,18 @@ MonoBehaviour:
   solidObjectsLayer:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &4922256189209318162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 84
+  rank: 1
+  xpShare: 1

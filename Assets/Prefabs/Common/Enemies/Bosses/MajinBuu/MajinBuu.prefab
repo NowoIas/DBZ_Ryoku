@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 7673175416442754017}
   - component: {fileID: 4438170437652421138}
   - component: {fileID: 8165417362127503951}
+  - component: {fileID: 8862483303107640580}
   m_Layer: 0
   m_Name: MajinBuu
   m_TagString: Untagged
@@ -514,3 +515,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
   zenis: 922
+--- !u!114 &8862483303107640580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 34
+  rank: 2
+  xpShare: 1

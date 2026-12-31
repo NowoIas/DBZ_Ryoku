@@ -91,7 +91,7 @@ Piccolo:
   passif:
     nom: Régénération Namek
     resume: Attaque avec ses PV et se soigne au corps à corps
-    description: Pas de Ki : ses attaques coûtent des PV. Ses coups au corps à corps et sa Toupie lui rendent {effet}.
+    description: Pas de Ki : ses attaques coûtent des PV. Ses coups au corps à corps lui rendent {effet}.
   kiblast:
     description: Tire une boule d'énergie droit devant pour {cout}. Inflige {degats} {source}. Pause de {pause} s.
   rayon:
@@ -150,7 +150,7 @@ Trunks:
   rayon:
     nom: Épée
     resume: Coup d'épée qui fait saigner
-    description: Coup d'épée devant lui : {degats} {source}, critique {critique_mult} à {critique} sur 3 cases. Fait saigner : {tic} x {tics}. Pause de {pause} s.
+    description: Coup d'épée devant lui pour {cout} : {degats} {source}, critique {critique_mult} à {critique} sur 3 cases. Fait saigner : {tic} x {tics}. Pause de {pause} s.
   charge:
     nom: Burning Blast
     resume: Boule de feu qui brûle
@@ -164,7 +164,7 @@ TrunksArmored:
   rayon:
     nom: Épée
     resume: Coup d'épée qui fait saigner
-    description: Coup d'épée devant lui : {degats} {source}, critique {critique_mult} à {critique} sur 3 cases. Fait saigner : {tic} x {tics}. Pause de {pause} s.
+    description: Coup d'épée devant lui pour {cout} : {degats} {source}, critique {critique_mult} à {critique} sur 3 cases. Fait saigner : {tic} x {tics}. Pause de {pause} s.
   charge:
     nom: Burning Blast
     resume: Boule de feu qui brûle
@@ -191,8 +191,8 @@ Vegeto:
     description: Tourne sur lui-même avec sa lame d'énergie pour {cout} et frappe {zone} : {degats} {source}. Pause de {pause} s.
   charge:
     nom: Banshee
-    resume: Rayon tenu arrêté par le premier ennemi
-    description: Rayon tenu tant que R est enfoncée, arrêté par le premier ennemi, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. Pause de {pause} s.
+    resume: Rayon tenu qui gèle et ralentit l'ennemi
+    description: Rayon tenu tant que R est enfoncée, arrêté par le premier ennemi, pour {cout}. Inflige {degats} toutes les {intervalle} s {source}. {effet}. Pause de {pause} s.
 
 Gogeta:
   rayon:
@@ -228,7 +228,7 @@ Goten:
   charge:
     nom: Poing étourdissant
     resume: Coup de poing qui étourdit
-    description: Coup de poing pour {cout} : {degats} {source}, critique {critique_mult} à {critique}. {effet}. Pause de {pause} s.
+    description: Coup de poing pour {cout}, sans dégâts : {effet}. Pause de {pause} s.
   fusion:
     nom: Fusion Gotenks
     description: Danse de fusion avec Trunks enfant pour {cout} : devient Gotenks pendant {duree}.

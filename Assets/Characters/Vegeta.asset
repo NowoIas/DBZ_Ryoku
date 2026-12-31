@@ -25,16 +25,20 @@ MonoBehaviour:
   transformedBeamPrefabs: []
   chargedTechniquePrefab: {fileID: 8965904297160293597, guid: a112e0d3e449b984aa3feb7f405683b6, type: 3}
   chargedBeamPrefab: {fileID: 0}
+  beamKiRatio: 0.03
+  beamKiRatioPerSecond: 0.03
   paysWithHealth: 0
-  kiBlastHealthCost: 2
-  beamHealthCost: 10
-  beamHealthPerSecond: 5
+  kiBlastHealthRatio: 0.001
+  beamHealthRatio: 0.007
+  beamHealthRatioPerSecond: 0.0047
   transformHealthCost: 10
   spinOnE: 0
+  spinDamage: 4.5
+  spinUsesForce: 0
   spinHitsDiagonals: 0
   meleeHealRatio: 0
-  spinHealthCost: 5
-  spinKiCost: 5
+  spinHealthRatio: 0.003
+  spinKiRatio: 0.03
   spinHealRatio: 0.5
   spinCooldown: 0
   spinSpeed: 1.25
@@ -51,18 +55,19 @@ MonoBehaviour:
   spinBladeDownOffsetPixels: {x: 0, y: 0}
   spinBladeDownRightOffsetPixels: {x: 0, y: 0}
   swordOnE: 0
-  swordDamage: 20
+  swordDamage: 3
+  swordKiRatio: 0.03
   swordCooldown: 0
   swordInFrontDirections: 13
   swordImpactPrefab: {fileID: 0}
   bleedDuration: 0
-  bleedDamage: 3
+  bleedDamage: 0.3
   bleedInterval: 0.5
   bleedIcon: {fileID: 0}
   bleedIconFrames: []
   noTechniqueOnE: 0
   specialProjectilePrefab: {fileID: 0}
-  specialKiCost: 15
+  specialKiRatio: 0.07
   specialCooldown: 0.5
   dragonFistPrefab: {fileID: 0}
   fusionCharacter: {fileID: 11400000, guid: effcc00ccff5d0b45abbabaac6622a1b, type: 2}
@@ -251,18 +256,18 @@ MonoBehaviour:
     - {fileID: -2137848316, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
     - {fileID: 985699378, guid: 21051ee349fc74b43846fed75b6e291e, type: 3}
   stunPunchOnR: 0
-  stunPunchDamage: 15
+  stunPunchDamage: 0
   stunDuration: 2
   stunIcon: {fileID: 0}
-  stunPunchKiCost: 10
+  stunPunchKiRatio: 0.07
   stunPunchCooldown: 1
   stunPunchHitTime: 0.25
   projectileOnE: {fileID: 0}
-  projectileOnEKiCost: 15
+  projectileOnEKiRatio: 0.03
   projectileOnECooldown: 1
   ghostController: {fileID: 0}
   transformedGhostControllers: []
-  ghostKiCost: 20
+  ghostKiRatio: 0.07
   hasRage: 0
   rageMax: 100
   ragePerHitGiven: 5
@@ -276,12 +281,25 @@ MonoBehaviour:
   hasLowHealthSpeed: 0
   lowHealthSpeedPoints: 300
   lowHealthSpeedThreshold: 0.1
-  forcePointsPerEnemy: 0
-  kiPointsPerEnemy: 20
-  nearbyEnemiesMax: 5
+  forceRatioPerEnemy: 0
+  kiRatioPerEnemy: 0.05
+  nearbyEnemiesMax: 6
   nearbyEnemiesRange: 3
   xpMultiplier: 1
   inheritedPassive: {fileID: 0}
+  healthMultiplier: 0.85
+  basicMeleeMultiplier: 1
+  damageMultipliers:
+  - 1.867
+  - 1.969
+  - 2.895
+  - 2.606
+  - 2.084
+  - 2.247
+  - 2.403
+  - 2.612
+  - 2.587
+  - 3.123
   passiveIcon: {fileID: -1532366422549608532, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
   kiBlastIcon: {fileID: -1446487656, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}
   transformIcon: {fileID: 877315875, guid: c149efe8c7ff05e44b86b55da67548da, type: 3}

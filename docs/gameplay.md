@@ -19,7 +19,7 @@ Déplacement, contrôles, pauses, Ki, mort et vol du joueur (prefab `Prefabs/Com
 - Directions tenues : la dernière appuyée gagne (`heldDirections`), suivie à chaque image. Attaque tenue + direction : se tourne sans avancer.
 - Attaques (coroutines) : attendent un état Animator de **tag `Attack`**, puis sa sortie ou `normalizedTime >= 1`. `PlayAttackState` = `animator.Play` + action à un instant donné.
 - Transformation : joue `transform` de la forme actuelle, puis `runtimeAnimatorController` = controller du palier. Retour (`Detransformation`, clip `detransform`) → controller de base (gardé au `Awake`). Retour forcé à Ki 0 (attend la fin d'un pas ou d'une attaque).
-- Corps à corps : case devant, `meleeDamage` 10, × `criticalMultiplier` 2 en critique, à `meleeHitTime` 0,1 s ; `criticalChance` 0,5 (prefab, valeur de test) ; coroutine `MeleeAttack(isCritical, damage)` ✅.
+- Corps à corps : case devant, `meleeDamage` 10, × `criticalMultiplier` 2 en critique, à `meleeHitTime` 0,1 s ; `criticalChance` 0 (prefab : les critiques viennent des points de Vitesse, voir `docs/ui.md`) ; coroutine `MeleeAttack(isCritical, damage)` ✅.
 - Ki Blast / Kamehameha : refusés sans Ki.
 - Propriétés exposées : `Level`, `OccupiedCell`, `IsFlying`, `PaysWithHealth`, `FusionTimeLeft`.
 
@@ -57,10 +57,11 @@ Map `Player` de `Settings/InputSystem_Actions.inputactions` ; map `UI` gardée p
 |---|---|
 | Coup, critique, Ki Blast | 0,5 |
 | Rayons E | 1 |
-| Épée de Trunks | 0,5 |
-| Toupies Piccolo / Vegeto | 0,5 |
+| Épée de Trunks | 1 |
+| Toupies Piccolo / Vegeto | 1 |
 | Volleyball | 1 |
-| R : Genkidama, Masenko, Big Bang, Makankosappo, Banshee, Poing du dragon, Burning Blast, poing de Goten | 1,5 |
+| R : Genkidama, Masenko, Big Bang, Makankosappo, Banshee, Poing du dragon, Burning Blast | 1,5 |
+| Poing de Goten | 12 |
 | Fantôme de Gotenks | aucune |
 
 - Vitesse des états dans `Player.controller` (multiplicateur, tous les persos) : `Kamehameha` Speed 2 (charge des rayons E et du Makankosappo 0,25 s), `RangedAttack` Speed 1,5 (Ki Blast). Voir `docs/animation.md`. ⏳
@@ -71,11 +72,12 @@ Map `Player` de `Settings/InputSystem_Actions.inputactions` ; map `UI` gardée p
 
 | Paramètre (prefab `Player`) | Valeur |
 |---|---|
-| `maxKi` | **1000** (valeur de test util. ; 100 prévu, à remettre sur demande) |
-| `regenPerSecond` | 1/s en normal ; coupée pendant une technique + `regenDelayAfterKiBlast` 0,5 s après |
-| `kiBlastCost` | 5 (aussi transformé ; 20 tirs avec 100 de Ki) |
-| `kamehamehaCost` / `kamehamehaDrainPerSecond` | 15 au lancement + 10/s (s'ajoute à la baisse de la transfo) |
-| `genkidamaCost` | 50 (Genkidama et techniques chargées) |
+| `maxKi` | 100, + 1 % par point de Ki |
+| `regenRatioPerSecond` | 0,045 = 4,5 % de la jauge max par seconde en normal (+0,67 % de cette vitesse par point de Ki, `Equilibrage.asset`) ; coupée pendant une technique + `regenDelayAfterKiBlast` 0,5 s après |
+| `kiBlastCostRatio` | 0,01 = 1 % de la jauge max (aussi transformé) |
+| rayons : fiche du perso, `beamKiRatio` / `beamKiRatioPerSecond` | 3 % au lancement + 3 %/s (Banshee de Vegeto : 7 % + 4,7 %/s) ; s'ajoute à la baisse de la transfo |
+| `genkidamaCostRatio` | 0,07 = 7 % (Genkidama, Big Bang, Masenko) |
+| autres techniques | part de la jauge dans la fiche (`spinKiRatio`, `swordKiRatio`, `projectileOnEKiRatio` 3 % ; `specialKiRatio`, `stunPunchKiRatio`, `ghostKiRatio` 7 %) et `DragonFist.kiCostRatio` 7 % ; transformations et fusion : coût fixe en Ki |
 
 ### Paliers de transformation
 

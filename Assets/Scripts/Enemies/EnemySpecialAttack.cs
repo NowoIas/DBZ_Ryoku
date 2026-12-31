@@ -41,6 +41,13 @@ namespace DBZ.Enemies
             nextTime = Time.time + retryDelay;
         }
 
+        // Ennemi gelé : sa pause dure plus longtemps ; une attaque déjà prête le reste
+        public void Delay(float seconds)
+        {
+            if (!IsReady)
+                nextTime += seconds;
+        }
+
         // Appelé quand Goku est repéré : la première attaque ne part pas tout de suite
         public void OnChaseStarted()
         {

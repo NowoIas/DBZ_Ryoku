@@ -206,9 +206,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControler
   moveSpeed: 4
   runSpeed: 8
-  criticalChance: 0.5
+  criticalChance: 0
   healthRegenDelay: 5
-  meleeDamage: 10
+  meleeDamage: 3
   criticalMultiplier: 2
   meleeHitTime: 0.1
   meleeHitRadius: 0.4
@@ -288,13 +288,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f5d2a71f5a99924caf4538b77da6530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.PlayerKi
-  maxKi: 1000
-  regenPerSecond: 1
+  maxKi: 100
+  regenRatioPerSecond: 0.045
   regenDelayAfterKiBlast: 0.5
-  kiBlastCost: 5
-  kamehamehaCost: 15
-  kamehamehaDrainPerSecond: 10
-  genkidamaCost: 50
+  kiBlastCostRatio: 0.01
+  genkidamaCostRatio: 0.07
   transformations:
   - name: SSJ
     cost: 10

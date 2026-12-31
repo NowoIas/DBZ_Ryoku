@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 8521145088483495645}
   - component: {fileID: 8332590630804560893}
+  - component: {fileID: 4911101515343599673}
   m_Layer: 0
   m_Name: Warthog
   m_TagString: Untagged
@@ -443,3 +444,18 @@ MonoBehaviour:
   - {fileID: 700264293003766090, guid: b6057f662bbb96640a0460a333bb14e0, type: 3}
   - {fileID: 6555467952408239615, guid: 196ff475045552849a084a57bee016e0, type: 3}
   trailFeetPixels: 12
+--- !u!114 &4911101515343599673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 6
+  rank: 0
+  xpShare: 1

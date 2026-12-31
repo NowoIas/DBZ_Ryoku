@@ -22,7 +22,9 @@ public class PlayerController : MonoBehaviour
     // Régénération des PV (points d'Endurance) : seulement après ce délai sans combat (secondes)
     [SerializeField] private float healthRegenDelay = 5f;
     private bool playerKeysBlocked;
-    public float meleeDamage = 10f;
+    public float meleeDamage = 3f;
+    // Coup de la touche Ctrl, multiplicateur du perso compris (celui du perso d'origine pendant une fusion)
+    private float BasicMeleeDamage => meleeDamage * (character != null ? character.StatsSource.basicMeleeMultiplier : 1f);
     // Un coup critique multiplie les dégâts du corps à corps
     public float criticalMultiplier = 2f;
     // Moment du coup dans l'animation d'attaque (0 = début, 1 = fin)
@@ -403,9 +405,13 @@ public class PlayerController : MonoBehaviour
         PlayerStats.Changed += ApplyStats;
     }
 
-    // Points de statistiques (onglet Statistiques du menu) : PV max et Ki max ; le reste est lu au moment voulu
+    // Points de statistiques (onglet Statistiques du menu) et multiplicateurs du perso : PV max, Ki max et réduction
+    // des dégâts reçus ; le reste est lu au moment voulu
     private void ApplyStats()
     {
+        if (!isDemo)
+            PlayerStats.Character = character;
+        health.DamageTakenMultiplier = PlayerStats.DamageTakenMultiplier;
         health.SetMaxMultiplier(PlayerStats.HealthMultiplier);
         ki.SetMaxMultiplier(PlayerStats.KiMultiplier);
     }
@@ -511,13 +517,14 @@ public class PlayerController : MonoBehaviour
             bool kamehamehaHeld = (actions.Kamehameha.IsPressed() || buffered == BufferedAction.Kamehameha)
                 && (character == null || !character.noTechniqueOnE)
                 && (spinOnE ? CanAffordSpin()
-                    : swordOnE || (projectileOnE != null ? ki.CanSpend(character.projectileOnEKiCost) : CanAffordBeam()));
+                    : swordOnE ? ki.CanSpend(ki.Share(character.swordKiRatio))
+                    : projectileOnE != null ? ki.CanSpend(ki.Share(character.projectileOnEKiRatio)) : CanAffordBeam());
             // Pas de mémoire d'appui : la touche doit être tenue (un appui déjà relâché annulerait la charge et perdrait le Ki)
             bool genkidamaHeld = actions.Genkidama.IsPressed()
-                && (stunPunchOnR ? ki.CanSpend(character.stunPunchKiCost)
-                    : ghostController != null ? ki.CanSpend(character.ghostKiCost)
-                    : dragonFistPrefab != null ? ki.CanSpend(dragonFistPrefab.KiCost)
-                    : specialProjectilePrefab != null ? ki.CanSpend(character.specialKiCost)
+                && (stunPunchOnR ? ki.CanSpend(ki.Share(character.stunPunchKiRatio))
+                    : ghostController != null ? ki.CanSpend(ki.Share(character.ghostKiRatio))
+                    : dragonFistPrefab != null ? ki.CanSpend(ki.Share(dragonFistPrefab.KiCostRatio))
+                    : specialProjectilePrefab != null ? ki.CanSpend(ki.Share(character.specialKiRatio))
                     : chargedBeamPrefab != null ? CanAffordBeam() : ki.CanFireGenkidama);
             bool transformPressed = buffered == BufferedAction.Transform;
             bool detransformPressed = buffered == BufferedAction.Detransform;
@@ -632,7 +639,7 @@ public class PlayerController : MonoBehaviour
                 if (attackHeld && !meleeOnCooldown)
                 {
                     bool isCritical = Random.value < CriticalChance;
-                    float damage = isCritical ? meleeDamage * criticalMultiplier : meleeDamage;
+                    float damage = isCritical ? BasicMeleeDamage * criticalMultiplier : BasicMeleeDamage;
                     StartCoroutine(MeleeAttack(isCritical, damage));
                 }
                 else if (rangedAttackHeld && !kiBlastOnCooldown)
@@ -859,15 +866,17 @@ public class PlayerController : MonoBehaviour
         isAttacking = false;
     }
 
-    // Coûts payés en Ki, ou en PV pour Piccolo (paysWithHealth)
+    // Coûts payés en Ki, ou en PV pour Piccolo (paysWithHealth) : part de la jauge max ou des PV max
+    private float HealthShare(float ratio) => health.Max * ratio;
+
     private bool CanAffordKiBlast()
     {
-        return paysWithHealth ? health.CanSpend(character.kiBlastHealthCost) : ki.CanFireKiBlast;
+        return paysWithHealth ? health.CanSpend(HealthShare(character.kiBlastHealthRatio)) : ki.CanFireKiBlast;
     }
 
     private bool CanAffordBeam()
     {
-        return paysWithHealth ? health.CanSpend(character.beamHealthCost) : ki.CanFireKamehameha;
+        return paysWithHealth ? health.CanSpend(HealthShare(character.beamHealthRatio)) : ki.CanSpend(ki.Share(character.beamKiRatio));
     }
 
     // Charge (animation s2 ; s3 pour le Makankosappo de Piccolo), puis rayon maintenu tant que la touche est tenue et qu'il reste
@@ -881,7 +890,7 @@ public class PlayerController : MonoBehaviour
             yield break;
         }
 
-        if (paysWithHealth ? !health.TrySpend(character.beamHealthCost) : !ki.TryStartKamehameha())
+        if (paysWithHealth ? !health.TrySpend(HealthShare(character.beamHealthRatio)) : !ki.TryStartKamehameha(ki.Share(character.beamKiRatio)))
             yield break;
 
         isAttacking = true;
@@ -904,12 +913,12 @@ public class PlayerController : MonoBehaviour
         activeBeam = beam;
         sortingBeam = beam;
         if (!paysWithHealth)
-            ki.StartKamehamehaBeam();
+            ki.StartKamehamehaBeam(ki.Share(character.beamKiRatioPerSecond));
 
         while (Held(key) && beam != null && !beam.IsReleased && !IsImmobilized && !IsCandy)
         {
             // Plus assez de Ki (ou de PV : il ne peut pas se tuer avec son propre rayon) : le rayon s'arrête
-            if (paysWithHealth ? !health.TrySpend(character.beamHealthPerSecond * Time.deltaTime) : ki.IsDepleted)
+            if (paysWithHealth ? !health.TrySpend(HealthShare(character.beamHealthRatioPerSecond) * Time.deltaTime) : ki.IsDepleted)
                 break;
             yield return null;
         }
@@ -940,7 +949,7 @@ public class PlayerController : MonoBehaviour
     // Toupie payée en PV (Piccolo) ou en Ki (Vegeto), selon le personnage
     private bool CanAffordSpin()
     {
-        return paysWithHealth ? health.CanSpend(character.spinHealthCost) : ki.CanSpend(character.spinKiCost);
+        return paysWithHealth ? health.CanSpend(HealthShare(character.spinHealthRatio)) : ki.CanSpend(ki.Share(character.spinKiRatio));
     }
 
     // Toupie de Piccolo / Vegeto (touche E) : il tourne sur lui-même (état Spin, planche s2) et frappe les 4 cases autour de lui
@@ -948,7 +957,7 @@ public class PlayerController : MonoBehaviour
     IEnumerator Spin()
     {
         // En Ki : comme un Ki Blast (recharge coupée pendant la toupie)
-        if (paysWithHealth ? !health.TrySpend(character.spinHealthCost) : !ki.TryStartKiBlast(character.spinKiCost))
+        if (paysWithHealth ? !health.TrySpend(HealthShare(character.spinHealthRatio)) : !ki.TryStartKiBlast(ki.Share(character.spinKiRatio)))
             yield break;
 
         isAttacking = true;
@@ -1073,12 +1082,12 @@ public class PlayerController : MonoBehaviour
                 if (targetHealth != null && !targetHealth.IsDead && hitTargets.Add(targetHealth))
                 {
                     float before = targetHealth.Current;
-                    PlayerCombat.Hit(targetHealth, meleeDamage, source: hitTargets);
+                    PlayerCombat.Hit(targetHealth, character.spinDamage, usesForce: character.spinUsesForce, source: hitTargets);
                     dealt += before - targetHealth.Current;
                 }
 
                 if (hit.TryGetComponent(out DestructibleTilemap destructibles))
-                    destructibles.TakeDamage(cell, meleeDamage);
+                    destructibles.TakeDamage(cell, character.spinDamage);
             }
         }
         health.Heal(dealt * character.spinHealRatio);
@@ -1087,6 +1096,10 @@ public class PlayerController : MonoBehaviour
     // Coup d'épée de Trunks (touche E) : comme un coup normal sur la case devant (critique possible), état Sword (planche s2)
     IEnumerator Sword()
     {
+        // Comme un Ki Blast : recharge du Ki coupée pendant le coup
+        if (!ki.TryStartKiBlast(ki.Share(character.swordKiRatio)))
+            yield break;
+
         bool isCritical = Random.value < CriticalChance;
         float damage = isCritical ? character.swordDamage * criticalMultiplier : character.swordDamage;
         // L'épée déborde de sa case : dans ces directions, il passe devant les ennemis pendant le coup (UpdateBeamSorting)
@@ -1097,10 +1110,11 @@ public class PlayerController : MonoBehaviour
         {
             if (character.bleedDuration > 0f)
                 StatusEffects.Of(target).AddDamageOverTime(StatusEffects.Bleed, character.bleedDuration,
-                    character.bleedDamage, character.bleedInterval, character.bleedIcon, character.bleedIconFrames);
-        }, includeSideCells: isCritical, onAnyHit: SpawnSwordImpact)); // critique : les 3 cases devant (dégâts + saignement)
+                    character.bleedDamage, character.bleedInterval, character.bleedIcon, character.bleedIconFrames, usesForce: true);
+        }, includeSideCells: isCritical, onAnyHit: SpawnSwordImpact, usesForce: true)); // critique : les 3 cases devant (dégâts + saignement)
         isSwordInFront = false;
         nextBeamTime = StartCooldown(ref beamCooldownTotal, character.swordCooldown);
+        ki.EndKiBlast();
     }
 
     // Étincelle de l'épée sur la cible touchée, à la hauteur de son corps (point visé des rayons, grands sprites),
@@ -1120,7 +1134,7 @@ public class PlayerController : MonoBehaviour
     // la cible touchée est étourdie (StatusEffects, figée sur son image)
     IEnumerator StunPunch()
     {
-        if (!ki.TryStartKiBlast(character.stunPunchKiCost))
+        if (!ki.TryStartKiBlast(ki.Share(character.stunPunchKiRatio)))
             yield break;
 
         bool isCritical = Random.value < CriticalChance;
@@ -1134,7 +1148,7 @@ public class PlayerController : MonoBehaviour
     // Burning Blast de Trunks (touche R) : comme un Ki Blast, avec son propre prefab, coût et pause, état SpecialShot (planche s3)
     IEnumerator SpecialShot()
     {
-        if (!ki.TryStartKiBlast(character.specialKiCost))
+        if (!ki.TryStartKiBlast(ki.Share(character.specialKiRatio)))
             yield break;
 
         // Le projectile part à la 2e image (bras tendu)
@@ -1147,7 +1161,7 @@ public class PlayerController : MonoBehaviour
     // le poing part à LaunchAnimationTime de l'animation ; Gogeta reste bloqué jusqu'à son retour
     IEnumerator DragonFistAttack()
     {
-        if (!ki.TryStartKiBlast(dragonFistPrefab.KiCost))
+        if (!ki.TryStartKiBlast(ki.Share(dragonFistPrefab.KiCostRatio)))
             yield break;
 
         isAttacking = true;
@@ -1178,7 +1192,7 @@ public class PlayerController : MonoBehaviour
     // Volleyball de Gotenks (touche E, un appui) : tir comme un Ki Blast, état SpecialShot (planche s2), pause comptée sur E
     IEnumerator ProjectileOnE()
     {
-        if (!ki.TryStartKiBlast(character.projectileOnEKiCost))
+        if (!ki.TryStartKiBlast(ki.Share(character.projectileOnEKiRatio)))
             yield break;
 
         // Le projectile part à la 2e image (bras tendu)
@@ -1190,7 +1204,7 @@ public class PlayerController : MonoBehaviour
     // Gotenks (touche R) : paie le Ki, joue s3 (état Genkidama, inutilisé par Gotenks : l'état transform sert au SSJ), puis devient le fantôme
     IEnumerator GhostTransformation()
     {
-        if (!ki.TryStartKiBlast(character.ghostKiCost))
+        if (!ki.TryStartKiBlast(ki.Share(character.ghostKiRatio)))
             yield break;
         ki.EndKiBlast();
 
@@ -1325,7 +1339,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator KiBlast()
     {
-        if (paysWithHealth ? !health.TrySpend(character.kiBlastHealthCost) : !ki.TryStartKiBlast())
+        if (paysWithHealth ? !health.TrySpend(HealthShare(character.kiBlastHealthRatio)) : !ki.TryStartKiBlast())
             yield break;
 
         isAttacking = true;
@@ -1608,6 +1622,8 @@ public class PlayerController : MonoBehaviour
         if (!isDemo)
             PlayerState.Character = character;
         ApplyCharacter();
+        // PV max propres à chaque perso
+        ApplyStats();
         SwitchController(baseController);
         // Le nouvel Animator repart de zéro : on lui redonne la direction actuelle
         Face(facing);
@@ -1662,7 +1678,7 @@ public class PlayerController : MonoBehaviour
         switch (slot)
         {
             case SkillSlot.KiBlast:
-                d.cost = paysWithHealth ? Pv(data.kiBlastHealthCost) : Ki(ki.KiBlastCost);
+                d.cost = paysWithHealth ? Pv(HealthShare(data.kiBlastHealthRatio)) : Ki(ki.KiBlastCost);
                 d.cooldown = Reduced(kiBlastCooldown);
                 DescribeProjectile(d, projectilePrefab);
                 break;
@@ -1670,15 +1686,18 @@ public class PlayerController : MonoBehaviour
                 if (data.noTechniqueOnE) d.exists = false;
                 else if (spinOnE)
                 {
-                    d.cost = paysWithHealth ? Pv(data.spinHealthCost) : Ki(data.spinKiCost);
+                    d.cost = paysWithHealth ? Pv(HealthShare(data.spinHealthRatio)) : Ki(ki.Share(data.spinKiRatio));
                     d.cooldown = Reduced(data.spinCooldown);
-                    d.damage = meleeDamage;
+                    d.damage = data.spinDamage;
+                    d.usesForce = data.spinUsesForce;
                     d.area = data.spinHitsDiagonals ? "8 CASES AUTOUR" : "4 CASES AUTOUR";
                     if (data.spinHealRatio > 0f) d.heal = $"{Mathf.RoundToInt(data.spinHealRatio * 100f)} % DES DEGATS";
                 }
                 else if (swordOnE)
                 {
+                    d.cost = Ki(ki.Share(data.swordKiRatio));
                     d.cooldown = Reduced(data.swordCooldown);
+                    d.usesForce = true;
                     d.damage = data.swordDamage;
                     SetCrit(d);
                     d.extra = "CRITIQUE SUR 3 CASES";
@@ -1686,7 +1705,7 @@ public class PlayerController : MonoBehaviour
                 }
                 else if (projectileOnE != null)
                 {
-                    d.cost = Ki(data.projectileOnEKiCost);
+                    d.cost = Ki(ki.Share(data.projectileOnEKiRatio));
                     d.cooldown = Reduced(data.projectileOnECooldown);
                     DescribeProjectile(d, projectileOnE);
                 }
@@ -1695,7 +1714,7 @@ public class PlayerController : MonoBehaviour
             case SkillSlot.Charged:
                 if (stunPunchOnR)
                 {
-                    d.cost = Ki(data.stunPunchKiCost);
+                    d.cost = Ki(ki.Share(data.stunPunchKiRatio));
                     d.cooldown = Reduced(data.stunPunchCooldown);
                     d.damage = data.stunPunchDamage;
                     SetCrit(d);
@@ -1703,18 +1722,18 @@ public class PlayerController : MonoBehaviour
                 }
                 else if (ghostController != null)
                 {
-                    d.cost = Ki(data.ghostKiCost);
+                    d.cost = Ki(ki.Share(data.ghostKiRatio));
                     d.extra = "VOLE SANS ATTAQUER";
                 }
                 else if (dragonFistPrefab != null)
                 {
-                    d.cost = Ki(dragonFistPrefab.KiCost);
+                    d.cost = Ki(ki.Share(dragonFistPrefab.KiCostRatio));
                     d.cooldown = Reduced(dragonFistPrefab.Cooldown);
                     d.damage = dragonFistPrefab.Damage;
                 }
                 else if (specialProjectilePrefab != null)
                 {
-                    d.cost = Ki(data.specialKiCost);
+                    d.cost = Ki(ki.Share(data.specialKiRatio));
                     d.cooldown = Reduced(data.specialCooldown);
                     DescribeProjectile(d, specialProjectilePrefab);
                 }
@@ -1725,7 +1744,7 @@ public class PlayerController : MonoBehaviour
                     d.cooldown = Reduced(chargedPrefab.Cooldown);
                     d.damage = chargedPrefab.Damage;
                     d.area = chargedPrefab.AreaText;
-                    if (chargedPrefab.HealAmount > 0f) d.heal = Num(chargedPrefab.HealAmount * PlayerRage.HealMultiplier) + " PV";
+                    if (chargedPrefab.HealRatio > 0f) d.heal = Num(HealthShare(chargedPrefab.HealRatio) * PlayerRage.HealMultiplier) + " PV";
                 }
                 else d.exists = false;
                 break;
@@ -1755,12 +1774,12 @@ public class PlayerController : MonoBehaviour
                     d.extra = $"DEGATS +{Num((data.rageDamageMultiplier - 1f) * 100f)} %, SOINS +{Num((data.rageHealMultiplier - 1f) * 100f)} %, VITESSE +{Num((data.rageSpeedMultiplier - 1f) * 100f)} % PENDANT {Num(data.rageDuration)} S";
                 else if (data.hasLowHealthSpeed)
                     d.extra = $"+{Num(data.lowHealthSpeedPoints * PlayerStats.MoveSpeedPerPoint * 100f)} % A {Num(data.lowHealthSpeedThreshold * 100f)} % DE PV";
-                else if (data.forcePointsPerEnemy > 0f || data.kiPointsPerEnemy > 0f)
+                else if (data.forceRatioPerEnemy > 0f || data.kiRatioPerEnemy > 0f)
                 {
                     d.area = $"{data.nearbyEnemiesRange} CASES";
-                    d.extra = data.forcePointsPerEnemy > 0f
-                        ? $"+{Num(data.forcePointsPerEnemy * PlayerStats.MeleeDamagePerPoint * 100f)} % DE DEGATS AU CORPS A CORPS"
-                        : $"+{Num(data.kiPointsPerEnemy * PlayerStats.SkillDamagePerPoint * 100f)} % DE DEGATS DES COMPETENCES ET +{Num(data.kiPointsPerEnemy * PlayerStats.KiRegenPerPoint * 100f)} % DE RECHARGE DU KI";
+                    d.extra = data.forceRatioPerEnemy > 0f
+                        ? $"+{Num(data.forceRatioPerEnemy * 100f)} % DE FORCE"
+                        : $"+{Num(data.kiRatioPerEnemy * 100f)} % DE KI";
                     d.extra += $" PAR ENNEMI ({data.nearbyEnemiesMax} AU PLUS)";
                 }
                 else if (data.xpMultiplier > 1f)
@@ -1777,12 +1796,14 @@ public class PlayerController : MonoBehaviour
 
     private void DescribeBeam(SkillDetails d, KamehamehaBeam beam)
     {
-        d.cost = paysWithHealth ? $"{Pv(character.beamHealthCost)} + {Num(character.beamHealthPerSecond)} PV/S"
-            : $"{Ki(ki.KamehamehaCost)} + {Num(ki.KamehamehaDrainPerSecond)} KI/S";
+        d.cost = paysWithHealth ? $"{Pv(HealthShare(character.beamHealthRatio))} + {Num(HealthShare(character.beamHealthRatioPerSecond))} PV/S"
+            : $"{Ki(ki.Share(character.beamKiRatio))} + {Num(ki.Share(character.beamKiRatioPerSecond))} KI/S";
         if (beam == null) return;
         d.cooldown = Reduced(beam.Cooldown);
         d.damage = beam.Damage;
         d.hitInterval = beam.DamageInterval;
+        if (beam.Frost.duration > 0f)
+            d.extra = $"RALENTIT DE {Num(beam.Frost.slow * 100f)} % PENDANT {Num(beam.Frost.duration)} S";
     }
 
     private static void DescribeProjectile(SkillDetails d, Projectile projectile)
@@ -2132,7 +2153,7 @@ public class PlayerController : MonoBehaviour
     // includeSideCells : frappe aussi les 2 cases voisines de la case devant, sur les côtés (critique de l'épée de Trunks)
     private void MeleeHit(float damage, bool isCritical, float stunDuration = 0f, Sprite stunIcon = null,
         System.Action<Health> onHit = null, bool includeSideCells = false, System.Action<Health> onAnyHit = null,
-        bool isBasicMelee = false)
+        bool isBasicMelee = false, bool usesForce = false)
     {
         Vector2 front = (Vector2)transform.position + facing;
         Vector2 side = new Vector2(-facing.y, facing.x);
@@ -2158,12 +2179,16 @@ public class PlayerController : MonoBehaviour
             {
                 float before = targetHealth.Current;
                 // La liste des cibles est neuve à chaque coup : elle l'identifie (rage : un coup compte une fois)
-                PlayerCombat.Hit(targetHealth, damage, isCritical, isBasicMelee, hitTargets);
+                PlayerCombat.Hit(targetHealth, damage, isCritical, isBasicMelee || usesForce, hitTargets);
                 dealt += Mathf.Max(0f, before - targetHealth.Current);
                 // Toute cible frappée, même alliée ou mise K.O. par ce coup (effet d'impact)
                 onAnyHit?.Invoke(targetHealth);
                 if (stunDuration > 0f && !targetHealth.IsAlly && !targetHealth.IsDead)
+                {
                     StatusEffects.Of(targetHealth).Lock(stunDuration, null, stunIcon);
+                    // Le poing de Goten ne blesse pas : sans cela, étourdir ne compterait pas comme un combat (vol, régénération)
+                    PlayerCombat.RegisterFight();
+                }
                 if (onHit != null && !targetHealth.IsAlly && !targetHealth.IsDead)
                     onHit(targetHealth);
             }

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace DBZ.Player
 {
     // Passif de Goku (« Zone de Pression » : Force) et de Vegeta (« Fierté des saiyans » : Énergie) :
-    // des points de stat en plus pour chaque ennemi vivant autour du joueur. Réglages dans la fiche du perso.
+    // une part de sa propre stat en plus pour chaque ennemi vivant autour du joueur. Réglages dans la fiche du perso.
     // Calculé à la lecture depuis les vrais ennemis : rien à remettre à zéro aux portes ou au changement de perso
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(Health))]
@@ -20,8 +20,8 @@ namespace DBZ.Player
         private CharacterData countedFor;
         private int count;
 
-        public static float ForcePoints => current != null ? current.Points(false) : 0f;
-        public static float KiPoints => current != null ? current.Points(true) : 0f;
+        public static float ForceRatio => current != null ? current.Ratio(false) : 0f;
+        public static float KiRatio => current != null ? current.Ratio(true) : 0f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => current = null;
@@ -43,12 +43,12 @@ namespace DBZ.Player
                 current = null;
         }
 
-        private float Points(bool ki)
+        private float Ratio(bool ki)
         {
             var data = controller.character != null ? controller.character.PassiveSource : null;
             if (data == null || health.IsDead)
                 return 0f;
-            float perEnemy = ki ? data.kiPointsPerEnemy : data.forcePointsPerEnemy;
+            float perEnemy = ki ? data.kiRatioPerEnemy : data.forceRatioPerEnemy;
             if (perEnemy <= 0f)
                 return 0f;
             if (countedFrame != Time.frameCount || countedFor != data)

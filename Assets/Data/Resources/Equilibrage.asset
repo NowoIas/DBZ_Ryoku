@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b2e3e88610a8343b45c6ec14dc805c, type: 3}
+  m_Name: Equilibrage
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Player.BalanceSettings
+  startingPoints: 5
+  meleeDamagePerPoint: 0.1
+  kiMaxPerPoint: 0.01
+  kiRegenPerPoint: 0.0066667
+  skillDamagePerPoint: 0.1
+  healthMaxPerPoint: 0.2
+  defenseHalfPoint: 200
+  healthRegenPerPoint: 0.2
+  baseHealthRegen: 0.5
+  moveSpeedPerPoint: 0.001
+  speedHalfPoint: 150
+  criticalCurveMax: 1.2727
+  criticalCap: 0.7
+  cooldownCurveMax: 0.33333334
+  meleePauseCurveMax: 0.727
+  meleePauseMin: 0.6
+  maxLevel: 100
+  pointsPerLevel: 5
+  levelXpBase: 50
+  levelXpExponent: 2
+  killXpBase: 5
+  killXpExponent: 1.25
+  eliteXpMultiplier: 3
+  bossXpShare: 0.5
+  testStartLevel: 1
+  testStatShares:
+  - 0.38
+  - 0.12
+  - 0.28
+  - 0.22

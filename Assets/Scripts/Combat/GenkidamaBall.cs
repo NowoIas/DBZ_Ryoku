@@ -46,15 +46,15 @@ namespace DBZ.Combat
         [Min(0)]
         [SerializeField] private int blastRadius = 1;
         public override float Damage => damage;
-        public override float HealAmount => healAmount;
+        public override float HealRatio => healRatio;
         public override string AreaText => $"{blastRadius * 2 + 1}X{blastRadius * 2 + 1} CASES";
         [Tooltip("Layer(s) touchés dans la zone : cibles, ennemis, Destructibles")]
         [SerializeField] private LayerMask hitLayers;
         [SerializeField] private float hitRadius = 0.3f;
         [SerializeField] private bool canDestroyObstacles = true;
-        [Tooltip("PV rendus au joueur et aux alliés (Health.isAlly) dans la zone, à son niveau (Masenko) ; 0 = pas de soin (Genkidama)")]
-        [Min(0f)]
-        [SerializeField] private float healAmount;
+        [Tooltip("Soin en part des PV max du joueur (0,0075 = 0,75 %), rendu au joueur et aux alliés (Health.isAlly) dans la zone, à son niveau (Masenko) ; 0 = pas de soin (Genkidama)")]
+        [Range(0f, 1f)]
+        [SerializeField] private float healRatio;
         [Tooltip("Layer(s) des alliés à soigner en plus de hitLayers : le joueur (layer Player)")]
         [SerializeField] private LayerMask healLayers;
         [Tooltip("Effet joué à l'impact (facultatif)")]
@@ -267,7 +267,12 @@ namespace DBZ.Combat
         {
             // Une seule fois par cible, même si son collider déborde sur deux cases de la zone
             var hitTargets = new HashSet<Health>();
-            LayerMask layers = healAmount > 0f ? hitLayers | healLayers : hitLayers;
+            // Soin selon les PV max du lanceur : le même pour lui et ses alliés
+            float healing = 0f;
+            var player = healRatio > 0f ? GameObject.FindWithTag("Player") : null;
+            if (player != null && player.TryGetComponent(out Health playerHealth))
+                healing = playerHealth.Max * healRatio;
+            LayerMask layers = healRatio > 0f ? hitLayers | healLayers : hitLayers;
             for (int dx = -blastRadius; dx <= blastRadius; dx++)
             {
                 for (int dy = -blastRadius; dy <= blastRadius; dy++)
@@ -283,7 +288,7 @@ namespace DBZ.Combat
                         {
                             // Joueur et alliés : soignés (PlayerCombat.Hit ne leur fait rien) ; les autres : frappés
                             if (health.IsAlly || health.CompareTag("Player"))
-                                health.Heal(healAmount * DBZ.Player.PlayerRage.HealMultiplier);
+                                health.Heal(healing * DBZ.Player.PlayerRage.HealMultiplier);
                             else
                                 PlayerCombat.Hit(health, damage, source: this);
                         }

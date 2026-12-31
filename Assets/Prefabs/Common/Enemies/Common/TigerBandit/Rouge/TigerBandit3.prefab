@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 6548056279039894406}
   - component: {fileID: 8521145088483495645}
   - component: {fileID: 9161294698133986678}
+  - component: {fileID: 6154824960358214628}
   m_Layer: 0
   m_Name: TigerBandit3
   m_TagString: Untagged
@@ -519,3 +520,18 @@ MonoBehaviour:
     - {fileID: -576951975, guid: 641eb6b720411b74bbec1041c66797fd, type: 3}
     craterFramesPerSecond: 30
     craterDropPixels: 8
+--- !u!114 &6154824960358214628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 41
+  rank: 0
+  xpShare: 1

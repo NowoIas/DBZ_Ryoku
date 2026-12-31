@@ -15,28 +15,25 @@ namespace DBZ.Player
         public const int TierSize = 100, TierCount = 3;
         public const int MaxEffective = TierSize * TierCount;
         public const int MaxSpentPerStat = TierSize * (1 + 2 + 3);
-        // Pas encore d'XP : points donnés au départ pour essayer
-        public const int StartingPoints = 100;
 
-        // Effets par point effectif (valeurs validées par l'util. le 2026-12-17, à équilibrer)
-        public const float MeleeDamagePerPoint = 0.005f;    // Force : coups au corps à corps (Ctrl)
-        public const float KiMaxPerPoint = 0.005f;          // Ki : Ki max
-        public const float KiRegenPerPoint = 0.01f;         // Ki : recharge du Ki
-        public const float SkillDamagePerPoint = 0.005f;    // Ki : dégâts des compétences (A, E, R)
-        public const float HealthMaxPerPoint = 0.005f;      // Endurance : PV max
-        public const float HealthRegenPerPoint = 0.01f;     // Endurance : régénération des PV
-        public const float BaseHealthRegen = 0.5f;          // PV / s hors combat, sans point
-        public const float MoveSpeedPerPoint = 0.001f;      // Vitesse : marche et course
-        public const float CriticalPerPoint = 0.0005f;      // Vitesse : chance de critique (ajoutée)
-        public const float CooldownPerPoint = 0.001f;       // Vitesse : pauses de A, E, R (réduites)
-        public const float AttackSpeedPerPoint = 0.001f;    // Vitesse : pause entre deux coups (raccourcie)
+        // Réglages (points de départ, effets par point effectif) : fiche Equilibrage.asset, voir BalanceSettings
+        private static BalanceSettings Settings => BalanceSettings.Current;
+        public static int StartingPoints => Settings.startingPoints;
+        public static float MeleeDamagePerPoint => Settings.meleeDamagePerPoint;
+        public static float KiMaxPerPoint => Settings.kiMaxPerPoint;
+        public static float KiRegenPerPoint => Settings.kiRegenPerPoint;
+        public static float SkillDamagePerPoint => Settings.skillDamagePerPoint;
+        public static float HealthMaxPerPoint => Settings.healthMaxPerPoint;
+        public static float HealthRegenPerPoint => Settings.healthRegenPerPoint;
+        public static float BaseHealthRegen => Settings.baseHealthRegen;
+        public static float MoveSpeedPerPoint => Settings.moveSpeedPerPoint;
 
         private static int[] points = new int[StatCount];   // points dépensés
-        private static int unspent = StartingPoints;
+        private static int gained;                          // points gagnés en plus de ceux du départ (niveaux)
 
         public static event Action Changed;
 
-        public static int Unspent => unspent;
+        public static int Unspent => Total - Spent;
         // Points dépensés dans une stat
         public static int Get(int stat) => points[stat];
         // Points effectifs des points dépensés seuls (sans les objets)
@@ -47,13 +44,14 @@ namespace DBZ.Player
         public static int GetTotal(int stat) => WithItems(stat, GetEffective(stat));
         public static int WithItems(int stat, int effective) => Mathf.Min(MaxEffective, effective + ItemBonus(stat));
         // Tous les points gagnés (dépensés ou non) : c'est ce que rend la réinitialisation
-        public static int Total
+        public static int Total => StartingPoints + gained;
+        private static int Spent
         {
             get
             {
-                int total = unspent;
-                foreach (int p in points) total += p;
-                return total;
+                int spent = 0;
+                foreach (int p in points) spent += p;
+                return spent;
             }
         }
 
@@ -91,20 +89,43 @@ namespace DBZ.Player
         public static float SkillDamageMultiplier => 1f + SkillDamagePerPoint * (GetTotal(Ki) + PassiveKiPoints);
         public static float KiMultiplier => 1f + KiMaxPerPoint * GetTotal(Ki);
         public static float KiRegenMultiplier => 1f + KiRegenPerPoint * (GetTotal(Ki) + PassiveKiPoints);
-        public static float HealthMultiplier => 1f + HealthMaxPerPoint * GetTotal(Endurance);
-        public static float HealthRegenPerSecond => BaseHealthRegen * (1f + HealthRegenPerPoint * GetTotal(Endurance));
-        // Points donnés par le passif du perso pour chaque ennemi autour de lui (Goku : Force, Vegeta : Ki), en plus du maximum.
+        public static float HealthMultiplier => HealthMultiplierFor(GetTotal(Endurance));
+        public static float HealthRegenPerSecond => HealthRegenFor(GetTotal(Endurance));
+        // Part des dégâts reçus qui passe encore (1 = tout), Endurance
+        public static float DamageTakenMultiplier => 1f - DefenseFor(GetTotal(Endurance));
+
+        // Effets pour un nombre de points effectifs donné (aussi pour l'aperçu des points en attente, StatsPanel)
+        public static float HealthMultiplierFor(float endurance) => (1f + HealthMaxPerPoint * endurance) * CharacterHealthMultiplier;
+        public static float HealthRegenFor(float endurance) => BaseHealthRegen * (1f + HealthRegenPerPoint * endurance) * CharacterHealthMultiplier;
+        public static float DefenseFor(float endurance) => Curve(endurance, Settings.defenseHalfPoint);
+        public static float CriticalFor(float speed) => Mathf.Min(Settings.criticalCap, Settings.criticalCurveMax * Curve(speed, Settings.speedHalfPoint));
+        public static float CooldownReductionFor(float speed) => Settings.cooldownCurveMax * Curve(speed, Settings.speedHalfPoint);
+        // Monte vite puis de moins en moins : 0 sans point, la moitié à halfPoint, jamais 1
+        private static float Curve(float points, float halfPoint) => points <= 0f ? 0f : points / (points + halfPoint);
+
+        // Perso joué (réglé par le PlayerController, pas par la démo du menu) : ses multiplicateurs, ou ceux du perso
+        // d'origine pendant une fusion. Dégâts selon le niveau du joueur
+        public static CharacterData Character { get; set; }
+        public static float CharacterDamageMultiplier => Character != null ? Character.StatsSource.DamageMultiplierAt(PlayerLevel.Level) : 1f;
+        public static float CharacterHealthMultiplier => Character != null ? Character.StatsSource.healthMultiplier : 1f;
+
+        // Points donnés par le passif du perso pour chaque ennemi autour de lui (Goku : Force, Vegeta : Ki) : une part des points
+        // qu'il a déjà, en plus du maximum.
         // Le Ki max n'en profite pas : la jauge sauterait à chaque ennemi qui approche
-        public static float PassiveForcePoints => PlayerNearbyEnemies.ForcePoints;
-        public static float PassiveKiPoints => PlayerNearbyEnemies.KiPoints;
+        public static float PassiveForcePoints => PassiveForceFor(GetTotal(Force));
+        public static float PassiveKiPoints => PassiveKiFor(GetTotal(Ki));
+        public static float PassiveForceFor(float force) => force * PlayerNearbyEnemies.ForceRatio;
+        public static float PassiveKiFor(float ki) => ki * PlayerNearbyEnemies.KiRatio;
         // Points de Vitesse donnés par le passif du perso : rage de Gohan, PV bas de Trunks
         public static float PassiveSpeedPoints => PlayerRage.SpeedPoints + PlayerLowHealthSpeed.SpeedPoints;
         // Vitesse : points + objets (300 au plus) + passif (en plus du maximum, sinon il serait perdu)
         private static float SpeedTotal => GetTotal(Speed) + PassiveSpeedPoints;
         public static float SpeedMultiplier => 1f + MoveSpeedPerPoint * SpeedTotal;
-        public static float CriticalBonus => CriticalPerPoint * SpeedTotal;
-        public static float CooldownMultiplier => Mathf.Max(0.1f, 1f - CooldownPerPoint * SpeedTotal);
-        public static float AttackSpeedMultiplier => 1f + AttackSpeedPerPoint * SpeedTotal;
+        public static float CriticalBonus => CriticalFor(SpeedTotal);
+        public static float CooldownMultiplier => 1f - CooldownReductionFor(SpeedTotal);
+        // Vitesse d'attaque = inverse de la pause entre deux coups
+        public static float AttackSpeedMultiplier =>
+            1f / Mathf.Max(Settings.meleePauseMin, 1f - Settings.meleePauseCurveMax * Curve(SpeedTotal, Settings.speedHalfPoint));
 
         // Valide une nouvelle répartition (bouton Valider) ; refusée si elle demande plus de points qu'il n'y en a
         public static bool Apply(int[] values)
@@ -116,12 +137,31 @@ namespace DBZ.Player
                 if (v < 0 || v > MaxSpentPerStat) return false;
                 sum += v;
             }
-            int total = Total;
-            if (sum > total) return false;
+            if (sum > Total) return false;
             for (int i = 0; i < StatCount; i++) points[i] = values[i];
-            unspent = total - sum;
             Changed?.Invoke();
             return true;
+        }
+
+        // Répartit tous les points selon des parts (réglage d'essai du niveau de départ) ; parts vides ou à 0 : rien
+        public static void SpendAll(float[] shares)
+        {
+            if (shares == null || shares.Length != StatCount) return;
+            float sum = 0f;
+            foreach (float share in shares) sum += Mathf.Max(0f, share);
+            if (sum <= 0f) return;
+            // Cumul arrondi : la somme des 4 stats tombe juste sur le total
+            var values = new int[StatCount];
+            float cumulated = 0f;
+            int spent = 0;
+            for (int i = 0; i < StatCount; i++)
+            {
+                cumulated += Mathf.Max(0f, shares[i]) / sum;
+                int upTo = i == StatCount - 1 ? Total : Mathf.RoundToInt(Total * cumulated);
+                values[i] = Mathf.Clamp(upTo - spent, 0, MaxSpentPerStat);
+                spent += values[i];
+            }
+            Apply(values);
         }
 
         // Objet équipé / retiré : effets recalculés (PlayerController, onglet STATISTIQUES)
@@ -131,7 +171,7 @@ namespace DBZ.Player
         public static void AddPoints(int amount)
         {
             if (amount <= 0) return;
-            unspent += amount;
+            gained += amount;
             Changed?.Invoke();
         }
 
@@ -140,7 +180,8 @@ namespace DBZ.Player
         private static void ResetStatics()
         {
             points = new int[StatCount];
-            unspent = StartingPoints;
+            gained = 0;
+            Character = null;
             Changed = null;
         }
     }

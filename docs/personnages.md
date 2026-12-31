@@ -81,7 +81,7 @@
 - Relâchement (**même en chargement**) : part avec l'image affichée, `cellsPerSecond` 3, `maxDistance` 5 depuis la case devant ; disparaît au bout sans exploser.
 - 3 cases de large (`halfWidth` 1) ; relâchée avant `big_bang_5` (`fullWidthFromFrame` 5, image affichée au relâchement) : **1 case** (dégâts et détection) ✅.
 - Explose sur le 1er SolidObjects de son niveau sur ses cases, ou contre mur / sens unique / plein de la ligne centrale.
-- `damage` 50 sur les 3 cases (1×/cible, casse les `Destructibles`) ; ordre player rang 1.
+- `damage` 9 sur les 3 cases (1×/cible, casse les `Destructibles`) ; ordre player rang 1.
 - Cibles cherchées à l'entrée d'une rangée, à chaque image, et sur la rangée quittée ✅.
 
 ### Explosion ⏳
@@ -106,13 +106,15 @@
 
 ## Passifs par ennemi autour (`PlayerNearbyEnemies`, prefab `Player`) 🧪
 
-| Perso | Nom | Champ de la fiche | Par ennemi | Au plus (5 ennemis) |
+| Perso | Nom | Champ de la fiche | Par ennemi | Au plus (6 ennemis) |
 |---|---|---|---|---|
-| Goku | Zone de Pression | `forcePointsPerEnemy` 20 | dégâts au corps à corps +10 % | +100 points, +50 % |
-| Vegeta | Fierté des saiyans | `kiPointsPerEnemy` 20 | dégâts des compétences +10 %, recharge du Ki +20 % | +100 points, +50 % et +100 % |
+| Goku | Zone de Pression | `forceRatioPerEnemy` 0,05 | +5 % de sa Force (points + objets) | +30 % |
+| Vegeta | Fierté des saiyans | `kiRatioPerEnemy` 0,05 | +5 % de son Ki : dégâts des compétences et recharge | +30 % |
 
+- Coups Ctrl de Goku × 2 (`basicMeleeMultiplier`, aussi Gogeta lancé par Goku) : ses techniques suivent le Ki (choix util.) alors que le classeur les met sur la Force.
+- Règle du classeur : le bonus suit les points du perso ; aucun point dans la stat = aucun bonus.
 - Points en plus du maximum de 300 (`PlayerStats.PassiveForcePoints`, `PassiveKiPoints`) ; le Ki max ne bouge pas (la jauge sauterait).
-- Zone : `nearbyEnemiesRange` 3 cases, en carré, diagonales comprises, tous niveaux de hauteur ; `nearbyEnemiesMax` 5.
+- Zone : `nearbyEnemiesRange` 3 cases, en carré, diagonales comprises, tous niveaux de hauteur ; `nearbyEnemiesMax` 6.
 - Compte les ennemis vivants et visibles inscrits à `EnemyCensus` (`EnemyController`, `Blister`, `Turret`) ; ni punching-balls, ni alliés, ni morceaux de Kid Buu. Un ennemi sans `EnemyController` doit s'y inscrire.
 
 ## Piccolo (paie en PV)
@@ -123,14 +125,14 @@
 - `Normal/` : 41 `piccolo_*` (`kamehameha_*` = `s3` img 0, 4 img/s ; `kamehameha_fire_*` = `s3` 1-2, 8 img/s ; `spin_*` = `s2` 6 img 12 img/s) + `piccolo_transform` (`tr1` 4 img) + `Piccolo.overrideController` (`genkidama`, `detransform` non remplacés).
 - `Noweight/` : 41 `piccolo_noweight_*` + `piccolo_noweight_detransform` (`tr0` 4 img 6 img/s) + `PiccoloNoweight.overrideController`.
 - Noweight : `transformHealthCost` 10 (refusée si → 0 PV), puis ni coût ni baisse **jusqu'à Espace** ; apparence seule ; `transformAtDetransformSpeed` coché → 9 img/s, ≈ 0,45 s dans les 2 sens ✅.
-- Coûts PV (valeurs choisies par Claude, gardées) : Ki Blast `kiBlastHealthCost` 2, toupie `spinHealthCost` 5, rayon `beamHealthCost` 10 + `beamHealthPerSecond` 5/s.
+- Coûts en part des PV max (classeur) : Ki Blast `kiBlastHealthRatio` 0,1 %, toupie `spinHealthRatio` 0,3 %, rayon `beamHealthRatio` 0,7 % + `beamHealthRatioPerSecond` 0,47 %/s.
 - Refus si → 0 PV (`CanSpend` / `TrySpend`, sans clignotement ni chiffre) ; rayon coupé faute de PV ; HUD : jauge de Ki vide.
-- Vol de vie des coups Ctrl (critiques compris) : `CharacterData.meleeHealRatio` 0,5 × dégâts réellement infligés (`MeleeHit`) ; 0 pour les autres persos ; rien sur un allié. ✅
+- Vol de vie des coups Ctrl (critiques compris) : `CharacterData.meleeHealRatio` 0,15 × dégâts réellement infligés (`MeleeHit`) ; 0 pour les autres persos ; rien sur un allié. ✅
 
 ### Toupie (`spinOnE`, coroutine `Spin`, état `Spin`) ✅
 
-- À `meleeHitTime` : 4 cases voisines, son niveau, `meleeDamage` 1×/cible, casse les `Destructibles`, murs ignorés.
-- Soin `spinHealRatio` 0,5 × dégâts infligés ; `spinCooldown` 0,5 ; `spinSpeed` 1,25 ; `spinHitsDiagonals` décoché.
+- À `meleeHitTime` : 4 cases voisines, son niveau, `spinDamage` 4,5 (points de Force : `spinUsesForce`) 1×/cible, casse les `Destructibles`, murs ignorés.
+- Soin `spinHealRatio` 0,3 × dégâts infligés ; `spinCooldown` 1 ; `spinSpeed` 1,25 ; `spinHitsDiagonals` décoché.
 
 ### Makankosappo (`chargedBeamPrefab`, copie de `Kamehameha`) ✅
 
@@ -145,8 +147,8 @@
 - `GohanSSJ` : 41 `gohan_ssj_*`, `gohan_ssj_detransform` (`tr0` 6 img/s), `gohan_ssj_transform` (`SSJ/tr1` 8 img 4 img/s).
 - `GohanSSJ2` : 41 `gohan_ssj2_*`, `gohan_ssj2_detransform` ; `transform` = `gohan_ssj_transform` (jamais joué).
 - `KamehamehaGohan` : copie de `Kamehameha`, décalages propres.
-- Masenko (copie de `Genkidama`, même `GenkidamaBall`, mêmes réglages : charge au-dessus, cible, cloche, 3×3, 50 dégâts, 50 Ki ; voir `docs/techniques.md`) : images `masenko` / `masenko_charge`, impact `MasenkoImpact` (copie de `GenkidamaImpact`), pose `s3` ✅.
-- Soins du Masenko : `GenkidamaBall.healAmount` 20 (0 sur Genkidama) → soigne le joueur (layer `Player` via `healLayers`, tag `Player`) + alliés des 9 cases à leur niveau ; ennemis frappés quand même ✅.
+- Masenko (copie de `Genkidama`, même `GenkidamaBall`, mêmes réglages : charge au-dessus, cible, cloche, 3×3 ; 6 dégâts ; voir `docs/techniques.md`) : images `masenko` / `masenko_charge`, impact `MasenkoImpact` (copie de `GenkidamaImpact`), pose `s3` ✅.
+- Soins du Masenko : `GenkidamaBall.healRatio` 0,0075 = 0,75 % des PV max du joueur (0 sur Genkidama) → soigne le joueur (layer `Player` via `healLayers`, tag `Player`) + alliés des 9 cases à leur niveau ; ennemis frappés quand même ✅.
 
 ### Passif « Colère Intérieure » (rage, `CharacterData.hasRage`, fiches `Gohan`, `GohanAdo`, `GohanUlt`, mêmes réglages) 🧪
 
@@ -180,13 +182,13 @@
 ### Passif « Protecteur du monde en Ruine » (`CharacterData.hasLowHealthSpeed`, fiches `Trunks`, `TrunksArmored`, `TrunksChild`, mêmes réglages) 🧪
 
 - `PlayerLowHealthSpeed` (prefab `Player`) : plus les PV sont bas, plus la Vitesse monte, en ligne droite de 0 (PV pleins) à `lowHealthSpeedPoints` 300 à `lowHealthSpeedThreshold` 10 % des PV ou moins ; calculé à la lecture, toutes formes, 0 à la mort.
-- +300 points = déplacement et vitesse d'attaque +30 %, critique +15 points de %, délais −30 % ; s'ajoutent au maximum de la stat (`PlayerStats.PassiveSpeedPoints` = rage de Gohan + ce passif).
+- +300 points = déplacement +30 % ; critiques, délais et vitesse d'attaque suivent les courbes de Vitesse (voir `docs/ui.md`) ; s'ajoutent au maximum de la stat (`PlayerStats.PassiveSpeedPoints` = rage de Gohan + ce passif).
 - Trunks enfant ne l'a pas (choix util.). Affichage STATS / HUD comme la rage : voir `docs/ui.md`.
 
 ### Épée (`swordOnE`, coroutine `Sword`, état `Sword`)
 
-- Case devant, son niveau (`MeleeHit` à `meleeHitTime`), critique ×2 possible, `swordDamage` 20, `swordCooldown` 0,5, ne casse pas.
-- Saignement (fiche) : `bleedDuration` 3 s, `bleedDamage` 3 toutes les `bleedInterval` 0,5 s (6 tics, 18 dégâts), `bleedIcon` = `bleed_icon`, `bleedIconFrames` = `bleed_anim_0…3` (via `MeleeHit(..., onHit)`) ⏳.
+- Case devant, son niveau (`MeleeHit` à `meleeHitTime`), critique ×2 possible, `swordDamage` 3 (points de Force, saignement compris), `swordKiRatio` 3 %, `swordCooldown` 1, ne casse pas.
+- Saignement (fiche) : `bleedDuration` 5 s, `bleedDamage` 0,3 toutes les `bleedInterval` 0,5 s (10 tics, 3 dégâts), `bleedIcon` = `bleed_icon`, `bleedIconFrames` = `bleed_anim_0…3` (via `MeleeHit(..., onHit)`) ⏳.
 - Critique animé : état `SwordCritical` (`Player.controller`, tag `Attack`, clips de base `Goku/Normal/sword_critical_*` = copies de `sword_*`) ; Trunks : `trunks_sword_critical_*` (`s2c` 4 img 12 img/s) ✅.
   - Joué si critique **et** si l'Override remplace `sword_critical_down` (`FormOverridesClip`), sinon `Sword` (SSJ : `s2`).
   - Critique = 3 cases : case devant + ses 2 voisines de côté (`MeleeHit(..., includeSideCells)`), dégâts critiques + saignement sur chaque cible, 1×/cible, toutes formes ✅.
@@ -197,12 +199,12 @@
 
 ### Burning Blast (`specialProjectilePrefab`, coroutine `SpecialShot`, état `SpecialShot`)
 
-- Part à la 2ᵉ image, R tenue = boucle ; `specialKiCost` 15 (`PlayerKi.TryStartKiBlast(coût)`) ; `specialCooldown` 1,5.
-- Prefab (copie de `KiBlast`) : `damage` 30, `maxDistance` 8, `speed` 10 ✅.
+- Part à la 2ᵉ image, R tenue = boucle ; `specialKiRatio` 7 % (`PlayerKi.TryStartKiBlast(coût)`) ; `specialCooldown` 1,5.
+- Prefab (copie de `KiBlast`) : `damage` 6, `maxDistance` 8, `speed` 10 ✅.
 - Images : `_0` (case 0-1), `_1` (1-2), puis `_2` / `_3` alternés (`cellsPerFrame` 1, `loopFrameCount` 2, `loopCellsPerFrame` 1) ; casse.
 - `BurningBlastImpact` (2 img 12 img/s) sur obstacle / ennemi, rien au bout ✅.
 - Sillage au sol du Ki Blast (`ProjectileGroundTrail`, lueur jaune comprise) : voir `docs/techniques.md` ✅.
-- Brûlure : `Projectile.burnDuration` 3 s, `burnDamage` 5 toutes les `burnInterval` 0,5 s (30 dégâts), `burnIcon` = `burn_icon`, `burnIconFrames` = `burn_anim_0…3` ⏳.
+- Brûlure : `Projectile.burnDuration` 3 s, `burnDamage` 1 toutes les `burnInterval` 0,5 s (6 dégâts), `burnIcon` = `burn_icon`, `burnIconFrames` = `burn_anim_0…3` ⏳.
 
 ## Trunks en armure
 
@@ -223,7 +225,7 @@
 
 ### Toupie + lame ✅
 
-- `spinKiCost` 5 (si `paysWithHealth` décoché ; recharge coupée), `spinHealRatio` 0, `spinCooldown` 0,5, `spinSpeed` 1,25, `spinHitsDiagonals` coché (8 cases).
+- `spinDamage` 4,5 (points de Ki), `spinKiRatio` 3 % (si `paysWithHealth` décoché ; recharge coupée), `spinHealRatio` 0, `spinCooldown` 1, `spinSpeed` 1,25, `spinHitsDiagonals` coché (8 cases).
 - `spinSpeed` → paramètre Animator `spinSpeed` (multiplicateur de `Spin`, `Speed` 1 ; 1 = 12 img/s), relu chaque image : 1,25 → 0,54 s ; 2 → 0,34 s.
 - Lame : objet `SpinBlade` (enfant créé au `Awake`), visible pendant `Spin`, mise à jour en `LateUpdate` (image affichée).
   - `spinBladeStraight` (droite, tournée de 90 / 180 / 270°), `spinBladeDiagonal` (haut-droite) ; vides = pas de lame.
@@ -233,7 +235,8 @@
 
 ### Banshee ✅
 
-- Copie de `Kamehameha`, images `banshee`, stoppé au 1er ennemi, coût du Kamehameha, décalages propres.
+- Gèle l'ennemi touché (−25 % de vitesse, 2 s, puis 2 s d'immunité) 🧪 : voir `docs/combat.md` « Gel ».
+- Copie de `Kamehameha`, images `banshee`, stoppé au 1er ennemi, coût 7 % + 4,7 %/s de la jauge, décalages propres.
 
 ## Gogeta
 
@@ -263,7 +266,7 @@
 | Impact | `impactDuration` 0 : image d'impact une seule image, retour immédiat ; frappe la case du bout 1× : `damage` 40, son niveau, casse ; puis retour à l'envers ; Gogeta bloqué jusqu'au retour |
 | Mur | bout calculé au lancement ; impact case d'avant, sans dégâts |
 | Ennemi | cherché chaque image jusqu'à 1 case au-delà de la tête ; mordu sur sa case |
-| Coût / pause | `kiCost` 30 (recharge coupée), `cooldown` 1,5 s |
+| Coût / pause | `kiCostRatio` 7 % (recharge coupée), `cooldown` 1,5 s |
 | Trace | bande brûlée au sol à l'aller, effacée en 2 s (`scorchesGround`, voir `docs/effets-visuels.md`) ⏳ |
 | Décalages | px par direction (boules, tête), relus chaque image |
 
@@ -281,14 +284,14 @@
 
 ### Volleyball (`projectileOnE`, coroutine `ProjectileOnE`) ✅
 
-- État `SpecialShot` = `s2`, un appui, `projectileOnEKiCost` 15, `projectileOnECooldown` 1.
+- État `SpecialShot` = `s2`, un appui, `projectileOnEKiRatio` 3 %, `projectileOnECooldown` 1.
 - Prefab (copie de `KiBlast`) : `Projectile.rotateWithDirection` (`framesRight` tournées), `up/down/left/rightOffsetPixels`, `lockDuration` 3, `lockSprite`, `lockIcon` ; ballon animé : `lockFrames` (4 images en boucle), `lockFramesPerSecond` 5 ⏳.
-- `volleyball_beam_0…2` toutes les 0,5 case, puis `_2` reste ; 8 cases ; 10 dégâts.
+- `volleyball_beam_0…2` toutes les 0,5 case, puis `_2` reste ; 8 cases ; 6 dégâts.
 - Obstacle : impact Ki Blast. Ennemi / cible non alliée : mis en **ballon** (état `Lock` : voir `docs/combat.md`).
 
 ### Fantôme (`ghostController` = `Ghost.overrideController`, coroutine `GhostTransformation`) ✅
 
-- `ghostKiCost` 20. Clip `s3` (6 img/s via `transformFramesPerSecond`) → `EnterGhost` : `isGhost` + `isFlying` (niveau Air, `flySpeed`, sorting du vol) ; anim fantôme ; ni attaque ni technique ; sans limite de durée.
+- `ghostKiRatio` 7 %. Clip `s3` (6 img/s via `transformFramesPerSecond`) → `EnterGhost` : `isGhost` + `isFlying` (niveau Air, `flySpeed`, sorting du vol) ; anim fantôme ; ni attaque ni technique ; sans limite de durée.
 - Portes prises à l'arrivée (`TakeDoorHere`, sans zénis) ; gardé entre scènes (`PlayerState.Save(..., isGhost)`).
 - Espace = `TryEndGhost` : règles d'atterrissage (`TryGetLandingLevel`, refus si case occupée) ; `detransform` du fantôme (`s3` à l'envers) ; Gotenks revient dans sa forme d'avant (`CurrentFormController`).
 - La jauge du palier baisse pendant le fantôme ; vide → retour en normal après réapparition.
@@ -305,13 +308,13 @@
 
 ### Passif « Génie Précoce » (`CharacterData.xpMultiplier` 2, fiches `Goten` et `Gotenks`) 🧪
 
-- XP par ennemi mis K.O. × 2 (200 au lieu de 100), toutes formes, bonus gardé pendant la fusion (choix util.) ; les autres persos ont 1. Appliqué par `PlayerLevel.AddKillXp` selon le perso joué au moment du K.O.
+- XP par ennemi mis K.O. × 2 (voir `docs/ui.md` « Barre d'XP et niveaux »), toutes formes, bonus gardé pendant la fusion (choix util.) ; les autres persos ont 1. Appliqué par `PlayerLevel.AddKillXp` selon le perso joué au moment du K.O.
 - Niveau commun à tous les persos : l'XP gagnée avec Goten profite aux autres (à revoir à l'équilibrage).
 
 ### Poing étourdissant (`stunPunchOnR`, coroutine `StunPunch`)
 
 - État `SpecialShot` = `s3` à 12 img/s (0,33 s, comme le coup normal) ⏳.
-- Case devant (`MeleeHit`, critique possible, ne casse pas) à `stunPunchHitTime` 0,25 ; `stunPunchDamage` 15 ; `stunPunchKiCost` 10 ; `stunPunchCooldown` 1,5.
+- Case devant (`MeleeHit`, ne casse pas) à `stunPunchHitTime` 0,25 ; aucun dégât (`stunPunchDamage` 0), compte quand même comme un combat ; `stunPunchKiRatio` 7 % ; `stunPunchCooldown` 12.
 - Cible (ni alliée ni K.O.) étourdie `stunDuration` 2 s (`Lock` sans ballon, `stunIcon` = `stun_icon`) ; nouveau coup = durée relancée ; ballon déjà affiché conservé ✅.
 
 ## Pistes

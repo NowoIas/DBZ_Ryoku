@@ -71,8 +71,9 @@ namespace DBZ.Combat
         [SerializeField] private bool canDestroyObstacles = true;
 
         [Header("Coût et pause")]
-        [Min(0f)]
-        [SerializeField] private float kiCost = 30f;
+        [Tooltip("Part de la jauge de Ki max (0,07 = 7 %)")]
+        [Range(0f, 1f)]
+        [SerializeField] private float kiCostRatio = 0.07f;
         [Tooltip("Pause après le retour du poing, avant de pouvoir le relancer (secondes)")]
         [Min(0f)]
         [SerializeField] private float cooldown = 1.5f;
@@ -109,7 +110,7 @@ namespace DBZ.Combat
         [Tooltip("Rang des boules dans la tranche de leur niveau (1 = techniques) ; la tête est un rang au-dessus")]
         [SerializeField] private int sortingOrder = 1;
 
-        public float KiCost => kiCost;
+        public float KiCostRatio => kiCostRatio;
         public float Damage => damage;
         public float Cooldown => cooldown;
         public float LaunchAnimationTime => launchAnimationTime;

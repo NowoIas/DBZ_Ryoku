@@ -16,7 +16,7 @@ namespace DBZ.Combat
 
         // Info-bulle des compétences (HUD) : dégâts par cible, soin, zone touchée (vide = sans précision)
         public virtual float Damage => 0f;
-        public virtual float HealAmount => 0f;
+        public virtual float HealRatio => 0f;
         public virtual string AreaText => "";
 
         // À l'appui, juste après la création : playerCellCenter = centre de la case du joueur,

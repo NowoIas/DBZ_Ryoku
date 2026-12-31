@@ -9,6 +9,7 @@ namespace DBZ.Player
         public float cooldown;         // pause après la compétence (s), points de Vitesse compris
         public string duration = "";   // fusion : durée
         public float damage;           // dégâts d'un coup (0 = aucun)
+        public bool usesForce;         // dégâts selon la Force (épée, toupie de Piccolo), sinon selon le Ki
         public float hitInterval;      // > 0 : coups répétés (rayon tenu), temps entre deux coups (s)
         public string area = "";       // zone touchée
         public bool canCrit;           // coup qui peut être critique

@@ -379,6 +379,9 @@ namespace DBZ.Enemies
             health.SetMaxMultiplier((float)cells / fullCells);
             health.SetCurrent(newHealth);
             SelectZeniDrop();
+            // XP partagée comme les zénis : couper le ver n'en rapporte pas plus
+            if (TryGetComponent(out EnemyLevel level))
+                level.PieceShare = (float)cells / fullCells;
             isProtected = true;
             protectedUntil = Time.time + splitProtection;
             health.IsInvulnerable = true;

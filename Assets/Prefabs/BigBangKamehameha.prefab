@@ -84,7 +84,7 @@ MonoBehaviour:
   maxLength: 10
   cellsPerSecond: 30
   segmentsPerCell: 2
-  damage: 10
+  damage: 1.5
   damageInterval: 0.25
   hitLayers:
     serializedVersion: 2
@@ -126,5 +126,8 @@ MonoBehaviour:
   - {fileID: 4417370907491076006, guid: 3499765050acccb42ac3347e2f4ecda7, type: 3}
   - {fileID: 7367846562417753274, guid: 3499765050acccb42ac3347e2f4ecda7, type: 3}
   clashStarFramesPerSecond: 10
+  clashStarAlpha: 0.6
   clashHue: -1
   clashSaturation: 2.5
+  clashPaleness: 0
+  candyDuration: 0

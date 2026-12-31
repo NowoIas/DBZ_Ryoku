@@ -62,28 +62,39 @@ namespace DBZ.Player
         [Tooltip("Rayon de la touche R, à la place d'une technique chargée (Piccolo : Makankosappo). Vide = Charged Technique Prefab")]
         public DBZ.Combat.KamehamehaBeam chargedBeamPrefab;
 
+        [Header("Rayon payé en Ki (E ou R)")]
+        [Tooltip("Part de la jauge max payée au lancement de la charge (0,03 = 3 %)")]
+        [Range(0f, 1f)] public float beamKiRatio = 0.03f;
+        [Tooltip("Part de la jauge max par seconde tant que la touche est tenue")]
+        [Range(0f, 1f)] public float beamKiRatioPerSecond = 0.03f;
+
         [Header("Techniques payées en PV au lieu du Ki (Piccolo)")]
         [Tooltip("Ki Blast et rayons coûtent des PV ; la jauge de Ki reste vide. Une attaque est refusée si elle ferait tomber à 0 PV")]
         public bool paysWithHealth;
-        [Min(0f)] public float kiBlastHealthCost = 2f;
-        [Tooltip("Rayon (E ou R) : PV payés au lancement de la charge")]
-        [Min(0f)] public float beamHealthCost = 10f;
-        [Tooltip("Rayon (E ou R) : PV par seconde tant que la touche est tenue")]
-        [Min(0f)] public float beamHealthPerSecond = 5f;
+        [Tooltip("Ki Blast : part des PV max (0,001 = 0,1 %)")]
+        [Range(0f, 1f)] public float kiBlastHealthRatio = 0.001f;
+        [Tooltip("Rayon (E ou R) : part des PV max payée au lancement de la charge")]
+        [Range(0f, 1f)] public float beamHealthRatio = 0.007f;
+        [Tooltip("Rayon (E ou R) : part des PV max par seconde tant que la touche est tenue")]
+        [Range(0f, 1f)] public float beamHealthRatioPerSecond = 0.0047f;
         [Tooltip("Transformation (Piccolo : Noweight) : PV payés au lancement ; ensuite elle ne consomme rien et dure jusqu'au retour volontaire")]
         [Min(0f)] public float transformHealthCost = 10f;
 
         [Header("Touche E : toupie au lieu du rayon (Piccolo)")]
-        [Tooltip("Il tourne sur lui-même (état Animator Spin) et frappe les 4 cases autour de lui (dégâts du coup normal)")]
+        [Tooltip("Il tourne sur lui-même (état Animator Spin) et frappe les 4 cases autour de lui")]
         public bool spinOnE;
+        [Tooltip("Dégâts de la toupie, avant les points de stats")]
+        [Min(0f)] public float spinDamage = 4.5f;
+        [Tooltip("Coché : dégâts selon les points de Force (Piccolo) ; décoché : selon les points de Ki")]
+        public bool spinUsesForce;
         [Tooltip("Frappe aussi les 4 cases en diagonale (8 cases autour de lui au lieu de 4 ; Vegeto)")]
         public bool spinHitsDiagonals;
         [Tooltip("Vol de vie des coups au corps à corps (touche Ctrl, critiques compris) : part des dégâts infligés rendue en PV (0,5 = 50 %, 0 = aucun)")]
         [Min(0f)] public float meleeHealRatio = 0f;
-        [Tooltip("PV payés à chaque toupie (personnage qui paie en PV, Piccolo)")]
-        [Min(0f)] public float spinHealthCost = 5f;
-        [Tooltip("Ki payé à chaque toupie (personnage qui paie en Ki, Vegeto)")]
-        [Min(0f)] public float spinKiCost = 5f;
+        [Tooltip("Part des PV max payée à chaque toupie (personnage qui paie en PV, Piccolo)")]
+        [Range(0f, 1f)] public float spinHealthRatio = 0.003f;
+        [Tooltip("Part de la jauge max payée à chaque toupie (personnage qui paie en Ki, Vegeto)")]
+        [Range(0f, 1f)] public float spinKiRatio = 0.03f;
         [Tooltip("PV regagnés : part du total des dégâts infligés (0,5 = 50 %)")]
         [Min(0f)] public float spinHealRatio = 0.5f;
         [Tooltip("Pause après une toupie (secondes, 0 = aucune)")]
@@ -135,7 +146,10 @@ namespace DBZ.Player
         [Header("Touche E : coup d'épée au lieu du rayon (Trunks)")]
         [Tooltip("Frappe la case devant (état Animator Sword, planche s2) ; critique possible comme un coup normal (même chance, dégâts ×2)")]
         public bool swordOnE;
-        [Min(0f)] public float swordDamage = 20f;
+        [Tooltip("Dégâts d'un coup d'épée, avant les points de Force (le saignement suit aussi la Force)")]
+        [Min(0f)] public float swordDamage = 3f;
+        [Tooltip("Part de la jauge max payée à chaque coup d'épée")]
+        [Range(0f, 1f)] public float swordKiRatio = 0.03f;
         [Tooltip("Pause après un coup d'épée (secondes, 0 = aucune)")]
         [Min(0f)] public float swordCooldown = 0f;
         [Tooltip("Directions où le personnage passe devant les ennemis pendant le coup d'épée (l'épée déborde de sa case). "
@@ -146,7 +160,7 @@ namespace DBZ.Player
         [Tooltip("Saignement infligé par l'épée (secondes, 0 = aucun ; un nouveau coup la fait repartir de zéro)")]
         [Min(0f)] public float bleedDuration = 0f;
         [Tooltip("Dégâts de chaque tic de saignement")]
-        [Min(0f)] public float bleedDamage = 3f;
+        [Min(0f)] public float bleedDamage = 0.3f;
         [Tooltip("Temps entre deux tics (secondes)")]
         [Min(0.05f)] public float bleedInterval = 0.5f;
         [Tooltip("Icône de l'état, sur la case au-dessus de la cible")]
@@ -162,8 +176,8 @@ namespace DBZ.Player
         [Tooltip("Projectile lancé comme un Ki Blast (état Animator SpecialShot, planche s3), R tenue = tirs en boucle. "
             + "Dégâts, portée et images réglés dans le prefab. Vide = Charged Technique Prefab")]
         public Projectile specialProjectilePrefab;
-        [Tooltip("Ki payé à chaque tir")]
-        [Min(0f)] public float specialKiCost = 15f;
+        [Tooltip("Part de la jauge max payée à chaque tir")]
+        [Range(0f, 1f)] public float specialKiRatio = 0.07f;
         [Tooltip("Pause après un tir (secondes, 0 = aucune)")]
         [Min(0f)] public float specialCooldown = 0.5f;
 
@@ -296,12 +310,14 @@ namespace DBZ.Player
         [Tooltip("Frappe la case devant (état Animator SpecialShot, planche s3), critique possible ; la cible est étourdie "
             + "(immobile, n'attaque plus, figée sur son image, icône au-dessus)")]
         public bool stunPunchOnR;
-        [Min(0f)] public float stunPunchDamage = 15f;
+        [Tooltip("0 = étourdit sans blesser")]
+        [Min(0f)] public float stunPunchDamage = 0f;
         [Tooltip("Durée de l'étourdissement (secondes ; un nouveau coup la fait repartir de zéro)")]
         [Min(0f)] public float stunDuration = 2f;
         [Tooltip("Icône de l'état, sur la case au-dessus de la cible")]
         public Sprite stunIcon;
-        [Min(0f)] public float stunPunchKiCost = 10f;
+        [Tooltip("Part de la jauge max payée à chaque coup")]
+        [Range(0f, 1f)] public float stunPunchKiRatio = 0.07f;
         [Tooltip("Pause après le coup (secondes, 0 = aucune)")]
         [Min(0f)] public float stunPunchCooldown = 1f;
         [Tooltip("Moment du coup dans l'animation (0 = début, 1 = fin ; 0,25 = 2e image sur 4)")]
@@ -311,8 +327,8 @@ namespace DBZ.Player
         [Tooltip("Un appui : projectile lancé comme un Ki Blast (état Animator SpecialShot, planche s2). "
             + "Dégâts, portée, images et effet (ballon) réglés dans le prefab. Vide = rayon (Beam Prefab)")]
         public Projectile projectileOnE;
-        [Tooltip("Ki payé à chaque tir")]
-        [Min(0f)] public float projectileOnEKiCost = 15f;
+        [Tooltip("Part de la jauge max payée à chaque tir")]
+        [Range(0f, 1f)] public float projectileOnEKiRatio = 0.03f;
         [Tooltip("Pause après un tir (secondes, 0 = aucune)")]
         [Min(0f)] public float projectileOnECooldown = 1f;
 
@@ -324,8 +340,8 @@ namespace DBZ.Player
         [Tooltip("Fantôme propre à chaque palier, dans l'ordre de Transformed Controllers (son retour joue le s3 de la forme). "
             + "Case vide ou absente = Ghost Controller")]
         public AnimatorOverrideController[] transformedGhostControllers = new AnimatorOverrideController[0];
-        [Tooltip("Ki payé en devenant fantôme (ensuite, aucune consommation ni limite de durée)")]
-        [Min(0f)] public float ghostKiCost = 20f;
+        [Tooltip("Part de la jauge max payée en devenant fantôme (ensuite, aucune consommation ni limite de durée)")]
+        [Range(0f, 1f)] public float ghostKiRatio = 0.07f;
 
         [Header("Passif : rage (Gohan)")]
         [Tooltip("Coché : la jauge de rage se remplit aux coups donnés et reçus (PlayerRage) et sa barre s'affiche sur le HUD")]
@@ -360,13 +376,14 @@ namespace DBZ.Player
         [Range(0f, 0.95f)] public float lowHealthSpeedThreshold = 0.1f;
 
         [Header("Passif : bonus par ennemi autour (Goku : Force, Vegeta : Énergie)")]
-        [Tooltip("Points de Force gagnés par ennemi proche (20 = +10 % de dégâts au corps à corps) ; s'ajoutent au maximum de la stat")]
-        [Min(0f)] public float forcePointsPerEnemy;
-        [Tooltip("Points de Ki gagnés par ennemi proche (20 = +10 % de dégâts des compétences et +20 % de recharge du Ki). "
+        // Nouveaux noms sans FormerlySerializedAs : l'ancienne valeur (20 points) n'a pas de sens comme part de la stat
+        [Tooltip("Part de sa propre Force gagnée par ennemi proche (0,05 = +5 %) ; s'ajoute au maximum de la stat")]
+        [Range(0f, 1f)] public float forceRatioPerEnemy;
+        [Tooltip("Part de son propre Ki gagnée par ennemi proche (0,05 = +5 %) : dégâts des compétences et recharge. "
             + "Le Ki max ne bouge pas : la jauge sauterait à chaque ennemi qui approche")]
-        [Min(0f)] public float kiPointsPerEnemy;
+        [Range(0f, 1f)] public float kiRatioPerEnemy;
         [Tooltip("Nombre d'ennemis comptés au plus")]
-        [Min(1)] public int nearbyEnemiesMax = 5;
+        [Min(1)] public int nearbyEnemiesMax = 6;
         [Tooltip("Distance où un ennemi compte, en cases (carré autour du perso, diagonales comprises)")]
         [Min(1)] public int nearbyEnemiesRange = 3;
 
@@ -389,6 +406,36 @@ namespace DBZ.Player
                 var origin = PlayerState.FusionOrigin;
                 return origin != null && origin.fusionCharacter == this ? origin : inheritedPassive;
             }
+        }
+
+        [Header("Équilibrage (classeur, feuille Classes)")]
+        [Tooltip("PV max × cette valeur")]
+        [Min(0.01f)] public float healthMultiplier = 1f;
+        [Tooltip("Dégâts des coups de la touche Ctrl × cette valeur. Goku : 2, car ses techniques suivent le Ki alors que le classeur "
+            + "les calcule avec la Force ; ses coups compensent les points partagés entre les deux stats")]
+        [Min(0f)] public float basicMeleeMultiplier = 1f;
+        [Tooltip("Dégâts × cette valeur selon le niveau : une case tous les 10 niveaux (10, 20 … 100), valeurs intermédiaires calculées. "
+            + "Sous le niveau 10 : la 1re case. Vide = 1")]
+        public float[] damageMultipliers = new float[0];
+
+        // Fiche où lire ces multiplicateurs : celle du perso d'origine pendant une fusion (Gotenks compris),
+        // sinon celle dont le passif est hérité (Gogeta, Vegeto au menu F2), sinon celle-ci
+        public CharacterData StatsSource
+        {
+            get
+            {
+                var origin = PlayerState.FusionOrigin;
+                return origin != null && origin.fusionCharacter == this ? origin : PassiveSource;
+            }
+        }
+
+        public float DamageMultiplierAt(int level)
+        {
+            if (damageMultipliers == null || damageMultipliers.Length == 0) return 1f;
+            float position = Mathf.Clamp(level / 10f - 1f, 0f, damageMultipliers.Length - 1);
+            int index = Mathf.Min((int)position, damageMultipliers.Length - 1);
+            int next = Mathf.Min(index + 1, damageMultipliers.Length - 1);
+            return Mathf.Lerp(damageMultipliers[index], damageMultipliers[next], position - index);
         }
 
         [Header("Icônes des cases du HUD (vide = case vide)")]

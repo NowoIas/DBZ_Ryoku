@@ -442,9 +442,9 @@ namespace DBZ.UI
             switch (stat)
             {
                 case PlayerStats.Force:
-                    return DamagePassivePoints(PlayerStats.MeleeDamagePerPoint, total, PlayerStats.PassiveForcePoints);
+                    return DamagePassivePoints(PlayerStats.MeleeDamagePerPoint, total, PlayerStats.PassiveForceFor(total));
                 case PlayerStats.Ki:
-                    return DamagePassivePoints(PlayerStats.SkillDamagePerPoint, total, PlayerStats.PassiveKiPoints);
+                    return DamagePassivePoints(PlayerStats.SkillDamagePerPoint, total, PlayerStats.PassiveKiFor(total));
                 case PlayerStats.Speed:
                     return Mathf.RoundToInt(PlayerStats.PassiveSpeedPoints);
                 default:
@@ -509,9 +509,9 @@ namespace DBZ.UI
             var parts = new List<(string, bool, bool)>();
             bool rage = PlayerRage.IsEnraged;
             float speed = effective + PlayerStats.PassiveSpeedPoints;
-            float force = effective + PlayerStats.PassiveForcePoints;   // Goku : ennemis autour
+            float force = effective + PlayerStats.PassiveForceFor(effective);   // Goku : ennemis autour
             bool stronger = PlayerStats.PassiveForcePoints > 0f;
-            float energy = effective + PlayerStats.PassiveKiPoints;     // Vegeta : ennemis autour (sauf Ki max)
+            float energy = effective + PlayerStats.PassiveKiFor(effective);     // Vegeta : ennemis autour (sauf Ki max)
             bool energized = PlayerStats.PassiveKiPoints > 0f;
             bool faster = PlayerStats.PassiveSpeedPoints > 0f;   // rage de Gohan ou PV bas de Trunks
             switch (stat)
@@ -530,8 +530,8 @@ namespace DBZ.UI
                     parts.Add(("+" + Percent((1f + PlayerStats.SkillDamagePerPoint * energy) * PlayerRage.DamageMultiplier - 1f) + "%", true, rage || energized));
                     break;
                 case PlayerStats.Endurance:
-                    float hpMax = 1f + PlayerStats.HealthMaxPerPoint * effective;
-                    float regen = PlayerStats.BaseHealthRegen * (1f + PlayerStats.HealthRegenPerPoint * effective);
+                    float hpMax = PlayerStats.HealthMultiplierFor(effective);
+                    float regen = PlayerStats.HealthRegenFor(effective);
                     parts.Add(("PV", false, false));
                     parts.Add((playerHealth != null ? Mathf.RoundToInt(playerHealth.BaseMax * hpMax).ToString() : "+" + Percent(hpMax - 1f) + "%", true, false));
                     parts.Add(("REGENERATION", false, false));
@@ -541,9 +541,9 @@ namespace DBZ.UI
                     parts.Add(("DEPLACEMENT", false, false));
                     parts.Add(("+" + Percent(PlayerStats.MoveSpeedPerPoint * speed) + "%", true, faster));
                     parts.Add(("CRITIQUES", false, false));
-                    parts.Add(("+" + Percent(PlayerStats.CriticalPerPoint * speed) + "%", true, faster));
+                    parts.Add(("+" + Percent(PlayerStats.CriticalFor(speed)) + "%", true, faster));
                     parts.Add(("DELAIS", false, false));
-                    parts.Add(("-" + Percent(PlayerStats.CooldownPerPoint * speed) + "%", true, faster));
+                    parts.Add(("-" + Percent(PlayerStats.CooldownReductionFor(speed)) + "%", true, faster));
                     break;
             }
             return parts;

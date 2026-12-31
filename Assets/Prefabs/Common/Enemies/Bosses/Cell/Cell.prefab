@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 3976306216725984125}
   - component: {fileID: 4984364065530537160}
   - component: {fileID: 8854303993161769454}
+  - component: {fileID: 5656447259692580207}
   m_Layer: 0
   m_Name: Cell
   m_TagString: Untagged
@@ -427,3 +428,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.BossReward
   zenis: 870
+--- !u!114 &5656447259692580207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914585763547315146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f7e48a4cdd651428d5607c43eb53e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DBZ.Enemies.EnemyLevel
+  level: 28
+  rank: 2
+  xpShare: 1

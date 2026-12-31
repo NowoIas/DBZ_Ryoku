@@ -122,7 +122,7 @@ MonoBehaviour:
   loopFramesPerSecond: 8
   cellsPerSecond: 3
   maxDistance: 5
-  damage: 50
+  damage: 9
   halfWidth: 1
   fullWidthFromFrame: 5
   hitLayers:

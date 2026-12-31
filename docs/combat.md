@@ -104,6 +104,18 @@ Scripts de base du combat (`Scripts/Combat/`, namespace `DBZ.Combat`) et effets 
 - Rien si Goku K.O. ou intouchable ; nouveau coup = durée relancée sans cumul.
 - Utilisé par : Kuma Mercenary, Samurai / Ronin / Shogun, Vampire / Nosferatu / Vlad (saignement), scorpions, serpents, Zombie / Ghoul / LivingDead (poison) — voir `docs/ennemis.md`.
 
+## Gel (`FrostSlow`)
+
+- `Scripts/Combat/FrostSlow.cs`, ajouté tout seul à l'ennemi touché ; réglages dans le prefab du rayon (`KamehamehaBeam.frost`, durée 0 = ne gèle pas) ; seule la Banshee gèle. 🧪
+- `duration` 2 s, `slow` 0,25, `immunity` 2 s : pas relancé pendant qu'il dure, puis 2 s sans nouveau gel, même rayon tenu.
+- Ralentit la marche, les animations de l'Animator et les pauses entre attaques (`EnemyController`, `EnemySpecialAttack.Delay`, `Turret`), boss compris ; une attaque spéciale déjà lancée garde sa vitesse.
+- Refusé : joueur, alliés, K.O., intouchable (stase).
+- Visuel : teinte `Shaders/Frost.shader` + `Frost.mat` (`_Strength` 0,55), icône animée `Sprites/UI/frost_anim.png` (flocons de l'util.) ; cristaux aux pieds et neige retirés (choix util., 31/12/2026).
+
+## K.O. et arrondi
+
+- `Health.TakeDamage` : moins de 0,5 PV restant (affiché 0) = K.O. ; les seuils `MinHealth` des boss restent prioritaires. 🧪
+
 ## Pétrification (`Petrification`)
 
 - `Scripts/Combat/Petrification.cs` sur le prefab `Player`, `TryPetrify(durée)` ; déclenché par `Projectile.petrifyDuration` (crachat de Dabura, 2 s). ✅

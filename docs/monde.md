@@ -29,7 +29,7 @@
 ### Réglages communs à toutes les scènes
 - Les réglages se font **dans les prefabs** (`Prefabs/Common/CameraRig`, `Player`, `HUD`), jamais en surcharge dans une scène.
 - Prefab `CameraRig` : lentille 8,4375 (zoom ×2).
-- Prefab `Player` : `flySpeed` 12, `meleeHitTime` 0,1, pauses coup / critique / Ki Blast 0,5, `criticalChance` 0,5, `transformFramesPerSecond` 7, `maxKi` 1000.
+- Prefab `Player` : `flySpeed` 12, `meleeHitTime` 0,1, pauses coup / critique / Ki Blast 0,5, `criticalChance` 0,5, `transformFramesPerSecond` 7, `maxKi` 100.
 - Matériaux de tilemap dans les 4 scènes : `Shaders/TilemapEffects.mat` sur `Background` et `Decor 1-3`, `Shaders/TilemapEffectsForeground.mat` sur `Foreground 1-3` (voir `docs/effets-visuels.md`).
 - Les 4 scènes ont les mêmes calques que `Overworld` (`Decor 1-3`, `Foreground 1-3`, `Destructibles` en background/4) et le même ordre dans la Hierarchy.
 - HUD : prefab identique partout (voir `docs/ui.md`).
